@@ -2558,53 +2558,6 @@ aggregate: (inout t: meta::type_declaration) =
 
 //-----------------------------------------------------------------------
 //
-//  result
-//
-//  A Damp design result: an @aggregate over the scalar T with a memberwise
-//  as<U>(), each member cast if it is a T, converted with .as<U>() if its type
-//  names T, copied otherwise.
-//
-result: (inout t: meta::type_declaration) =
-{
-    t.aggregate();
-    args: std::string = ();
-    for t.get_member_objects() do (m)
-    {
-        ty := m.type();
-        if !args.empty() { args += ", "; }
-        if ty == "T" {
-            args += "unchecked_narrow<U>((m.name())$)";
-        }
-        else if ty.find("<T>") != ty.npos || ty.find(", T>") != ty.npos {
-            args += "(m.name())$.as<U>()";
-        }
-        else {
-            args += m.name();
-        }
-    }
-    t.add_member( "as: <U: type> (this) -> (t.name())$<U> == ((args)$);" );
-}
-
-
-//-----------------------------------------------------------------------
-//
-//  option
-//
-//  A Damp design option: an @aggregate with `option_kind` naming its kind,
-//  which is how a design call recognizes it in its trailing pack.
-//  @option<damp::design::kind::InputLimits>
-//
-option: (inout t: meta::type_declaration) =
-{
-    t.require( t.get_arguments().ssize() == 1,
-               "@option takes the option's kind: @option<damp::design::kind::InputLimits>");
-    t.add_member( "option_kind: type == (t.get_argument(0))$;" );
-    t.aggregate();
-}
-
-
-//-----------------------------------------------------------------------
-//
 //  print - output a pretty-printed visualization of t
 //
 print: (t: meta::type_declaration) =
@@ -8676,6 +8629,65 @@ regex_gen: (inout t: meta::type_declaration) =
 }
 
 
+//=======================================================================
+//
+//  Damp-specific metafunctions
+//
+//  Conventions of the Damp control library, not of Cpp2: option_kind,
+//  a scalar named T converted with .as<U>(), ... They live in the compiler
+//  only because cppfront has no program-defined metafunctions. Keep them
+//  in this section, and their dispatch in the matching block at the end
+//  of apply_metafunctions; everything above stays general.
+//
+//=======================================================================
+
+//-----------------------------------------------------------------------
+//
+//  result
+//
+//  A Damp design result: an @aggregate over the scalar T with a memberwise
+//  as<U>(), each member cast if it is a T, converted with .as<U>() if its type
+//  names T, copied otherwise.
+//
+result: (inout t: meta::type_declaration) =
+{
+    t.aggregate();
+    args: std::string = ();
+    for t.get_member_objects() do (m)
+    {
+        ty := m.type();
+        if !args.empty() { args += ", "; }
+        if ty == "T" {
+            args += "unchecked_narrow<U>((m.name())$)";
+        }
+        else if ty.find("<T>") != ty.npos || ty.find(", T>") != ty.npos {
+            args += "(m.name())$.as<U>()";
+        }
+        else {
+            args += m.name();
+        }
+    }
+    t.add_member( "as: <U: type> (this) -> (t.name())$<U> == ((args)$);" );
+}
+
+
+//-----------------------------------------------------------------------
+//
+//  option
+//
+//  A Damp design option: an @aggregate with `option_kind` naming its kind,
+//  which is how a design call recognizes it in its trailing pack.
+//  @option<damp::design::kind::InputLimits>
+//
+option: (inout t: meta::type_declaration) =
+{
+    t.require( t.get_arguments().ssize() == 1,
+               "@option takes the option's kind: @option<damp::design::kind::InputLimits>");
+    t.add_member( "option_kind: type == (t.get_argument(0))$;" );
+    t.aggregate();
+}
+
+
 //-----------------------------------------------------------------------
 //
 //  apply_metafunctions
@@ -8764,12 +8776,6 @@ apply_metafunctions: (
         else if name == "aggregate" {
             aggregate( rtype );
         }
-        else if name == "result" {
-            result( rtype );
-        }
-        else if name == "option" {
-            option( rtype );
-        }
         else if name == "struct" {
             cpp2_struct( rtype );
         }
@@ -8811,6 +8817,14 @@ apply_metafunctions: (
         }
         else if name == "sample_traverser" {
             sample_traverser( rtype );
+        }
+
+        //  Damp-specific: the section above apply_metafunctions
+        else if name == "result" {
+            result( rtype );
+        }
+        else if name == "option" {
+            option( rtype );
         }
         else {
             error( "unrecognized metafunction name: " + name );
