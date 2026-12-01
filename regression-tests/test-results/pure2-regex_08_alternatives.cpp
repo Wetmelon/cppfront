@@ -110,6 +110,12 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_08_alternatives::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_08_alternatives::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_08_alternatives.cpp2"
@@ -407,8 +413,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_08_alternatives::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_08_alternatives::regex_01_matcher<CharT>::to_string() -> std::string{return R"(ab|cd)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_08_alternatives::regex_01_matcher<CharT>::to_string() -> std::string{return R"(ab|cd)"; }
 
 
 
@@ -530,8 +535,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_08_alternatives::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_08_alternatives::regex_02_matcher<CharT>::to_string() -> std::string{return R"(ab|cd)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_08_alternatives::regex_02_matcher<CharT>::to_string() -> std::string{return R"(ab|cd)"; }
 
 
 #line 176 "pure2-regex_08_alternatives.cpp2"

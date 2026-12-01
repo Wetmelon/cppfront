@@ -1,8 +1,7 @@
 // Cart-pole LQR, examples/control/cart_pole in Cpp2: Damp (Cpp1) used from Cpp2.
 #include "damp/control.hpp"
 
-// No `cart_pole: namespace`: inside a Cpp2 namespace, cppfront drops every statement but the
-// return from the lambda below (a namespace variant of hsutter/cppfront#814).
+cart_pole: namespace = {
 
 // Nameplate
 M:      double == 1.0;   // cart mass [kg]
@@ -12,9 +11,8 @@ g:      double == 9.81;  // gravity [m/s²]
 b_fric: double == 0.1;   // cart viscous friction [N·s/m]
 Ts:     double == 0.01;  // 100 Hz control
 
-// Linearize at upright (θ = 0). A function with a deduced return type is declared before it is
-// defined in the lowered Cpp1, so a constant can't call it: an immediately invoked lambda instead.
-sys: _ == :() -> _ = {
+// Linearize at upright (θ = 0).
+linearize_upright: () -> _ == {
     a22 := -b_fric / M;
     a23 := -(m_pole * g) / M;
     a42 := -a22 / L;
@@ -35,7 +33,9 @@ sys: _ == :() -> _ = {
     );
     // No designated initializers: StateSpace{.A, .B, .C} becomes positional.
     return :damp::StateSpace = (A, B, C);
-}();
+}
+
+sys: _ == linearize_upright();
 
 Q:   _ == damp::diag(10.0, 0.1, 100.0, 10.0);  // x, ẋ, θ, θ̇
 R:   double == 1.0;
@@ -45,15 +45,17 @@ lqr_d: _ == damp::design::state_feedback(sys, Ts, (Q, R));
 control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>) -> damp::ColVec<1, T>
     = law.step(x);
 
+}
+
 // Sketch
-controller: damp::Law<lqr_d, float> = ();
+controller: damp::Law<cart_pole::lqr_d, float> = ();
 
 read_state: () -> damp::ColVec<4, float> = damp::ColVec(0.0f, 0.0f, 0.0f, 0.0f);
 write_force_pwm: (u_newtons: float) = { _ = u_newtons; }
 
 loop: () = {
     x := read_state();
-    u := control_period(controller, x)(0);
+    u := cart_pole::control_period(controller, x)(0);
     write_force_pwm(u);
 }
 
@@ -63,4 +65,4 @@ main: () -> int = {
 }
 
 // One tick, out of line: compared against the Cpp1 build's in tick_cpp1.cpp.
-tick: (x: damp::ColVec<4, float>) -> float = control_period(controller, x)(0);
+tick: (x: damp::ColVec<4, float>) -> float = cart_pole::control_period(controller, x)(0);

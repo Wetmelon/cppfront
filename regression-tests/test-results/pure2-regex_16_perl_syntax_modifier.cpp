@@ -860,6 +860,84 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_16_perl_syntax_modifier.cpp2"
@@ -1142,8 +1220,7 @@ template<typename M> auto test(M const& regex, cpp2::impl::in<std::string> id, c
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_01_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_01_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -1219,8 +1296,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_02_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_02_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -1296,8 +1372,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_03_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_03_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -1373,8 +1448,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_04_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_04_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -1450,8 +1524,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_05_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_05_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -1527,8 +1600,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_06_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_06_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -1594,8 +1666,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_07_matcher<CharT>::to_string() -> std::string{return R"(/a\Nc/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_07_matcher<CharT>::to_string() -> std::string{return R"(/a\Nc/x)"; }
 
 
 
@@ -1699,8 +1770,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_08_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_08_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
 
 
 
@@ -1804,8 +1874,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_09_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_09_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
 
 
 
@@ -1843,8 +1912,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_10_matcher<CharT>::to_string() -> std::string{return R"(/[a b]/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_10_matcher<CharT>::to_string() -> std::string{return R"(/[a b]/x)"; }
 
 
 
@@ -1882,8 +1950,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_11_matcher<CharT>::to_string() -> std::string{return R"(/[a b]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_11_matcher<CharT>::to_string() -> std::string{return R"(/[a b]/xx)"; }
 
 
 
@@ -1921,8 +1988,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_12_matcher<CharT>::to_string() -> std::string{return R"(/[a\ b]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_12_matcher<CharT>::to_string() -> std::string{return R"(/[a\ b]/xx)"; }
 
 
 
@@ -1960,8 +2026,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_13_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_13_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
 
 
 
@@ -1999,8 +2064,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_14_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_14_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
 
 
 
@@ -2038,8 +2102,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_15_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_15_matcher<CharT>::to_string() -> std::string{return R"(/[ ^ a b ]/xx)"; }
 
 
 
@@ -2077,8 +2140,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_16_matcher<CharT>::to_string() -> std::string{return R"(/(?x:[a b])/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_16_matcher<CharT>::to_string() -> std::string{return R"(/(?x:[a b])/xx)"; }
 
 
 
@@ -2116,8 +2178,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_17_matcher<CharT>::to_string() -> std::string{return R"(/(?xx:[a b])/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_17_matcher<CharT>::to_string() -> std::string{return R"(/(?xx:[a b])/x)"; }
 
 
 
@@ -2155,8 +2216,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_18_matcher<CharT>::to_string() -> std::string{return R"(/(?x)[a b]/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_18_matcher<CharT>::to_string() -> std::string{return R"(/(?x)[a b]/xx)"; }
 
 
 
@@ -2194,8 +2254,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_19_matcher<CharT>::to_string() -> std::string{return R"(/(?xx)[a b]/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_19_matcher<CharT>::to_string() -> std::string{return R"(/(?xx)[a b]/x)"; }
 
 
 
@@ -2233,8 +2292,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_20_matcher<CharT>::to_string() -> std::string{return R"(/(?-x:[a b])/xx)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_20_matcher<CharT>::to_string() -> std::string{return R"(/(?-x:[a b])/xx)"; }
 
 
 
@@ -2310,8 +2368,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_21_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_21_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -2387,8 +2444,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_22_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_22_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -2464,8 +2520,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_23_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_23_matcher<CharT>::to_string() -> std::string{return R"(/\N{1}/x)"; }
 
 
 
@@ -2541,8 +2596,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_24_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_24_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -2618,8 +2672,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_25_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_25_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -2695,8 +2748,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_26_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_26_matcher<CharT>::to_string() -> std::string{return R"(/\N{3,4}/x)"; }
 
 
 
@@ -2762,8 +2814,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_27_matcher<CharT>::to_string() -> std::string{return R"(/a\Nc/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_27_matcher<CharT>::to_string() -> std::string{return R"(/a\Nc/x)"; }
 
 
 
@@ -2867,8 +2918,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_28_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_28_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
 
 
 
@@ -2972,8 +3022,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_29_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_29_matcher<CharT>::to_string() -> std::string{return R"(/a\N*c/x)"; }
 
 
 
@@ -3011,8 +3060,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_30_matcher<CharT>::to_string() -> std::string{return R"(/[#]/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_30_matcher<CharT>::to_string() -> std::string{return R"(/[#]/)"; }
 
 
 
@@ -3064,8 +3112,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_31_matcher<CharT>::to_string() -> std::string{return R"(/[#]b/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_31_matcher<CharT>::to_string() -> std::string{return R"(/[#]b/)"; }
 
 
 
@@ -3103,8 +3150,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier:
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_32_matcher<CharT>::to_string() -> std::string{return R"(/[#]/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_32_matcher<CharT>::to_string() -> std::string{return R"(/[#]/x)"; }
 
 
 
@@ -3156,8 +3202,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_16_perl_syntax_modifier::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_33_matcher<CharT>::to_string() -> std::string{return R"(/[#]b/x)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_16_perl_syntax_modifier::regex_33_matcher<CharT>::to_string() -> std::string{return R"(/[#]b/x)"; }
 
 
 #line 238 "pure2-regex_16_perl_syntax_modifier.cpp2"

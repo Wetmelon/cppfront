@@ -3995,15 +3995,6 @@ public:
     auto parent_is_object_alias   () const -> bool
         { return parent_declaration && parent_declaration->is_alias() && std::get<an_alias>(parent_declaration->type)->is_object_alias(); }
 
-    auto is_inside_global_unnamed_function() const -> bool {
-        auto parent = parent_declaration;
-        //  Get outside all nested function expressions
-        while (parent && parent->is_function() && !parent->has_name()) {
-            parent = parent->parent_declaration;
-        }
-        return !parent;
-    }
-
     auto parent_is_polymorphic() const -> bool
         { return  parent_declaration && parent_declaration->is_polymorphic(); }
 

@@ -640,6 +640,63 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_11_group_references.cpp2"
@@ -915,8 +972,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_01_matcher<CharT>::to_string() -> std::string{return R"((foo)(\g-2))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_01_matcher<CharT>::to_string() -> std::string{return R"((foo)(\g-2))"; }
 
 
 
@@ -1035,8 +1091,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_02_matcher<CharT>::to_string() -> std::string{return R"((foo)(\g-2)(foo)(\g-2))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_02_matcher<CharT>::to_string() -> std::string{return R"((foo)(\g-2)(foo)(\g-2))"; }
 
 
 
@@ -1233,8 +1288,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_03_matcher<CharT>::to_string() -> std::string{return R"((([abc]+) \g-1)(([abc]+) \g{-1}))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_03_matcher<CharT>::to_string() -> std::string{return R"((([abc]+) \g-1)(([abc]+) \g{-1}))"; }
 
 
 
@@ -1355,8 +1409,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_04_matcher<CharT>::to_string() -> std::string{return R"((a)(b)(c)\g1\g2\g3)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_04_matcher<CharT>::to_string() -> std::string{return R"((a)(b)(c)\g1\g2\g3)"; }
 
 
 
@@ -1434,8 +1487,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_05_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{n}/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_05_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{n}/)"; }
 
 
 
@@ -1513,8 +1565,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_06_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{ n }/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_06_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{ n }/)"; }
 
 
 
@@ -1592,8 +1643,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_07_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{n}/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_07_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \g{n}/)"; }
 
 
 
@@ -1671,8 +1721,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_08_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \g{n}/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_08_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \g{n}/)"; }
 
 
 
@@ -1750,8 +1799,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_09_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \g{n}/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_09_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \g{n}/)"; }
 
 
 
@@ -1961,8 +2009,7 @@ int i{0};
   if (name == "as") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_10_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \g{as} (\w+)/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_10_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \g{as} (\w+)/)"; }
 
 
 
@@ -2040,8 +2087,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_11_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \k<n>/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_11_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \k<n>/)"; }
 
 
 
@@ -2119,8 +2165,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_12_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \k<n>/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_12_matcher<CharT>::to_string() -> std::string{return R"(/(?'n'foo) \k<n>/)"; }
 
 
 
@@ -2198,8 +2243,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_13_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \k'n'/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_13_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \k'n'/)"; }
 
 
 
@@ -2277,8 +2321,7 @@ int i{0};
   if (name == "n") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_14_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \k'n'/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_14_matcher<CharT>::to_string() -> std::string{return R"(/(?<n>foo) \k'n'/)"; }
 
 
 
@@ -2356,8 +2399,7 @@ int i{0};
   if (name == "a1") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_15_matcher<CharT>::to_string() -> std::string{return R"(/(?'a1'foo) \k'a1'/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_15_matcher<CharT>::to_string() -> std::string{return R"(/(?'a1'foo) \k'a1'/)"; }
 
 
 
@@ -2435,8 +2477,7 @@ int i{0};
   if (name == "a1") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_16_matcher<CharT>::to_string() -> std::string{return R"(/(?<a1>foo) \k<a1>/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_16_matcher<CharT>::to_string() -> std::string{return R"(/(?<a1>foo) \k<a1>/)"; }
 
 
 
@@ -2514,8 +2555,7 @@ int i{0};
   if (name == "_") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_17_matcher<CharT>::to_string() -> std::string{return R"(/(?'_'foo) \k'_'/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_17_matcher<CharT>::to_string() -> std::string{return R"(/(?'_'foo) \k'_'/)"; }
 
 
 
@@ -2593,8 +2633,7 @@ int i{0};
   if (name == "_") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_18_matcher<CharT>::to_string() -> std::string{return R"(/(?<_>foo) \k<_>/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_18_matcher<CharT>::to_string() -> std::string{return R"(/(?<_>foo) \k<_>/)"; }
 
 
 
@@ -2672,8 +2711,7 @@ int i{0};
   if (name == "_0_") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_19_matcher<CharT>::to_string() -> std::string{return R"(/(?'_0_'foo) \k'_0_'/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_19_matcher<CharT>::to_string() -> std::string{return R"(/(?'_0_'foo) \k'_0_'/)"; }
 
 
 
@@ -2751,8 +2789,7 @@ int i{0};
   if (name == "_0_") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_20_matcher<CharT>::to_string() -> std::string{return R"(/(?<_0_>foo) \k<_0_>/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_20_matcher<CharT>::to_string() -> std::string{return R"(/(?<_0_>foo) \k<_0_>/)"; }
 
 
 
@@ -2962,8 +2999,7 @@ int i{0};
   if (name == "as") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_21_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k<as> (\w+)/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_21_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k<as> (\w+)/)"; }
 
 
 
@@ -3173,8 +3209,7 @@ int i{0};
   if (name == "as") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_22_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k{as} (\w+)/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_22_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k{as} (\w+)/)"; }
 
 
 
@@ -3384,8 +3419,7 @@ int i{0};
   if (name == "as") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_23_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k'as' (\w+)/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_23_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k'as' (\w+)/)"; }
 
 
 
@@ -3595,8 +3629,7 @@ int i{0};
   if (name == "as") {return 1; }else {return -1; }
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_11_group_references::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_24_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k{ as } (\w+)/)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_11_group_references::regex_24_matcher<CharT>::to_string() -> std::string{return R"(/(?<as>as) (\w+) \k{ as } (\w+)/)"; }
 
 
 #line 220 "pure2-regex_11_group_references.cpp2"

@@ -92,6 +92,11 @@ CPP2_REQUIRES_ (cpp2::impl::cmp_greater_eq(sizeof...(Args),0u)) ;
 };
 
 auto main() -> int;
+#line 8 "pure2-print.cpp2"
+    template<typename T> 
+requires (true) inline CPP2_CONSTEXPR T outer::object_alias{ 42 };
+#line 9 "pure2-print.cpp2"
+
 
 //=== Cpp2 function definitions =================================================
 
@@ -99,11 +104,6 @@ auto main() -> int;
 
 #line 4 "pure2-print.cpp2"
 bool testing_enabled {false}; 
-
-#line 8 "pure2-print.cpp2"
-    template<typename T> 
-requires (true) inline CPP2_CONSTEXPR T outer::object_alias{ 42 };
-#line 9 "pure2-print.cpp2"
 
 #line 12 "pure2-print.cpp2"
         [[nodiscard]] auto outer::mytype::f() -> int { return 42;  }

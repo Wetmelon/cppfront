@@ -2000,6 +2000,137 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_13_possessive_modifier.cpp2"
@@ -2324,8 +2455,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_01_matcher<CharT>::to_string() -> std::string{return R"(a++a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_01_matcher<CharT>::to_string() -> std::string{return R"(a++a)"; }
 
 
 
@@ -2428,8 +2558,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_02_matcher<CharT>::to_string() -> std::string{return R"(a*+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_02_matcher<CharT>::to_string() -> std::string{return R"(a*+a)"; }
 
 
 
@@ -2532,8 +2661,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_03_matcher<CharT>::to_string() -> std::string{return R"(a{1,5}+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_03_matcher<CharT>::to_string() -> std::string{return R"(a{1,5}+a)"; }
 
 
 
@@ -2636,8 +2764,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_04_matcher<CharT>::to_string() -> std::string{return R"(a?+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_04_matcher<CharT>::to_string() -> std::string{return R"(a?+a)"; }
 
 
 
@@ -2740,8 +2867,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_05_matcher<CharT>::to_string() -> std::string{return R"(a++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_05_matcher<CharT>::to_string() -> std::string{return R"(a++b)"; }
 
 
 
@@ -2844,8 +2970,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_06_matcher<CharT>::to_string() -> std::string{return R"(a*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_06_matcher<CharT>::to_string() -> std::string{return R"(a*+b)"; }
 
 
 
@@ -2948,8 +3073,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_07_matcher<CharT>::to_string() -> std::string{return R"(a{1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_07_matcher<CharT>::to_string() -> std::string{return R"(a{1,5}+b)"; }
 
 
 
@@ -3052,8 +3176,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_08_matcher<CharT>::to_string() -> std::string{return R"(a?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_08_matcher<CharT>::to_string() -> std::string{return R"(a?+b)"; }
 
 
 
@@ -3170,8 +3293,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_09_matcher<CharT>::to_string() -> std::string{return R"(fooa++a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_09_matcher<CharT>::to_string() -> std::string{return R"(fooa++a)"; }
 
 
 
@@ -3288,8 +3410,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_10_matcher<CharT>::to_string() -> std::string{return R"(fooa*+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_10_matcher<CharT>::to_string() -> std::string{return R"(fooa*+a)"; }
 
 
 
@@ -3406,8 +3527,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_11_matcher<CharT>::to_string() -> std::string{return R"(fooa{1,5}+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_11_matcher<CharT>::to_string() -> std::string{return R"(fooa{1,5}+a)"; }
 
 
 
@@ -3524,8 +3644,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_12_matcher<CharT>::to_string() -> std::string{return R"(fooa?+a)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_12_matcher<CharT>::to_string() -> std::string{return R"(fooa?+a)"; }
 
 
 
@@ -3642,8 +3761,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_13_matcher<CharT>::to_string() -> std::string{return R"(fooa++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_13_matcher<CharT>::to_string() -> std::string{return R"(fooa++b)"; }
 
 
 
@@ -3760,8 +3878,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_14_matcher<CharT>::to_string() -> std::string{return R"(fooa*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_14_matcher<CharT>::to_string() -> std::string{return R"(fooa*+b)"; }
 
 
 
@@ -3878,8 +3995,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_15_matcher<CharT>::to_string() -> std::string{return R"(fooa{1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_15_matcher<CharT>::to_string() -> std::string{return R"(fooa{1,5}+b)"; }
 
 
 
@@ -3996,8 +4112,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_16_matcher<CharT>::to_string() -> std::string{return R"(fooa?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_16_matcher<CharT>::to_string() -> std::string{return R"(fooa?+b)"; }
 
 
 
@@ -4131,8 +4246,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_17_matcher<CharT>::to_string() -> std::string{return R"((aA)++(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_17_matcher<CharT>::to_string() -> std::string{return R"((aA)++(aA))"; }
 
 
 
@@ -4408,8 +4522,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_18_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)++(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_18_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)++(aA|bB))"; }
 
 
 
@@ -4543,8 +4656,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_19_matcher<CharT>::to_string() -> std::string{return R"((aA)*+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_19_matcher<CharT>::to_string() -> std::string{return R"((aA)*+(aA))"; }
 
 
 
@@ -4820,8 +4932,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_20_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)*+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_20_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)*+(aA|bB))"; }
 
 
 
@@ -4955,8 +5066,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_21_matcher<CharT>::to_string() -> std::string{return R"((aA){1,5}+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_21_matcher<CharT>::to_string() -> std::string{return R"((aA){1,5}+(aA))"; }
 
 
 
@@ -5232,8 +5342,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_22_matcher<CharT>::to_string() -> std::string{return R"((aA|bB){1,5}+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_22_matcher<CharT>::to_string() -> std::string{return R"((aA|bB){1,5}+(aA|bB))"; }
 
 
 
@@ -5367,8 +5476,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_23_matcher<CharT>::to_string() -> std::string{return R"((aA)?+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_23_matcher<CharT>::to_string() -> std::string{return R"((aA)?+(aA))"; }
 
 
 
@@ -5644,8 +5752,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_24_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)?+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_24_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)?+(aA|bB))"; }
 
 
 
@@ -5766,8 +5873,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_25_matcher<CharT>::to_string() -> std::string{return R"((aA)++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_25_matcher<CharT>::to_string() -> std::string{return R"((aA)++b)"; }
 
 
 
@@ -5959,8 +6065,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_26_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_26_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)++b)"; }
 
 
 
@@ -6081,8 +6186,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_27_matcher<CharT>::to_string() -> std::string{return R"((aA)*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_27_matcher<CharT>::to_string() -> std::string{return R"((aA)*+b)"; }
 
 
 
@@ -6274,8 +6378,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_28_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_28_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)*+b)"; }
 
 
 
@@ -6396,8 +6499,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_29_matcher<CharT>::to_string() -> std::string{return R"((aA){1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_29_matcher<CharT>::to_string() -> std::string{return R"((aA){1,5}+b)"; }
 
 
 
@@ -6589,8 +6691,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_30_matcher<CharT>::to_string() -> std::string{return R"((aA|bB){1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_30_matcher<CharT>::to_string() -> std::string{return R"((aA|bB){1,5}+b)"; }
 
 
 
@@ -6711,8 +6812,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_31_matcher<CharT>::to_string() -> std::string{return R"((aA)?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_31_matcher<CharT>::to_string() -> std::string{return R"((aA)?+b)"; }
 
 
 
@@ -6904,8 +7004,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_32_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_32_matcher<CharT>::to_string() -> std::string{return R"((aA|bB)?+b)"; }
 
 
 
@@ -7053,8 +7152,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_33_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)++(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_33_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)++(aA))"; }
 
 
 
@@ -7344,8 +7442,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_34_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)++(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_34_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)++(aA|bB))"; }
 
 
 
@@ -7493,8 +7590,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_35_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)*+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_35_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)*+(aA))"; }
 
 
 
@@ -7784,8 +7880,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_36_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)*+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_36_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)*+(aA|bB))"; }
 
 
 
@@ -7933,8 +8028,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_37_matcher<CharT>::to_string() -> std::string{return R"(foo(aA){1,5}+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_37_matcher<CharT>::to_string() -> std::string{return R"(foo(aA){1,5}+(aA))"; }
 
 
 
@@ -8224,8 +8318,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_38_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB){1,5}+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_38_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB){1,5}+(aA|bB))"; }
 
 
 
@@ -8373,8 +8466,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_39_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)?+(aA))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_39_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)?+(aA))"; }
 
 
 
@@ -8664,8 +8756,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_40_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)?+(aA|bB))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_40_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)?+(aA|bB))"; }
 
 
 
@@ -8800,8 +8891,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_41_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_41_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)++b)"; }
 
 
 
@@ -9007,8 +9097,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_42_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)++b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_42_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)++b)"; }
 
 
 
@@ -9143,8 +9232,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_43_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_43_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)*+b)"; }
 
 
 
@@ -9350,8 +9438,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_44_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)*+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_44_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)*+b)"; }
 
 
 
@@ -9486,8 +9573,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_45_matcher<CharT>::to_string() -> std::string{return R"(foo(aA){1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_45_matcher<CharT>::to_string() -> std::string{return R"(foo(aA){1,5}+b)"; }
 
 
 
@@ -9693,8 +9779,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_46_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB){1,5}+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_46_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB){1,5}+b)"; }
 
 
 
@@ -9829,8 +9914,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_47_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_47_matcher<CharT>::to_string() -> std::string{return R"(foo(aA)?+b)"; }
 
 
 
@@ -10036,8 +10120,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_13_possessive_modifier::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_48_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)?+b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_13_possessive_modifier::regex_48_matcher<CharT>::to_string() -> std::string{return R"(foo(aA|bB)?+b)"; }
 
 
 #line 268 "pure2-regex_13_possessive_modifier.cpp2"

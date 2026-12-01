@@ -56,6 +56,39 @@ public: [[nodiscard]] static auto from_code(cpp2::impl::in<std::string_view> s) 
 #line 9 "pure2-enum.cpp2"
 };
 
+
+constexpr skat_game::skat_game(cpp2::impl::in<cpp2::i64> _val)
+                                                          : _value{ cpp2::unchecked_narrow<cpp2::i8>(_val) } {  }
+constexpr auto skat_game::operator=(cpp2::impl::in<cpp2::i64> _val) -> skat_game&  { 
+                                                          _value = cpp2::unchecked_narrow<cpp2::i8>(_val);
+                                                          return *this; }
+inline CPP2_CONSTEXPR skat_game skat_game::diamonds{ 9 };
+
+inline CPP2_CONSTEXPR skat_game skat_game::hearts{ 10 };
+
+inline CPP2_CONSTEXPR skat_game skat_game::spades{ 11 };
+
+inline CPP2_CONSTEXPR skat_game skat_game::clubs{ 12 };
+
+inline CPP2_CONSTEXPR skat_game skat_game::grand{ 20 };
+
+inline CPP2_CONSTEXPR skat_game skat_game::null{ 23 };
+
+[[nodiscard]] constexpr auto skat_game::get_raw_value() const& -> cpp2::i8 { return _value; }
+constexpr skat_game::skat_game()
+                                        : _value{ diamonds._value }{}
+constexpr skat_game::skat_game(skat_game const& that)
+                                              : _value{ that._value }{}
+constexpr auto skat_game::operator=(skat_game const& that) -> skat_game& {
+                                              _value = that._value;
+                                              return *this;}
+constexpr skat_game::skat_game(skat_game&& that) noexcept
+                                              : _value{ std::move(that)._value }{}
+constexpr auto skat_game::operator=(skat_game&& that) noexcept -> skat_game& {
+                                              _value = std::move(that)._value;
+                                              return *this;}
+
+#line 11 "pure2-enum.cpp2"
 class janus {
 
 #line 15 "pure2-enum.cpp2"
@@ -80,7 +113,37 @@ public: [[nodiscard]] static auto from_code(cpp2::impl::in<std::string_view> s) 
 
 #line 19 "pure2-enum.cpp2"
 };
+#line 15 "pure2-enum.cpp2"
+    constexpr auto janus::flip() & -> void{
+        if ((*this) == past) {(*this) = future; }
+        else {(*this) = past; }
+    }
 
+
+    constexpr janus::janus(cpp2::impl::in<cpp2::i64> _val)
+                                                          : _value{ cpp2::unchecked_narrow<cpp2::i8>(_val) } {  }
+constexpr auto janus::operator=(cpp2::impl::in<cpp2::i64> _val) -> janus&  { 
+                                                          _value = cpp2::unchecked_narrow<cpp2::i8>(_val);
+                                                          return *this; }
+inline CPP2_CONSTEXPR janus janus::past{ 0 };
+
+inline CPP2_CONSTEXPR janus janus::future{ 1 };
+
+[[nodiscard]] constexpr auto janus::get_raw_value() const& -> cpp2::i8 { return _value; }
+constexpr janus::janus()
+                                        : _value{ past._value }{}
+constexpr janus::janus(janus const& that)
+                                              : _value{ that._value }{}
+constexpr auto janus::operator=(janus const& that) -> janus& {
+                                              _value = that._value;
+                                              return *this;}
+constexpr janus::janus(janus&& that) noexcept
+                                              : _value{ std::move(that)._value }{}
+constexpr auto janus::operator=(janus&& that) noexcept -> janus& {
+                                              _value = std::move(that)._value;
+                                              return *this;}
+
+#line 21 "pure2-enum.cpp2"
 class file_attributes {
 private: cpp2::u8 _value; private: constexpr file_attributes(cpp2::impl::in<cpp2::i64> _val);
 
@@ -122,128 +185,6 @@ public: [[nodiscard]] static auto from_code(cpp2::impl::in<std::string_view> s) 
 
 auto main() -> int;
 
-//=== Cpp2 function definitions =================================================
-
-#line 1 "pure2-enum.cpp2"
-
-#line 1 "pure2-enum.cpp2"
-
-constexpr skat_game::skat_game(cpp2::impl::in<cpp2::i64> _val)
-                                                          : _value{ cpp2::unchecked_narrow<cpp2::i8>(_val) } {  }
-constexpr auto skat_game::operator=(cpp2::impl::in<cpp2::i64> _val) -> skat_game&  { 
-                                                          _value = cpp2::unchecked_narrow<cpp2::i8>(_val);
-                                                          return *this; }
-inline CPP2_CONSTEXPR skat_game skat_game::diamonds{ 9 };
-
-inline CPP2_CONSTEXPR skat_game skat_game::hearts{ 10 };
-
-inline CPP2_CONSTEXPR skat_game skat_game::spades{ 11 };
-
-inline CPP2_CONSTEXPR skat_game skat_game::clubs{ 12 };
-
-inline CPP2_CONSTEXPR skat_game skat_game::grand{ 20 };
-
-inline CPP2_CONSTEXPR skat_game skat_game::null{ 23 };
-
-[[nodiscard]] constexpr auto skat_game::get_raw_value() const& -> cpp2::i8 { return _value; }
-constexpr skat_game::skat_game()
-                                        : _value{ diamonds._value }{}
-constexpr skat_game::skat_game(skat_game const& that)
-                                              : _value{ that._value }{}
-constexpr auto skat_game::operator=(skat_game const& that) -> skat_game& {
-                                              _value = that._value;
-                                              return *this;}
-constexpr skat_game::skat_game(skat_game&& that) noexcept
-                                              : _value{ std::move(that)._value }{}
-constexpr auto skat_game::operator=(skat_game&& that) noexcept -> skat_game& {
-                                              _value = std::move(that)._value;
-                                              return *this;}
-[[nodiscard]] auto skat_game::to_string_impl(cpp2::impl::in<std::string_view> prefix) const& -> std::string{
-
-auto pref {cpp2::to_string(prefix)}; 
-if ((*this) == skat_game::diamonds) {return pref + "diamonds"; }
-if ((*this) == skat_game::hearts) {return pref + "hearts"; }
-if ((*this) == skat_game::spades) {return pref + "spades"; }
-if ((*this) == skat_game::clubs) {return pref + "clubs"; }
-if ((*this) == skat_game::grand) {return pref + "grand"; }
-if ((*this) == skat_game::null) {return cpp2::move(pref) + "null"; }
-return "invalid skat_game value"; 
-}
-
-[[nodiscard]] auto skat_game::to_string() const& -> std::string { return to_string_impl(""); }
-[[nodiscard]] auto skat_game::to_code() const& -> std::string { return to_string_impl("skat_game::"); }
-[[nodiscard]] auto skat_game::from_string(cpp2::impl::in<std::string_view> s) -> skat_game{
-
-auto x {s}; 
-if ("diamonds" == x) {return skat_game::diamonds; }
-else {if ("hearts" == x) {return skat_game::hearts; }
-else {if ("spades" == x) {return skat_game::spades; }
-else {if ("clubs" == x) {return skat_game::clubs; }
-else {if ("grand" == x) {return skat_game::grand; }
-else {if ("null" == cpp2::move(x)) {return skat_game::null; }
-#line 1 "pure2-enum.cpp2"
-}}}}}
-CPP2_UFCS(report_violation)(cpp2::type_safety, CPP2_UFCS(c_str)(("can't convert string '" + cpp2::to_string(s) + "' to enum of type skat_game")));
-return skat_game::diamonds; 
-}
-
-[[nodiscard]] auto skat_game::from_code(cpp2::impl::in<std::string_view> s) -> skat_game{
-std::string str {s}; return from_string(cpp2::string_util::replace_all(cpp2::move(str), "skat_game::", "")); }
-
-#line 15 "pure2-enum.cpp2"
-    constexpr auto janus::flip() & -> void{
-        if ((*this) == past) {(*this) = future; }
-        else {(*this) = past; }
-    }
-
-
-    constexpr janus::janus(cpp2::impl::in<cpp2::i64> _val)
-                                                          : _value{ cpp2::unchecked_narrow<cpp2::i8>(_val) } {  }
-
-constexpr auto janus::operator=(cpp2::impl::in<cpp2::i64> _val) -> janus&  { 
-                                                          _value = cpp2::unchecked_narrow<cpp2::i8>(_val);
-                                                          return *this; }
-inline CPP2_CONSTEXPR janus janus::past{ 0 };
-
-inline CPP2_CONSTEXPR janus janus::future{ 1 };
-
-[[nodiscard]] constexpr auto janus::get_raw_value() const& -> cpp2::i8 { return _value; }
-constexpr janus::janus()
-                                        : _value{ past._value }{}
-constexpr janus::janus(janus const& that)
-                                              : _value{ that._value }{}
-constexpr auto janus::operator=(janus const& that) -> janus& {
-                                              _value = that._value;
-                                              return *this;}
-constexpr janus::janus(janus&& that) noexcept
-                                              : _value{ std::move(that)._value }{}
-constexpr auto janus::operator=(janus&& that) noexcept -> janus& {
-                                              _value = std::move(that)._value;
-                                              return *this;}
-[[nodiscard]] auto janus::to_string_impl(cpp2::impl::in<std::string_view> prefix) const& -> std::string{
-
-    auto pref {cpp2::to_string(prefix)}; 
-    if ((*this) == janus::past) {return pref + "past"; }
-    if ((*this) == janus::future) {return cpp2::move(pref) + "future"; }
-    return "invalid janus value"; 
-    }
-
-    [[nodiscard]] auto janus::to_string() const& -> std::string { return to_string_impl(""); }
-[[nodiscard]] auto janus::to_code() const& -> std::string { return to_string_impl("janus::"); }
-[[nodiscard]] auto janus::from_string(cpp2::impl::in<std::string_view> s) -> janus{
-
-    auto x {s}; 
-    if ("past" == x) {return janus::past; }
-    else {if ("future" == cpp2::move(x)) {return janus::future; }
-#line 1 "pure2-enum.cpp2"
-}
-CPP2_UFCS(report_violation)(cpp2::type_safety, CPP2_UFCS(c_str)(("can't convert string '" + cpp2::to_string(s) + "' to enum of type janus")));
-return janus::past; 
-}
-
-[[nodiscard]] auto janus::from_code(cpp2::impl::in<std::string_view> s) -> janus{
-std::string str {s}; return from_string(cpp2::string_util::replace_all(cpp2::move(str), "janus::", "")); }
-
 constexpr file_attributes::file_attributes(cpp2::impl::in<cpp2::i64> _val)
                                                           : _value{ cpp2::unchecked_narrow<cpp2::u8>(_val) } {  }
 
@@ -282,6 +223,67 @@ constexpr file_attributes::file_attributes(file_attributes&& that) noexcept
 constexpr auto file_attributes::operator=(file_attributes&& that) noexcept -> file_attributes& {
                                               _value = std::move(that)._value;
                                               return *this;}
+
+
+//=== Cpp2 function definitions =================================================
+
+#line 1 "pure2-enum.cpp2"
+
+#line 1 "pure2-enum.cpp2"
+[[nodiscard]] auto skat_game::to_string_impl(cpp2::impl::in<std::string_view> prefix) const& -> std::string{
+
+auto pref {cpp2::to_string(prefix)}; 
+if ((*this) == skat_game::diamonds) {return pref + "diamonds"; }
+if ((*this) == skat_game::hearts) {return pref + "hearts"; }
+if ((*this) == skat_game::spades) {return pref + "spades"; }
+if ((*this) == skat_game::clubs) {return pref + "clubs"; }
+if ((*this) == skat_game::grand) {return pref + "grand"; }
+if ((*this) == skat_game::null) {return cpp2::move(pref) + "null"; }
+return "invalid skat_game value"; 
+}
+
+[[nodiscard]] auto skat_game::to_string() const& -> std::string { return to_string_impl(""); }
+[[nodiscard]] auto skat_game::to_code() const& -> std::string { return to_string_impl("skat_game::"); }
+[[nodiscard]] auto skat_game::from_string(cpp2::impl::in<std::string_view> s) -> skat_game{
+
+auto x {s}; 
+if ("diamonds" == x) {return skat_game::diamonds; }
+else {if ("hearts" == x) {return skat_game::hearts; }
+else {if ("spades" == x) {return skat_game::spades; }
+else {if ("clubs" == x) {return skat_game::clubs; }
+else {if ("grand" == x) {return skat_game::grand; }
+else {if ("null" == cpp2::move(x)) {return skat_game::null; }}}}}}
+CPP2_UFCS(report_violation)(cpp2::type_safety, CPP2_UFCS(c_str)(("can't convert string '" + cpp2::to_string(s) + "' to enum of type skat_game")));
+return skat_game::diamonds; 
+}
+
+[[nodiscard]] auto skat_game::from_code(cpp2::impl::in<std::string_view> s) -> skat_game{
+std::string str {s}; return from_string(cpp2::string_util::replace_all(cpp2::move(str), "skat_game::", "")); }
+
+
+[[nodiscard]] auto janus::to_string_impl(cpp2::impl::in<std::string_view> prefix) const& -> std::string{
+
+auto pref {cpp2::to_string(prefix)}; 
+if ((*this) == janus::past) {return pref + "past"; }
+if ((*this) == janus::future) {return cpp2::move(pref) + "future"; }
+return "invalid janus value"; 
+}
+
+[[nodiscard]] auto janus::to_string() const& -> std::string { return to_string_impl(""); }
+[[nodiscard]] auto janus::to_code() const& -> std::string { return to_string_impl("janus::"); }
+[[nodiscard]] auto janus::from_string(cpp2::impl::in<std::string_view> s) -> janus{
+
+auto x {s}; 
+if ("past" == x) {return janus::past; }
+else {if ("future" == cpp2::move(x)) {return janus::future; }}
+CPP2_UFCS(report_violation)(cpp2::type_safety, CPP2_UFCS(c_str)(("can't convert string '" + cpp2::to_string(s) + "' to enum of type janus")));
+return janus::past; 
+}
+
+[[nodiscard]] auto janus::from_code(cpp2::impl::in<std::string_view> s) -> janus{
+std::string str {s}; return from_string(cpp2::string_util::replace_all(cpp2::move(str), "janus::", "")); }
+
+
 [[nodiscard]] auto file_attributes::to_string_impl(cpp2::impl::in<std::string_view> prefix, cpp2::impl::in<std::string_view> separator) const& -> std::string{
 
 std::string ret {"("}; 
@@ -309,9 +311,7 @@ else {if ("current" == x) {ret |= file_attributes::current;}
 else {if ("obsolete" == x) {ret |= file_attributes::obsolete;}
 else {if ("cached_and_current" == x) {ret |= file_attributes::cached_and_current;}
 else {if ("none" == x) {ret |= file_attributes::none;}
-else {goto BREAK_outer;}
-#line 1 "pure2-enum.cpp2"
-}}}}
+else {goto BREAK_outer;}}}}}
 }
 
 return ret; 

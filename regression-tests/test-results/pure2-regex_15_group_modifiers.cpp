@@ -1130,6 +1130,157 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_49_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_50_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_51_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_52_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_53_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_15_group_modifiers.cpp2"
@@ -1423,8 +1574,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_01_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_01_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
 
 
 
@@ -1504,8 +1654,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_02_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_02_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
 
 
 
@@ -1572,8 +1721,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_03_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_03_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
 
 
 
@@ -1653,8 +1801,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_04_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_04_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
 
 
 
@@ -1721,8 +1868,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_05_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_05_matcher<CharT>::to_string() -> std::string{return R"((?:(?i)a)b)"; }
 
 
 
@@ -1802,8 +1948,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_06_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_06_matcher<CharT>::to_string() -> std::string{return R"(((?i)a)b)"; }
 
 
 
@@ -1870,8 +2015,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_07_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_07_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
 
 
 
@@ -1951,8 +2095,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_08_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_08_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
 
 
 
@@ -2019,8 +2162,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_09_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_09_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
 
 
 
@@ -2100,8 +2242,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_10_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_10_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
 
 
 
@@ -2168,8 +2309,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_11_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_11_matcher<CharT>::to_string() -> std::string{return R"((?i:a)b)"; }
 
 
 
@@ -2249,8 +2389,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_12_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_12_matcher<CharT>::to_string() -> std::string{return R"(((?i:a))b)"; }
 
 
 
@@ -2317,8 +2456,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_13_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_13_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
 
 
 
@@ -2398,8 +2536,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_14_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_14_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
 
 
 
@@ -2466,8 +2603,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_15_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_15_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
 
 
 
@@ -2547,8 +2683,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_16_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_16_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
 
 
 
@@ -2615,8 +2750,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_17_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_17_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
 
 
 
@@ -2696,8 +2830,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_18_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_18_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
 
 
 
@@ -2764,8 +2897,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_19_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_19_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
 
 
 
@@ -2845,8 +2977,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_20_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_20_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
 
 
 
@@ -2913,8 +3044,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_21_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_21_matcher<CharT>::to_string() -> std::string{return R"('(?:(?-i)a)b'i)"; }
 
 
 
@@ -2994,8 +3124,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_22_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_22_matcher<CharT>::to_string() -> std::string{return R"('((?-i)a)b'i)"; }
 
 
 
@@ -3062,8 +3191,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_23_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_23_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
 
 
 
@@ -3143,8 +3271,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_24_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_24_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
 
 
 
@@ -3211,8 +3338,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_25_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_25_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
 
 
 
@@ -3292,8 +3418,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_26_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_26_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
 
 
 
@@ -3360,8 +3485,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_27_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_27_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
 
 
 
@@ -3441,8 +3565,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_28_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_28_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
 
 
 
@@ -3509,8 +3632,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_29_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_29_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
 
 
 
@@ -3590,8 +3712,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_30_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_30_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
 
 
 
@@ -3658,8 +3779,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_31_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_31_matcher<CharT>::to_string() -> std::string{return R"('(?-i:a)b'i)"; }
 
 
 
@@ -3739,8 +3859,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_32_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_32_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a))b'i)"; }
 
 
 
@@ -3821,8 +3940,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_33_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a.))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_33_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a.))b'i)"; }
 
 
 
@@ -3903,8 +4021,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_34_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a\N))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_34_matcher<CharT>::to_string() -> std::string{return R"('((?-i:a\N))b'i)"; }
 
 
 
@@ -3985,8 +4102,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_35_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a.))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_35_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a.))b'i)"; }
 
 
 
@@ -4067,8 +4183,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_36_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a\N))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_36_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a\N))b'i)"; }
 
 
 
@@ -4149,8 +4264,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_37_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a.))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_37_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a.))b'i)"; }
 
 
 
@@ -4231,8 +4345,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_38_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a\N))b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_38_matcher<CharT>::to_string() -> std::string{return R"('((?s-i:a\N))b'i)"; }
 
 
 
@@ -4272,8 +4385,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::rege
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_39_matcher<CharT>::to_string() -> std::string{return R"((?i:.[b].))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_39_matcher<CharT>::to_string() -> std::string{return R"((?i:.[b].))"; }
 
 
 
@@ -4313,8 +4425,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::rege
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_40_matcher<CharT>::to_string() -> std::string{return R"((?i:\N[b]\N))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_40_matcher<CharT>::to_string() -> std::string{return R"((?i:\N[b]\N))"; }
 
 
 
@@ -4495,8 +4606,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_41_matcher<CharT>::to_string() -> std::string{return R"(^(?:a?b?)*$)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_41_matcher<CharT>::to_string() -> std::string{return R"(^(?:a?b?)*$)"; }
 
 
 
@@ -4604,8 +4714,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_42_matcher<CharT>::to_string() -> std::string{return R"(((?s)^a(.))((?m)^b$))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_42_matcher<CharT>::to_string() -> std::string{return R"(((?s)^a(.))((?m)^b$))"; }
 
 
 
@@ -4671,8 +4780,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_43_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b$))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_43_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b$))"; }
 
 
 
@@ -4724,8 +4832,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_44_matcher<CharT>::to_string() -> std::string{return R"((?m)^b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_44_matcher<CharT>::to_string() -> std::string{return R"((?m)^b)"; }
 
 
 
@@ -4790,8 +4897,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_45_matcher<CharT>::to_string() -> std::string{return R"((?m)^(b))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_45_matcher<CharT>::to_string() -> std::string{return R"((?m)^(b))"; }
 
 
 
@@ -4856,8 +4962,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_46_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_46_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b))"; }
 
 
 
@@ -4936,8 +5041,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_47_matcher<CharT>::to_string() -> std::string{return R"(\n((?m)^b))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_47_matcher<CharT>::to_string() -> std::string{return R"(\n((?m)^b))"; }
 
 
 
@@ -4989,8 +5093,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_48_matcher<CharT>::to_string() -> std::string{return R"(^b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_48_matcher<CharT>::to_string() -> std::string{return R"(^b)"; }
 
 
 
@@ -5055,8 +5158,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_49_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_49_matcher<CharT>::to_string() -> std::string{return R"(()^b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_49_matcher<CharT>::to_string() -> std::string{return R"(()^b)"; }
 
 
 
@@ -5121,8 +5223,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_50_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_50_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_50_matcher<CharT>::to_string() -> std::string{return R"(((?m)^b))"; }
 
 
 
@@ -5173,8 +5274,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_51_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_51_matcher<CharT>::to_string() -> std::string{return R"('(?:foo)'n)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_51_matcher<CharT>::to_string() -> std::string{return R"('(?:foo)'n)"; }
 
 
 
@@ -5252,8 +5352,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_52_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_52_matcher<CharT>::to_string() -> std::string{return R"('(?-n)(foo)(?n)(?:bar)'n)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_52_matcher<CharT>::to_string() -> std::string{return R"('(?-n)(foo)(?n)(?:bar)'n)"; }
 
 
 
@@ -5331,8 +5430,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_15_group_modifiers::regex_53_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_53_matcher<CharT>::to_string() -> std::string{return R"('(?-n:(foo)(?n:(?:bar)))'n)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_15_group_modifiers::regex_53_matcher<CharT>::to_string() -> std::string{return R"('(?-n:(foo)(?n:(?:bar)))'n)"; }
 
 
 #line 278 "pure2-regex_15_group_modifiers.cpp2"

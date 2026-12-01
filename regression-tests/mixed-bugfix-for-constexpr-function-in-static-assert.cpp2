@@ -1,0 +1,16 @@
+#include <iostream>
+
+add: (a: int, b: int) -> int == { return a + b; }
+
+scale: @struct type = {
+    factor: int;
+    apply: (this, v: int) -> int == factor * v;
+}
+
+//  Cpp1 code after a Cpp2 section can call its '==' functions at compile time
+static_assert(add(5, 6) == 11);
+static_assert(scale(2).apply(add(1, 2)) == 6);
+
+int main() {
+    std::cout << add(5, 6) << " " << scale(2).apply(3) << "\n";
+}

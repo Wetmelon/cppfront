@@ -91,6 +91,15 @@ CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) ;
 };
 
 
+constexpr B::B(auto&& m_)
+requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) 
+                                                          : m{ CPP2_FORWARD(m_) }{}
+constexpr auto B::operator=(auto&& m_) -> B& 
+requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) {
+                                                          m = CPP2_FORWARD(m_);
+                                                          return *this;}
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-bugfix-for-ufcs-arguments.cpp2"
@@ -174,11 +183,3 @@ namespace ns {
 #line 70 "pure2-bugfix-for-ufcs-arguments.cpp2"
   auto B::f() const& -> void{CPP2_UFCS(f)(m); }
 
-  constexpr B::B(auto&& m_)
-requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) 
-                                                          : m{ CPP2_FORWARD(m_) }{}
-
-constexpr auto B::operator=(auto&& m_) -> B& 
-requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) {
-                                                          m = CPP2_FORWARD(m_);
-                                                          return *this;}

@@ -41,6 +41,19 @@ public: explicit widget();
 #line 5 "pure2-types-value-types-via-meta-functions.cpp2"
 };
 
+
+constexpr widget::widget(widget const& that)
+                                 : val{ that.val }{}
+constexpr auto widget::operator=(widget const& that) -> widget& {
+                                 val = that.val;
+                                 return *this;}
+constexpr widget::widget(widget&& that) noexcept
+                                 : val{ std::move(that).val }{}
+constexpr auto widget::operator=(widget&& that) noexcept -> widget& {
+                                 val = std::move(that).val;
+                                 return *this;}
+
+#line 7 "pure2-types-value-types-via-meta-functions.cpp2"
 class w_widget {
     private: int val {0}; 
     public: w_widget(cpp2::impl::in<int> i);
@@ -57,6 +70,19 @@ public: explicit w_widget();
 #line 10 "pure2-types-value-types-via-meta-functions.cpp2"
 };
 
+
+constexpr w_widget::w_widget(w_widget const& that)
+                                 : val{ that.val }{}
+constexpr auto w_widget::operator=(w_widget const& that) -> w_widget& {
+                                 val = that.val;
+                                 return *this;}
+constexpr w_widget::w_widget(w_widget&& that) noexcept
+                                 : val{ std::move(that).val }{}
+constexpr auto w_widget::operator=(w_widget&& that) noexcept -> w_widget& {
+                                 val = std::move(that).val;
+                                 return *this;}
+
+#line 12 "pure2-types-value-types-via-meta-functions.cpp2"
 class p_widget {
     private: int val {0}; 
     public: p_widget(cpp2::impl::in<int> i);
@@ -78,6 +104,19 @@ auto main() -> int;
 #line 23 "pure2-types-value-types-via-meta-functions.cpp2"
 template<typename T> auto test() -> void;
 
+constexpr p_widget::p_widget(p_widget const& that)
+                                 : val{ that.val }{}
+
+constexpr auto p_widget::operator=(p_widget const& that) -> p_widget& {
+                                 val = that.val;
+                                 return *this;}
+constexpr p_widget::p_widget(p_widget&& that) noexcept
+                                 : val{ std::move(that).val }{}
+constexpr auto p_widget::operator=(p_widget&& that) noexcept -> p_widget& {
+                                 val = std::move(that).val;
+                                 return *this;}
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-types-value-types-via-meta-functions.cpp2"
@@ -91,18 +130,8 @@ template<typename T> auto test() -> void;
                                       return *this; }
 
 
-    constexpr widget::widget(widget const& that)
-                                 : val{ that.val }{}
+    widget::widget(){}
 
-constexpr auto widget::operator=(widget const& that) -> widget& {
-                                 val = that.val;
-                                 return *this;}
-constexpr widget::widget(widget&& that) noexcept
-                                 : val{ std::move(that).val }{}
-constexpr auto widget::operator=(widget&& that) noexcept -> widget& {
-                                 val = std::move(that).val;
-                                 return *this;}
-widget::widget(){}
 #line 9 "pure2-types-value-types-via-meta-functions.cpp2"
     w_widget::w_widget(cpp2::impl::in<int> i)
                                       : val{ i }{}
@@ -112,18 +141,8 @@ widget::widget(){}
                                       return *this; }
 
 
-    constexpr w_widget::w_widget(w_widget const& that)
-                                 : val{ that.val }{}
+    w_widget::w_widget(){}
 
-constexpr auto w_widget::operator=(w_widget const& that) -> w_widget& {
-                                 val = that.val;
-                                 return *this;}
-constexpr w_widget::w_widget(w_widget&& that) noexcept
-                                 : val{ std::move(that).val }{}
-constexpr auto w_widget::operator=(w_widget&& that) noexcept -> w_widget& {
-                                 val = std::move(that).val;
-                                 return *this;}
-w_widget::w_widget(){}
 #line 14 "pure2-types-value-types-via-meta-functions.cpp2"
     p_widget::p_widget(cpp2::impl::in<int> i)
                                       : val{ i }{}
@@ -133,18 +152,8 @@ w_widget::w_widget(){}
                                       return *this; }
 
 
-    constexpr p_widget::p_widget(p_widget const& that)
-                                 : val{ that.val }{}
+    p_widget::p_widget(){}
 
-constexpr auto p_widget::operator=(p_widget const& that) -> p_widget& {
-                                 val = that.val;
-                                 return *this;}
-constexpr p_widget::p_widget(p_widget&& that) noexcept
-                                 : val{ std::move(that).val }{}
-constexpr auto p_widget::operator=(p_widget&& that) noexcept -> p_widget& {
-                                 val = std::move(that).val;
-                                 return *this;}
-p_widget::p_widget(){}
 #line 17 "pure2-types-value-types-via-meta-functions.cpp2"
 auto main() -> int{
     test<widget>();

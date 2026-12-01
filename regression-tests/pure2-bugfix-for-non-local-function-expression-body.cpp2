@@ -1,0 +1,31 @@
+//  The declarations in the body of a function expression that is not in a
+//  function body, such as one in the initializer of a namespace-scope '=='
+//  object or of a data member, are emitted with the rest of its body
+
+n: namespace = {
+    gain: double == 9.81;
+
+    //  The local 'gain' hides n::gain
+    x: _ == :() -> _ = {
+        gain := 1.0;
+        return gain;
+    }();
+
+    y: _ == :() -> _ = { c: int == 2; return c; }();
+
+    z: _ == :() -> _ = {
+        v := 4;
+        return :() -> int = { w := v$; return w; }();
+    }();
+}
+
+t: type = {
+    public m: int = :() -> int = { v := 5; return v; }();
+    k: int == :() -> int = { v := 6; return v; }();
+}
+
+main: () = {
+    static_assert(n::x == 1.0 && n::y == 2 && n::z == 4 && t::k == 6);
+    a: t = ();
+    std::cout << n::x << " " << a.m << "\n";
+}

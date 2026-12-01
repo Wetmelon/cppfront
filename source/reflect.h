@@ -740,6 +740,22 @@ public: binary_expression(binary_expression&& that) noexcept;
 #line 834 "reflect.h2"
 };
 
+
+template <String Name, typename Term> template <typename T> constexpr binary_expression<Name,Term>::term_t<T>::term_t(term_t const& that)
+                                 : op{ that.op }
+                                 , term{ that.term }{}
+template <String Name, typename Term> template <typename T> constexpr auto binary_expression<Name,Term>::term_t<T>::operator=(term_t const& that) -> term_t& {
+                                 op = that.op;
+                                 term = that.term;
+                                 return *this;}
+template <String Name, typename Term> template <typename T> constexpr binary_expression<Name,Term>::term_t<T>::term_t(term_t&& that) noexcept
+                                 : op{ std::move(that).op }
+                                 , term{ std::move(that).term }{}
+template <String Name, typename Term> template <typename T> constexpr auto binary_expression<Name,Term>::term_t<T>::operator=(term_t&& that) noexcept -> term_t& {
+                                 op = std::move(that).op;
+                                 term = std::move(that).term;
+                                 return *this;}
+
 #line 840 "reflect.h2"
 class expression_list
 : public reflection_base<expression_list_node> {
@@ -1418,6 +1434,12 @@ auto javascript(meta::type_declaration& t) -> void;
 
 #line 2704 "reflect.h2"
 auto sample_print(cpp2::impl::in<std::string_view> s, cpp2::impl::in<cpp2::i32> indent) -> void;
+
+constexpr value_member_info::value_member_info(auto const& name_, auto const& type_, auto const& value_)
+                                                                : name{ name_ }
+                                                                , type{ type_ }
+                                                                , value{ value_ }{}
+
 
 #line 2712 "reflect.h2"
 class simple_traverser {
@@ -2126,6 +2148,15 @@ public: constexpr primal_fwd_rws_name();
 #line 5512 "reflect.h2"
 };
 
+
+constexpr autodiff_expression_handler::primal_fwd_rws_name::primal_fwd_rws_name(auto const& primal_, auto const& fwd_, auto const& rws_, auto const& active_)
+                                                                        : primal{ primal_ }
+                                                                        , fwd{ fwd_ }
+                                                                        , rws{ rws_ }
+                                                                        , active{ active_ }{}
+constexpr autodiff_expression_handler::primal_fwd_rws_name::primal_fwd_rws_name(){}
+
+#line 5514 "reflect.h2"
 class autodiff_stmt_handler: public simple_traverser, public autodiff_handler_base {
 
 #line 5518 "reflect.h2"
@@ -2313,6 +2344,49 @@ public: [[nodiscard]] static auto from_code(cpp2::impl::in<std::string_view> s) 
 #line 6344 "reflect.h2"
 };
 
+
+constexpr expression_flags::expression_flags(cpp2::impl::in<cpp2::i64> _val)
+                                                          : _value{ cpp2::unchecked_narrow<cpp2::u8>(_val) } {  }
+constexpr auto expression_flags::operator=(cpp2::impl::in<cpp2::i64> _val) -> expression_flags&  { 
+                                                          _value = cpp2::unchecked_narrow<cpp2::u8>(_val);
+                                                          return *this; }
+constexpr auto expression_flags::operator|=(expression_flags const& that) & -> decltype(auto) { return _value |= that._value; }
+constexpr auto expression_flags::operator&=(expression_flags const& that) & -> decltype(auto) { return _value &= that._value; }
+constexpr auto expression_flags::operator^=(expression_flags const& that) & -> decltype(auto) { return _value ^= that._value; }
+[[nodiscard]] constexpr auto expression_flags::operator|(expression_flags const& that) const& -> expression_flags { return _value | that._value; }
+[[nodiscard]] constexpr auto expression_flags::operator&(expression_flags const& that) const& -> expression_flags { return _value & that._value; }
+[[nodiscard]] constexpr auto expression_flags::operator^(expression_flags const& that) const& -> expression_flags { return _value ^ that._value; }
+[[nodiscard]] constexpr auto expression_flags::has(expression_flags const& that) const& -> bool { return _value & that._value; }
+constexpr auto expression_flags::set(expression_flags const& that) & -> void{_value |= that._value;}
+constexpr auto expression_flags::clear(expression_flags const& that) & -> void{_value &= ~that._value;}
+inline CPP2_CONSTEXPR expression_flags expression_flags::case_insensitive{ 1 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::multiple_lines{ 2 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::single_line{ 4 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::no_group_captures{ 8 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::perl_code_syntax{ 16 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::perl_code_syntax_in_classes{ 32 };
+
+inline CPP2_CONSTEXPR expression_flags expression_flags::none{ 0 };
+
+[[nodiscard]] constexpr auto expression_flags::get_raw_value() const& -> cpp2::u8 { return _value; }
+constexpr expression_flags::expression_flags()
+                                        : _value{ none._value }{}
+constexpr expression_flags::expression_flags(expression_flags const& that)
+                                              : _value{ that._value }{}
+constexpr auto expression_flags::operator=(expression_flags const& that) -> expression_flags& {
+                                              _value = that._value;
+                                              return *this;}
+constexpr expression_flags::expression_flags(expression_flags&& that) noexcept
+                                              : _value{ std::move(that)._value }{}
+constexpr auto expression_flags::operator=(expression_flags&& that) noexcept -> expression_flags& {
+                                              _value = std::move(that)._value;
+                                              return *this;}
+
 #line 6352 "reflect.h2"
 class regex_token
  {
@@ -2484,9 +2558,17 @@ public: constexpr parse_context_group_state();
 #line 6547 "reflect.h2"
 };
 
+
+constexpr parse_context_group_state::parse_context_group_state(auto const& cur_match_list_, auto const& alternate_match_lists_, auto const& modifiers_)
+                                                                                               : cur_match_list{ cur_match_list_ }
+                                                                                               , alternate_match_lists{ alternate_match_lists_ }
+                                                                                               , modifiers{ modifiers_ }{}
+constexpr parse_context_group_state::parse_context_group_state(){}
+
 #line 6550 "reflect.h2"
 //  State for the branch reset. Takes care of the group numbering. See '(|<pattern>)'.
 //
+#line 6552 "reflect.h2"
 class parse_context_branch_reset_state
  {
     public: bool is_active {false}; // If we have a branch reset group.
@@ -2515,11 +2597,20 @@ public: constexpr parse_context_branch_reset_state();
 #line 6588 "reflect.h2"
 };
 
+
+constexpr parse_context_branch_reset_state::parse_context_branch_reset_state(auto const& is_active_, auto const& cur_group_, auto const& max_group_, auto const& from_)
+                                                                                     : is_active{ is_active_ }
+                                                                                     , cur_group{ cur_group_ }
+                                                                                     , max_group{ max_group_ }
+                                                                                     , from{ from_ }{}
+constexpr parse_context_branch_reset_state::parse_context_branch_reset_state(){}
+
 #line 6591 "reflect.h2"
 //  Context during parsing of the regular expressions.
 // 
 //  Keeps track of the distributed group identifiers, current parsed group and branch resets.
 //
+#line 6595 "reflect.h2"
 class parse_context
  {
     private: std::string_view regex; // Regular expression string.
@@ -2682,8 +2773,15 @@ public: constexpr generation_function_context();
 #line 7010 "reflect.h2"
 };
 
+
+constexpr generation_function_context::generation_function_context(auto const& code_, auto const& tabs_)
+                                                        : code{ code_ }
+                                                        , tabs{ tabs_ }{}
+constexpr generation_function_context::generation_function_context(){}
+
 #line 7013 "reflect.h2"
 //  Context for generating the state machine.
+#line 7014 "reflect.h2"
 class generation_context
  {
     private: std::vector<generation_function_context> gen_stack {1}; // Element 0 contains all the code.
@@ -4182,21 +4280,6 @@ parameter_declaration::parameter_declaration(parameter_declaration&& that) noexc
 #line 743 "reflect.h2"
         template <String Name, typename Term> template <typename T> [[nodiscard]] auto binary_expression<Name,Term>::term_t<T>::get_term() const& -> T { return term; }
 
-        template <String Name, typename Term> template <typename T> constexpr binary_expression<Name,Term>::term_t<T>::term_t(term_t const& that)
-                                 : op{ that.op }
-                                 , term{ that.term }{}
-
-template <String Name, typename Term> template <typename T> constexpr auto binary_expression<Name,Term>::term_t<T>::operator=(term_t const& that) -> term_t& {
-                                 op = that.op;
-                                 term = that.term;
-                                 return *this;}
-template <String Name, typename Term> template <typename T> constexpr binary_expression<Name,Term>::term_t<T>::term_t(term_t&& that) noexcept
-                                 : op{ std::move(that).op }
-                                 , term{ std::move(that).term }{}
-template <String Name, typename Term> template <typename T> constexpr auto binary_expression<Name,Term>::term_t<T>::operator=(term_t&& that) noexcept -> term_t& {
-                                 op = std::move(that).op;
-                                 term = std::move(that).term;
-                                 return *this;}
 #line 746 "reflect.h2"
     template <String Name, typename Term> [[nodiscard]] auto binary_expression<Name,Term>::get_terms() const& -> auto{
         if constexpr (std::is_same_v<Term,is_as_expression_node>) {
@@ -5684,11 +5767,6 @@ auto cpp2_struct(meta::type_declaration& t) -> void
         }
     }
 }
-
-constexpr value_member_info::value_member_info(auto const& name_, auto const& type_, auto const& value_)
-                                                                : name{ name_ }
-                                                                , type{ type_ }
-                                                                , value{ value_ }{}
 
 #line 1959 "reflect.h2"
 //-----------------------------------------------------------------------
@@ -8965,13 +9043,6 @@ auto i{0};
     [[nodiscard]] auto autodiff_expression_handler::gen_declaration(cpp2::impl::in<std::string> lhs, cpp2::impl::in<std::string> type) & -> decltype(auto) { 
         return gen_declaration(lhs, lhs + (*cpp2::impl::assert_not_null(ctx)).fwd_suffix, lhs + (*cpp2::impl::assert_not_null(ctx)).rws_suffix, type);  }
 
-        constexpr autodiff_expression_handler::primal_fwd_rws_name::primal_fwd_rws_name(auto const& primal_, auto const& fwd_, auto const& rws_, auto const& active_)
-                                                                        : primal{ primal_ }
-                                                                        , fwd{ fwd_ }
-                                                                        , rws{ rws_ }
-                                                                        , active{ active_ }{}
-constexpr autodiff_expression_handler::primal_fwd_rws_name::primal_fwd_rws_name(){}
-
 #line 4949 "reflect.h2"
     [[nodiscard]] auto autodiff_expression_handler::handle_expression_list(cpp2::impl::in<meta::expression_list> list) & -> std::vector<primal_fwd_rws_name>{
         std::vector<primal_fwd_rws_name> args {}; 
@@ -10384,48 +10455,7 @@ auto autodiff(meta::type_declaration& t) -> void
 }
 
 
-constexpr expression_flags::expression_flags(cpp2::impl::in<cpp2::i64> _val)
-                                                          : _value{ cpp2::unchecked_narrow<cpp2::u8>(_val) } {  }
 
-constexpr auto expression_flags::operator=(cpp2::impl::in<cpp2::i64> _val) -> expression_flags&  { 
-                                                          _value = cpp2::unchecked_narrow<cpp2::u8>(_val);
-                                                          return *this; }
-constexpr auto expression_flags::operator|=(expression_flags const& that) & -> decltype(auto) { return _value |= that._value; }
-constexpr auto expression_flags::operator&=(expression_flags const& that) & -> decltype(auto) { return _value &= that._value; }
-constexpr auto expression_flags::operator^=(expression_flags const& that) & -> decltype(auto) { return _value ^= that._value; }
-[[nodiscard]] constexpr auto expression_flags::operator|(expression_flags const& that) const& -> expression_flags { return _value | that._value; }
-[[nodiscard]] constexpr auto expression_flags::operator&(expression_flags const& that) const& -> expression_flags { return _value & that._value; }
-[[nodiscard]] constexpr auto expression_flags::operator^(expression_flags const& that) const& -> expression_flags { return _value ^ that._value; }
-[[nodiscard]] constexpr auto expression_flags::has(expression_flags const& that) const& -> bool { return _value & that._value; }
-constexpr auto expression_flags::set(expression_flags const& that) & -> void{_value |= that._value;}
-constexpr auto expression_flags::clear(expression_flags const& that) & -> void{_value &= ~that._value;}
-inline CPP2_CONSTEXPR expression_flags expression_flags::case_insensitive{ 1 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::multiple_lines{ 2 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::single_line{ 4 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::no_group_captures{ 8 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::perl_code_syntax{ 16 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::perl_code_syntax_in_classes{ 32 };
-
-inline CPP2_CONSTEXPR expression_flags expression_flags::none{ 0 };
-
-[[nodiscard]] constexpr auto expression_flags::get_raw_value() const& -> cpp2::u8 { return _value; }
-constexpr expression_flags::expression_flags()
-                                        : _value{ none._value }{}
-constexpr expression_flags::expression_flags(expression_flags const& that)
-                                              : _value{ that._value }{}
-constexpr auto expression_flags::operator=(expression_flags const& that) -> expression_flags& {
-                                              _value = that._value;
-                                              return *this;}
-constexpr expression_flags::expression_flags(expression_flags&& that) noexcept
-                                              : _value{ std::move(that)._value }{}
-constexpr auto expression_flags::operator=(expression_flags&& that) noexcept -> expression_flags& {
-                                              _value = std::move(that)._value;
-                                              return *this;}
 [[nodiscard]] auto expression_flags::to_string_impl(cpp2::impl::in<std::string_view> prefix, cpp2::impl::in<std::string_view> separator) const& -> std::string{
 
 std::string ret {"("}; 
@@ -10686,12 +10716,6 @@ std::string str {s}; return from_string(cpp2::string_util::replace_all(cpp2::mov
         }
     }
 
-    constexpr parse_context_group_state::parse_context_group_state(auto const& cur_match_list_, auto const& alternate_match_lists_, auto const& modifiers_)
-                                                                                               : cur_match_list{ cur_match_list_ }
-                                                                                               , alternate_match_lists{ alternate_match_lists_ }
-                                                                                               , modifiers{ modifiers_ }{}
-constexpr parse_context_group_state::parse_context_group_state(){}
-
 #line 6560 "reflect.h2"
     [[nodiscard]] auto parse_context_branch_reset_state::next() & -> int{
         auto g {cur_group}; 
@@ -10721,13 +10745,6 @@ constexpr parse_context_group_state::parse_context_group_state(){}
         from      = restart;
         max_group = restart;
     }
-
-    constexpr parse_context_branch_reset_state::parse_context_branch_reset_state(auto const& is_active_, auto const& cur_group_, auto const& max_group_, auto const& from_)
-                                                                                     : is_active{ is_active_ }
-                                                                                     , cur_group{ cur_group_ }
-                                                                                     , max_group{ max_group_ }
-                                                                                     , from{ from_ }{}
-constexpr parse_context_branch_reset_state::parse_context_branch_reset_state(){}
 
 #line 6612 "reflect.h2"
     parse_context::parse_context(cpp2::impl::in<std::string_view> r, auto const& e)
@@ -11141,11 +11158,6 @@ constexpr parse_context_branch_reset_state::parse_context_branch_reset_state(){}
     auto generation_function_context::remove_tabs(cpp2::impl::in<int> c) & -> void{
         tabs = tabs.substr(0, (cpp2::impl::as_<size_t>(c)) * 2);
     }
-
-    constexpr generation_function_context::generation_function_context(auto const& code_, auto const& tabs_)
-                                                        : code{ code_ }
-                                                        , tabs{ tabs_ }{}
-constexpr generation_function_context::generation_function_context(){}
 
 #line 7025 "reflect.h2"
     [[nodiscard]] auto generation_context::match_parameters() const& -> std::string{return "r.pos, ctx"; }

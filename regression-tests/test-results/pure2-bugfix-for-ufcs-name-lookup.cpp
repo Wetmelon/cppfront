@@ -30,15 +30,23 @@ class identity {
 #line 2 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
   public: [[nodiscard]] constexpr auto operator()(auto&& x) const& -> decltype(auto);
 };
+#line 2 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
+  [[nodiscard]] constexpr auto identity::operator()(auto&& x) const& -> decltype(auto) { return CPP2_FORWARD(x);  }
 
+#line 5 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
 class t {
   public: [[nodiscard]] constexpr auto f() const& -> int;
 };
+#line 6 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
+  [[nodiscard]] constexpr auto t::f() const& -> int { return 0;  }
 
+#line 9 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
 class u {};
 
 namespace ns {
 [[nodiscard]] constexpr auto f([[maybe_unused]] auto const& unnamed_param_1) -> int;
+#line 12 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
+[[nodiscard]] constexpr auto f([[maybe_unused]] auto const& unnamed_param_1) -> int { return 1;  }
 } // namespace ns
 
 // v: @struct type = {
@@ -52,16 +60,9 @@ auto main() -> int;
 
 #line 1 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
 
-#line 2 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
-  [[nodiscard]] constexpr auto identity::operator()(auto&& x) const& -> decltype(auto) { return CPP2_FORWARD(x);  }
-
-#line 6 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
-  [[nodiscard]] constexpr auto t::f() const& -> int { return 0;  }
-
 #line 11 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
 namespace ns {
-#line 12 "pure2-bugfix-for-ufcs-name-lookup.cpp2"
-[[nodiscard]] constexpr auto f([[maybe_unused]] auto const& unnamed_param_1) -> int { return 1;  }
+
 }
 
 #line 20 "pure2-bugfix-for-ufcs-name-lookup.cpp2"

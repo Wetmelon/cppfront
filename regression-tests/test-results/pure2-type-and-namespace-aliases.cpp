@@ -59,6 +59,9 @@ template<typename T> class myclass2 {
 #line 28 "pure2-type-and-namespace-aliases.cpp2"
 
 auto main() -> int;
+#line 26 "pure2-type-and-namespace-aliases.cpp2"
+    template <typename T> inline CPP2_CONSTEXPR int myclass2<T>::value{ 42 };
+
 
 //=== Cpp2 function definitions =================================================
 
@@ -81,9 +84,6 @@ auto const& v2{cpp2::move(v)};
 }
 #line 23 "pure2-type-and-namespace-aliases.cpp2"
 }
-
-#line 26 "pure2-type-and-namespace-aliases.cpp2"
-    template <typename T> inline CPP2_CONSTEXPR int myclass2<T>::value{ 42 };
 
 #line 29 "pure2-type-and-namespace-aliases.cpp2"
 auto main() -> int{
