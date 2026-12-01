@@ -5,8 +5,9 @@
 #
 #   lowering-diff.sh <cppfront.exe> <repo root> <c++ compiler> [--update]
 #
-# --update copies the changed lowerings (and their .output) into test-results/: run it once the
-# diff shows only what the change meant to change, and commit them with it.
+# cppfront's messages (<test>.cpp2.output) are compared too. --update copies the changed lowerings
+# and messages into test-results/: run it once the diff shows only what the change meant to
+# change, and commit them with it.
 set -u
 exe=$(realpath "$1")
 repo=$(realpath "$2")
@@ -38,6 +39,12 @@ for f in *.cpp2 *.h2; do
     opt=""
     case "$f" in pure2*) opt="-p -include-std" ;; esac
     "$exe" "$f" -o "$gen" $opt > "$f.output" 2>&1
+    # cppfront's messages too: an error test has nothing else to compare
+    if [ -e "$expected/$f.output" ] && ! same "$f.output" "$expected/$f.output"; then
+        changed=$((changed + 1))
+        echo "MESSAGES $f.output"
+        [ "$update" = "--update" ] && cp "$f.output" "$expected/$f.output"
+    fi
     if [ -e "$gen" ] && [ -e "$expected/$gen" ] && same "$gen" "$expected/$gen"; then
         continue
     fi
@@ -65,4 +72,5 @@ for f in *.cpp2 *.h2; do
 done
 echo "lowering: $changed changed, $broken do not compile (outputs in $work)"
 [ "$changed" -eq 0 ] || [ "$update" = "--update" ] || exit 1
-[ "$broken" -eq 0 ] || exit 1
+# --update keeps a lowering meant not to compile (a test of a C++ error), and still lists it
+[ "$broken" -eq 0 ] || [ "$update" = "--update" ] || exit 1
