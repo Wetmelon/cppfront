@@ -244,6 +244,7 @@ public:
         phase2_func_defs            = 2
     };
     auto get_phase() const { return phase; }
+    auto get_lineno() const { return curr_pos.lineno; }
 
 private:
     phases phase = phase0_type_decls;
@@ -5850,7 +5851,10 @@ public:
 
             //  Namespace-scope aliases are emitted in phase 1,
             //  type-scope object aliases in both phases 1 and 2, and
-            //  function-scope aliases in phase 2
+            //  function-scope aliases with their function body, which is
+            //  in phase 2 for a named function but wherever the expression
+            //  is for an unnamed function (e.g., in phase 1 when it is in the
+            //  initializer of a namespace-scope alias or of a data member)
             if (
                 (
                     !n.parent_is_function()
@@ -5863,10 +5867,7 @@ public:
                     && printer.get_phase() == printer.phase2_func_defs
                     )
                 ||
-                (
-                    n.parent_is_function()
-                    && printer.get_phase() == printer.phase2_func_defs
-                    )
+                n.parent_is_function()
                 )
             {
                 assert(
@@ -5943,21 +5944,23 @@ public:
                         type = print_to_string(*a->type_id);
                     }
 
-                    auto print_initializer_to_string = [&](expression_node const& n) -> std::string {
+                    //  Emit the initializer in place (not to a string), so that one
+                    //  that spans lines, such as a function expression, keeps its
+                    //  lines, and then end the declaration on the line it ends on
+                    auto emit_initializer_and_end = [&](expression_node const& init) {
+                        printer.add_pad_in_this_line(-100);
+                        printer.print_cpp2( "{ ", n.position() );
                         //  If this expression is just a single expression-list, we can
                         //  take over direct control of emitting it without needing to
                         //  go through the whole grammar, and surround it with braces
-                        if (n.is_expression_list()) {
-                            return "{ "
-                                   + print_to_string(*n.get_expression_list(), false)
-                                   + " }";
+                        if (init.is_expression_list()) {
+                            emit(*init.get_expression_list(), false);
                         }
                         //  Otherwise, just emit the general expression as usual
                         else {
-                            return "{ "
-                                   + print_to_string(n)
-                                   + " }";
+                            emit(init);
                         }
+                        printer.print_cpp2( " };\n", { printer.get_lineno(), n.position().colno } );
                     };
 
                     //  (*) If this is at type scope, Cpp1 requires an out-of-line declaration dance
@@ -5990,11 +5993,10 @@ public:
                                     + type
                                     + " "
                                     + type_qualification_if_any_for(n)
-                                    + print_to_string(*n.identifier)
-                                    + print_initializer_to_string( *std::get<alias_node::an_object>(a->initializer) )
-                                    + ";\n",
+                                    + print_to_string(*n.identifier),
                                 n.position()
                             );
+                            emit_initializer_and_end( *std::get<alias_node::an_object>(a->initializer) );
                         }
                     }
                     //  Otherwise, at function and namespace scope we can just define
@@ -6011,11 +6013,10 @@ public:
                         printer.print_cpp2(
                             type + " "
                                 + intro + " "
-                                + print_to_string(*n.identifier)
-                                + print_initializer_to_string( *std::get<alias_node::an_object>(a->initializer) )
-                                + ";\n",
+                                + print_to_string(*n.identifier),
                             n.position()
                         );
+                        emit_initializer_and_end( *std::get<alias_node::an_object>(a->initializer) );
                     }
                 }
 
@@ -7000,15 +7001,12 @@ public:
                     && printer.get_phase() == printer.phase1_type_defs_func_decls
                     )
                 ||
-                (
-                    n.parent_is_function()
-                    && printer.get_phase() == printer.phase2_func_defs
-                    )
-                ||
-                (
-                    n.is_inside_global_unnamed_function()
-                    && printer.get_phase() == printer.phase1_type_defs_func_decls
-                    )
+                //  A function-scope object is emitted with its function body,
+                //  which is in phase 2 for a named function but wherever the
+                //  expression is for an unnamed function (e.g., in phase 1 when
+                //  it is in the initializer of a namespace-scope alias or of a
+                //  data member)
+                n.parent_is_function()
                 )
             )
         {
