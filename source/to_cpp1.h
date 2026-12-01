@@ -1621,8 +1621,10 @@ public:
         //---------------------------------------------------------------------
         //  Emit any extra build steps
 
-        auto build = std::ofstream("cpp2_post_build.sh", std::ios::binary);
+        //  Only when there are steps: an empty file in the working directory on every run is
+        //  an undeclared output to a build system that tracks writes (tup)
         if (!extra_build.empty()) {
+            auto build = std::ofstream("cpp2_post_build.sh", std::ios::binary);
             for (auto& e: extra_build) {
                 build << e << "\n";
             }
