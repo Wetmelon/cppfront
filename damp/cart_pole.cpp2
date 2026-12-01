@@ -22,14 +22,17 @@ sys: _ == :() -> _ = {
     b2  := 1.0 / M;
     b4  := -b2 / L;
 
-    // No braced rows in Cpp2: Matrix{{…}, {…}} becomes vcat of RowVecs.
-    A := damp::vcat(damp::RowVec(0.0, 1.0, 0.0, 0.0),
-                    damp::RowVec(0.0, a22, a23, 0.0),
-                    damp::RowVec(0.0, 0.0, 0.0, 1.0),
-                    damp::RowVec(0.0, a42, a43, 0.0));
-    B := damp::ColVec(0.0, b2, 0.0, b4);
-    C := damp::vcat(damp::RowVec(1.0, 0.0, 0.0, 0.0),
-                    damp::RowVec(0.0, 0.0, 1.0, 0.0));
+    A: damp::Matrix = (
+        (0.0, 1.0, 0.0, 0.0),
+        (0.0, a22, a23, 0.0),
+        (0.0, 0.0, 0.0, 1.0),
+        (0.0, a42, a43, 0.0)
+    );
+    B: damp::ColVec = (0.0, b2, 0.0, b4);
+    C: damp::Matrix = (
+        (1.0, 0.0, 0.0, 0.0),
+        (0.0, 0.0, 1.0, 0.0)
+    );
     // No designated initializers: StateSpace{.A, .B, .C} becomes positional.
     return :damp::StateSpace = (A, B, C);
 }();
@@ -37,8 +40,7 @@ sys: _ == :() -> _ = {
 Q:   _ == damp::diag(10.0, 0.1, 100.0, 10.0);  // x, ẋ, θ, θ̇
 R:   double == 1.0;
 
-// {.Q = Q, .R = R} becomes a named temporary, positional, CTAD'd: R must be a 1×1 to size NU.
-lqr_d: _ == damp::design::state_feedback(sys, Ts, :damp::design::LQRWeights = (Q, damp::diag(R)));
+lqr_d: _ == damp::design::state_feedback(sys, Ts, (Q, R));
 
 control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>) -> damp::ColVec<1, T>
     = law.step(x);

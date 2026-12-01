@@ -13,7 +13,7 @@ plant: @aggregate <T: type> type = {
     k: T = 1;
     tau: T = 1;
 }
-design: (p: plant<double>) -> gains<double> == (1.0 / p.k, :interval<double> = (-p.tau, p.tau), true);
+design: (p: plant<double>) -> gains<double> == (1.0 / p.k, (-p.tau, p.tau), true);
 main: () = {
     k: gains<double> == design(:plant<double> = (2.0, 3.0));
     static_assert(k.kp == 0.5 && k.span.upper == 3.0);
