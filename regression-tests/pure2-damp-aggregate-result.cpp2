@@ -1,0 +1,23 @@
+// @aggregate: a Cpp1 aggregate (literal, designated initializers, aggregate CTAD).
+// @result: an @aggregate over T with a memberwise as<U>().
+interval: @result <T: type> type = {
+    lower: T = -1;
+    upper: T = 1;
+}
+gains: @result <T: type> type = {
+    kp: T = 0;
+    span: interval<T> = ();
+    ok: bool = true;
+}
+plant: @aggregate <T: type> type = {
+    k: T = 1;
+    tau: T = 1;
+}
+design: (p: plant<double>) -> gains<double> == (1.0 / p.k, :interval<double> = (-p.tau, p.tau), true);
+main: () = {
+    k: gains<double> == design(:plant<double> = (2.0, 3.0));
+    static_assert(k.kp == 0.5 && k.span.upper == 3.0);
+    f: gains<float> == k.as<float>();
+    static_assert(f.kp == 0.5f && f.span.lower == -3.0f && f.ok);
+    std::cout << f.kp << " " << f.span.upper << "\n";
+}

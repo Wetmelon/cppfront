@@ -36,11 +36,11 @@ CPP2_REQUIRES_ (true) ;
     public: auto operator++(int) & -> iterator<T>
 CPP2_REQUIRES_ (true) ;
     public: [[nodiscard]] auto operator<=>(iterator const& that) const& -> std::strong_ordering = default;
-public: iterator(iterator const& that);
+public: constexpr iterator(iterator const& that);
 
-public: auto operator=(iterator const& that) -> iterator& ;
-public: iterator(iterator&& that) noexcept;
-public: auto operator=(iterator&& that) noexcept -> iterator& ;
+public: constexpr auto operator=(iterator const& that) -> iterator& ;
+public: constexpr iterator(iterator&& that) noexcept;
+public: constexpr auto operator=(iterator&& that) noexcept -> iterator& ;
 public: explicit iterator();
 
 #line 5 "mixed-increment-decrement.cpp2"
@@ -49,11 +49,11 @@ public: explicit iterator();
 template<typename T> class iterator2 {
     public: T x {0}; 
     public: [[nodiscard]] auto operator<=>(iterator2 const& that) const& -> std::strong_ordering = default;
-public: iterator2(iterator2 const& that);
+public: constexpr iterator2(iterator2 const& that);
 
-public: auto operator=(iterator2 const& that) -> iterator2& ;
-public: iterator2(iterator2&& that) noexcept;
-public: auto operator=(iterator2&& that) noexcept -> iterator2& ;
+public: constexpr auto operator=(iterator2 const& that) -> iterator2& ;
+public: constexpr iterator2(iterator2&& that) noexcept;
+public: constexpr auto operator=(iterator2&& that) noexcept -> iterator2& ;
 public: explicit iterator2();
 
 #line 9 "mixed-increment-decrement.cpp2"
@@ -138,28 +138,28 @@ requires (true) {++x; return (*this); }
 requires (true)  { auto ret = *this; ++*this; return ret; }
 
 
-    template <typename T> iterator<T>::iterator(iterator const& that)
-                                : x{ that.x }{}
+    template <typename T> constexpr iterator<T>::iterator(iterator const& that)
+                                 : x{ that.x }{}
 
-template <typename T> auto iterator<T>::operator=(iterator const& that) -> iterator& {
-                                x = that.x;
-                                return *this;}
-template <typename T> iterator<T>::iterator(iterator&& that) noexcept
-                                : x{ std::move(that).x }{}
-template <typename T> auto iterator<T>::operator=(iterator&& that) noexcept -> iterator& {
-                                x = std::move(that).x;
-                                return *this;}
+template <typename T> constexpr auto iterator<T>::operator=(iterator const& that) -> iterator& {
+                                 x = that.x;
+                                 return *this;}
+template <typename T> constexpr iterator<T>::iterator(iterator&& that) noexcept
+                                 : x{ std::move(that).x }{}
+template <typename T> constexpr auto iterator<T>::operator=(iterator&& that) noexcept -> iterator& {
+                                 x = std::move(that).x;
+                                 return *this;}
 template <typename T> iterator<T>::iterator(){}
-template <typename T> iterator2<T>::iterator2(iterator2 const& that)
-                                : x{ that.x }{}
-template <typename T> auto iterator2<T>::operator=(iterator2 const& that) -> iterator2& {
-                                x = that.x;
-                                return *this;}
-template <typename T> iterator2<T>::iterator2(iterator2&& that) noexcept
-                                : x{ std::move(that).x }{}
-template <typename T> auto iterator2<T>::operator=(iterator2&& that) noexcept -> iterator2& {
-                                x = std::move(that).x;
-                                return *this;}
+template <typename T> constexpr iterator2<T>::iterator2(iterator2 const& that)
+                                 : x{ that.x }{}
+template <typename T> constexpr auto iterator2<T>::operator=(iterator2 const& that) -> iterator2& {
+                                 x = that.x;
+                                 return *this;}
+template <typename T> constexpr iterator2<T>::iterator2(iterator2&& that) noexcept
+                                 : x{ std::move(that).x }{}
+template <typename T> constexpr auto iterator2<T>::operator=(iterator2&& that) noexcept -> iterator2& {
+                                 x = std::move(that).x;
+                                 return *this;}
 template <typename T> iterator2<T>::iterator2(){}
 #line 10 "mixed-increment-decrement.cpp2"
 template<typename T> auto operator++(iterator2<T>& it) -> iterator2<T>&

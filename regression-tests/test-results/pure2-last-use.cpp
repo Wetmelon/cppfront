@@ -242,10 +242,10 @@ class issue_857 {
 
 class issue_857_2 {
   public: std::unique_ptr<int> a; 
-  public: issue_857_2(auto&& a_)
+  public: constexpr issue_857_2(auto&& a_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
-public: auto operator=(auto&& a_) -> issue_857_2& 
+public: constexpr auto operator=(auto&& a_) -> issue_857_2& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
 #line 258 "pure2-last-use.cpp2"
@@ -257,24 +257,24 @@ extern int gi;
 class issue_857_3 {
   public: std::add_lvalue_reference_t<int> i {gi}; 
   public: [[nodiscard]] auto f() && -> decltype(auto);
-  public: issue_857_3(auto&& i_)
+  public: constexpr issue_857_3(auto&& i_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
 
-public: auto operator=(auto&& i_) -> issue_857_3& 
+public: constexpr auto operator=(auto&& i_) -> issue_857_3& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
-public: issue_857_3();
+public: constexpr issue_857_3();
 
 #line 265 "pure2-last-use.cpp2"
 };
 class issue_857_6 {
   public: [[nodiscard]] auto f() && -> decltype(auto);
   public: std::add_lvalue_reference_t<int> i {gi}; 
-  public: issue_857_6(auto&& i_)
+  public: constexpr issue_857_6(auto&& i_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
 
-public: auto operator=(auto&& i_) -> issue_857_6& 
+public: constexpr auto operator=(auto&& i_) -> issue_857_6& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
-public: issue_857_6();
+public: constexpr issue_857_6();
 
 #line 269 "pure2-last-use.cpp2"
 };
@@ -284,7 +284,7 @@ class issue_857_4 {
    public: std::add_pointer_t<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)> g; 
   public: std::move_only_function<int()> mf; 
   public: std::move_only_function<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)> mg; 
-  public: issue_857_4(auto&& f_, auto&& g_, auto&& mf_, auto&& mg_)
+  public: constexpr issue_857_4(auto&& f_, auto&& g_, auto&& mf_, auto&& mg_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(f_), std::add_const_t<std::add_pointer_t<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(g_), std::add_const_t<std::add_pointer_t<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)>>&> && std::is_convertible_v<CPP2_TYPEOF(mf_), std::add_const_t<std::move_only_function<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(mg_), std::add_const_t<std::move_only_function<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)>>&>) ;
 
 //   h0: (move this) = _ = mf();
@@ -346,10 +346,10 @@ CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(f_), std::add_const_t<std::add
 class issue_857_5 {
   public: [[nodiscard]] auto f() && -> decltype(auto);
   public: std::unique_ptr<int> a; 
-  public: issue_857_5(auto&& a_)
+  public: constexpr issue_857_5(auto&& a_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
-public: auto operator=(auto&& a_) -> issue_857_5& 
+public: constexpr auto operator=(auto&& a_) -> issue_857_5& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
 #line 334 "pure2-last-use.cpp2"
@@ -361,7 +361,7 @@ class issue_857_7: public issue_857_7_A_as_base, public std::monostate {
 
 #line 339 "pure2-last-use.cpp2"
   public: [[nodiscard]] auto F() && -> decltype(auto);
-  public: issue_857_7(auto&& A_)
+  public: constexpr issue_857_7(auto&& A_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(A_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
 
 #line 340 "pure2-last-use.cpp2"
@@ -372,7 +372,7 @@ class issue_857_8 {
   public: std::move_only_function<int()> b; 
   public: std::add_lvalue_reference_t<int> c; 
   public: auto d() && -> void;
-  public: issue_857_8(auto&& a_, auto&& b_, auto&& c_)
+  public: constexpr issue_857_8(auto&& a_, auto&& b_, auto&& c_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&> && std::is_convertible_v<CPP2_TYPEOF(b_), std::add_const_t<std::move_only_function<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(c_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) ;
 
 #line 347 "pure2-last-use.cpp2"
@@ -399,11 +399,11 @@ class issue_869_0 {
 #line 366 "pure2-last-use.cpp2"
   public: auto operator=([[maybe_unused]] std::unique_ptr<int>&& unnamed_param_2) -> issue_869_0& ;
   public: [[nodiscard]] auto operator<=>([[maybe_unused]] issue_869_0 const& that) const& -> std::strong_ordering = default;
-public: issue_869_0([[maybe_unused]] issue_869_0 const& that);
+public: constexpr issue_869_0([[maybe_unused]] issue_869_0 const& that);
 
-public: auto operator=([[maybe_unused]] issue_869_0 const& that) -> issue_869_0& ;
-public: issue_869_0([[maybe_unused]] issue_869_0&& that) noexcept;
-public: auto operator=([[maybe_unused]] issue_869_0&& that) noexcept -> issue_869_0& ;
+public: constexpr auto operator=([[maybe_unused]] issue_869_0 const& that) -> issue_869_0& ;
+public: constexpr issue_869_0([[maybe_unused]] issue_869_0&& that) noexcept;
+public: constexpr auto operator=([[maybe_unused]] issue_869_0&& that) noexcept -> issue_869_0& ;
 public: explicit issue_869_0();
 
 #line 367 "pure2-last-use.cpp2"
@@ -471,7 +471,7 @@ class cpp2_union {
 class my_string {
   public: std::string string; 
   public: std::size_t size {CPP2_UFCS(size)(string)}; 
-  public: my_string(auto&& string_, auto&& size_)
+  public: constexpr my_string(auto&& string_, auto&& size_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(string_), std::add_const_t<std::string>&> && std::is_convertible_v<CPP2_TYPEOF(size_), std::add_const_t<std::size_t>&>) ;
 
 #line 849 "pure2-last-use.cpp2"
@@ -507,10 +507,10 @@ int inline constexpr x{ 0 };
 class t {
   public: std::unique_ptr<int> x; 
   public: auto operator()() && -> void;
-  public: t(auto&& x_)
+  public: constexpr t(auto&& x_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
-public: auto operator=(auto&& x_) -> t& 
+public: constexpr auto operator=(auto&& x_) -> t& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
 #line 932 "pure2-last-use.cpp2"
@@ -526,10 +526,10 @@ auto loops_and_captures() -> void;
 #line 978 "pure2-last-use.cpp2"
 class types {
   public: std::unique_ptr<int> x; 
-  public: types(auto&& x_)
+  public: constexpr types(auto&& x_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
-public: auto operator=(auto&& x_) -> types& 
+public: constexpr auto operator=(auto&& x_) -> types& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) ;
 
 #line 980 "pure2-last-use.cpp2"
@@ -726,80 +726,80 @@ auto issue_850() -> void{
 #line 181 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857::h() & -> decltype(auto) { return f_inout(a);  }
 
-  issue_857_2::issue_857_2(auto&& a_)
+  constexpr issue_857_2::issue_857_2(auto&& a_)
 requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) 
-                                                                            : a{ CPP2_FORWARD(a_) }{}
+                                                                             : a{ CPP2_FORWARD(a_) }{}
 
-auto issue_857_2::operator=(auto&& a_) -> issue_857_2& 
+constexpr auto issue_857_2::operator=(auto&& a_) -> issue_857_2& 
 requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) {
-                                                                            a = CPP2_FORWARD(a_);
-                                                                            return *this;}
+                                                                             a = CPP2_FORWARD(a_);
+                                                                             return *this;}
 #line 261 "pure2-last-use.cpp2"
 int gi {0}; 
 
 #line 264 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857_3::f() && -> decltype(auto) { return f_inout(cpp2::move(*this).i);  }
 
-  issue_857_3::issue_857_3(auto&& i_)
+  constexpr issue_857_3::issue_857_3(auto&& i_)
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) 
-                                                                                        : i{ CPP2_FORWARD(i_) }{}
+                                                                                         : i{ CPP2_FORWARD(i_) }{}
 
-auto issue_857_3::operator=(auto&& i_) -> issue_857_3& 
+constexpr auto issue_857_3::operator=(auto&& i_) -> issue_857_3& 
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) {
-                                                                                        i = CPP2_FORWARD(i_);
-                                                                                        return *this;}
-issue_857_3::issue_857_3(){}
+                                                                                         i = CPP2_FORWARD(i_);
+                                                                                         return *this;}
+constexpr issue_857_3::issue_857_3(){}
 #line 264 "pure2-last-use.cpp2"
                                // OK: The implicit `this` is moved, not `i`.
 
 #line 267 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857_6::f() && -> decltype(auto) { return f_inout(cpp2::move(*this).i);  }
 
-  issue_857_6::issue_857_6(auto&& i_)
+  constexpr issue_857_6::issue_857_6(auto&& i_)
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) 
-                                                                                        : i{ CPP2_FORWARD(i_) }{}
+                                                                                         : i{ CPP2_FORWARD(i_) }{}
 
-auto issue_857_6::operator=(auto&& i_) -> issue_857_6& 
+constexpr auto issue_857_6::operator=(auto&& i_) -> issue_857_6& 
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) {
-                                                                                        i = CPP2_FORWARD(i_);
-                                                                                        return *this;}
-issue_857_6::issue_857_6(){}
-issue_857_4::issue_857_4(auto&& f_, auto&& g_, auto&& mf_, auto&& mg_)
+                                                                                         i = CPP2_FORWARD(i_);
+                                                                                         return *this;}
+constexpr issue_857_6::issue_857_6(){}
+constexpr issue_857_4::issue_857_4(auto&& f_, auto&& g_, auto&& mf_, auto&& mg_)
 requires (std::is_convertible_v<CPP2_TYPEOF(f_), std::add_const_t<std::add_pointer_t<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(g_), std::add_const_t<std::add_pointer_t<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)>>&> && std::is_convertible_v<CPP2_TYPEOF(mf_), std::add_const_t<std::move_only_function<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(mg_), std::add_const_t<std::move_only_function<int([[maybe_unused]] cpp2::impl::in<int> unnamed_param_1)>>&>) 
-                                                                                                                                                                                                                                                                               : f{ CPP2_FORWARD(f_) }
-                                                                                                                                                                                                                                                                               , g{ CPP2_FORWARD(g_) }
-                                                                                                                                                                                                                                                                               , mf{ CPP2_FORWARD(mf_) }
-                                                                                                                                                                                                                                                                               , mg{ CPP2_FORWARD(mg_) }{}
+                                                                                                                                                                                                                                                                                : f{ CPP2_FORWARD(f_) }
+                                                                                                                                                                                                                                                                                , g{ CPP2_FORWARD(g_) }
+                                                                                                                                                                                                                                                                                , mf{ CPP2_FORWARD(mf_) }
+                                                                                                                                                                                                                                                                                , mg{ CPP2_FORWARD(mg_) }{}
 #line 267 "pure2-last-use.cpp2"
                                // OK: The implicit `this` is moved, not `i`.
 
 #line 332 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857_5::f() && -> decltype(auto) { return f_copy(std::move(cpp2::move(*this).a));  }
 
-  issue_857_5::issue_857_5(auto&& a_)
+  constexpr issue_857_5::issue_857_5(auto&& a_)
 requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) 
-                                                                            : a{ CPP2_FORWARD(a_) }{}
+                                                                             : a{ CPP2_FORWARD(a_) }{}
 
-auto issue_857_5::operator=(auto&& a_) -> issue_857_5& 
+constexpr auto issue_857_5::operator=(auto&& a_) -> issue_857_5& 
 requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&>) {
-                                                                            a = CPP2_FORWARD(a_);
-                                                                            return *this;}
+                                                                             a = CPP2_FORWARD(a_);
+                                                                             return *this;}
 #line 339 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857_7::F() && -> decltype(auto) { return f_inout(cpp2::move(*this).A);  }
 
-  issue_857_7::issue_857_7(auto&& A_)
+  constexpr issue_857_7::issue_857_7(auto&& A_)
 requires (std::is_convertible_v<CPP2_TYPEOF(A_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) 
-                                                                                        : issue_857_7_A_as_base{ CPP2_FORWARD(A_) }
-                                                                                        , std::monostate{  }{}
+                                                                                         : issue_857_7_A_as_base{ CPP2_FORWARD(A_) }
+                                                                                         , std::monostate{  }{}
 
 #line 346 "pure2-last-use.cpp2"
   auto issue_857_8::d() && -> void{}
 
-  issue_857_8::issue_857_8(auto&& a_, auto&& b_, auto&& c_)
+  constexpr issue_857_8::issue_857_8(auto&& a_, auto&& b_, auto&& c_)
 requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_ptr<int>>&> && std::is_convertible_v<CPP2_TYPEOF(b_), std::add_const_t<std::move_only_function<int()>>&> && std::is_convertible_v<CPP2_TYPEOF(c_), std::add_const_t<std::add_lvalue_reference_t<int>>&>) 
-                                                                                                                                                                                 : a{ CPP2_FORWARD(a_) }
-                                                                                                                                                                                 , b{ CPP2_FORWARD(b_) }
-                                                                                                                                                                                 , c{ CPP2_FORWARD(c_) }{}
+                                                                                                                                                                                  : a{ CPP2_FORWARD(a_) }
+                                                                                                                                                                                  , b{ CPP2_FORWARD(b_) }
+                                                                                                                                                                                  , c{ CPP2_FORWARD(c_) }{}
 
 #line 355 "pure2-last-use.cpp2"
   [[nodiscard]] auto issue_857_9::f2() && -> decltype(auto) { return f_inout(c);  }// OK: Happens to work, like non-'move' 'this' parameters.
@@ -814,13 +814,13 @@ requires (std::is_convertible_v<CPP2_TYPEOF(a_), std::add_const_t<std::unique_pt
                                                           return *this; }
 
 
-  issue_869_0::issue_869_0([[maybe_unused]] issue_869_0 const& that){}
+  constexpr issue_869_0::issue_869_0([[maybe_unused]] issue_869_0 const& that){}
 
-auto issue_869_0::operator=([[maybe_unused]] issue_869_0 const& that) -> issue_869_0& {
-                                return *this;}
-issue_869_0::issue_869_0([[maybe_unused]] issue_869_0&& that) noexcept{}
-auto issue_869_0::operator=([[maybe_unused]] issue_869_0&& that) noexcept -> issue_869_0& {
-                                return *this;}
+constexpr auto issue_869_0::operator=([[maybe_unused]] issue_869_0 const& that) -> issue_869_0& {
+                                 return *this;}
+constexpr issue_869_0::issue_869_0([[maybe_unused]] issue_869_0&& that) noexcept{}
+constexpr auto issue_869_0::operator=([[maybe_unused]] issue_869_0&& that) noexcept -> issue_869_0& {
+                                 return *this;}
 issue_869_0::issue_869_0(){}
 [[nodiscard]] auto issue_869_1::is_i() const& -> bool { return _discriminator == 0; }
 [[nodiscard]] auto issue_869_1::i() const& -> issue_869_0 const& { 
@@ -1349,10 +1349,10 @@ auto enum_2() -> void{
     static_cast<void>(cpp2::move((*this)));
   }
 
-  my_string::my_string(auto&& string_, auto&& size_)
+  constexpr my_string::my_string(auto&& string_, auto&& size_)
 requires (std::is_convertible_v<CPP2_TYPEOF(string_), std::add_const_t<std::string>&> && std::is_convertible_v<CPP2_TYPEOF(size_), std::add_const_t<std::size_t>&>) 
-                                                                                                     : string{ CPP2_FORWARD(string_) }
-                                                                                                     , size{ CPP2_FORWARD(size_) }{}
+                                                                                                      : string{ CPP2_FORWARD(string_) }
+                                                                                                      , size{ CPP2_FORWARD(size_) }{}
 
 #line 851 "pure2-last-use.cpp2"
 [[nodiscard]] auto no_pessimizing_move() -> no_pessimizing_move_ret{
@@ -1441,14 +1441,14 @@ auto f() -> void{
     });
   }
 
-  t::t(auto&& x_)
+  constexpr t::t(auto&& x_)
 requires (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) 
-                                                                            : x{ CPP2_FORWARD(x_) }{}
+                                                                             : x{ CPP2_FORWARD(x_) }{}
 
-auto t::operator=(auto&& x_) -> t& 
+constexpr auto t::operator=(auto&& x_) -> t& 
 requires (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) {
-                                                                            x = CPP2_FORWARD(x_);
-                                                                            return *this;}
+                                                                             x = CPP2_FORWARD(x_);
+                                                                             return *this;}
 #line 934 "pure2-last-use.cpp2"
 auto g() -> void{
   static_cast<void>([]() -> void{
@@ -1494,14 +1494,14 @@ auto loops_and_captures() -> void{
 //   };
 }
 
-types::types(auto&& x_)
+constexpr types::types(auto&& x_)
 requires (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) 
-                                                                            : x{ CPP2_FORWARD(x_) }{}
+                                                                             : x{ CPP2_FORWARD(x_) }{}
 
-auto types::operator=(auto&& x_) -> types& 
+constexpr auto types::operator=(auto&& x_) -> types& 
 requires (std::is_convertible_v<CPP2_TYPEOF(x_), std::add_const_t<std::unique_ptr<int>>&>) {
-                                                                            x = CPP2_FORWARD(x_);
-                                                                            return *this;}
+                                                                             x = CPP2_FORWARD(x_);
+                                                                             return *this;}
 #line 988 "pure2-last-use.cpp2"
 auto skip_hidden_names() -> void{
   static_cast<void>([]() -> void{

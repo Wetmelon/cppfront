@@ -81,10 +81,10 @@ class A {
 class B {
   public: A m; 
   public: auto f() const& -> void;
-  public: B(auto&& m_)
+  public: constexpr B(auto&& m_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) ;
 
-public: auto operator=(auto&& m_) -> B& 
+public: constexpr auto operator=(auto&& m_) -> B& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) ;
 
 #line 71 "pure2-bugfix-for-ufcs-arguments.cpp2"
@@ -174,11 +174,11 @@ namespace ns {
 #line 70 "pure2-bugfix-for-ufcs-arguments.cpp2"
   auto B::f() const& -> void{CPP2_UFCS(f)(m); }
 
-  B::B(auto&& m_)
+  constexpr B::B(auto&& m_)
 requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) 
-                                                         : m{ CPP2_FORWARD(m_) }{}
+                                                          : m{ CPP2_FORWARD(m_) }{}
 
-auto B::operator=(auto&& m_) -> B& 
+constexpr auto B::operator=(auto&& m_) -> B& 
 requires (std::is_convertible_v<CPP2_TYPEOF(m_), std::add_const_t<A>&>) {
-                                                         m = CPP2_FORWARD(m_);
-                                                         return *this;}
+                                                          m = CPP2_FORWARD(m_);
+                                                          return *this;}

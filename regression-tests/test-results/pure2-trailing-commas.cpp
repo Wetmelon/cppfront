@@ -27,10 +27,10 @@ using doubler_ret = int;
 
 #line 9 "pure2-trailing-commas.cpp2"
 class vals {public: int i; 
-public: vals(auto&& i_)
+public: constexpr vals(auto&& i_)
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) ;
 
-public: auto operator=(auto&& i_) -> vals& 
+public: constexpr auto operator=(auto&& i_) -> vals& 
 CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) ;
 
 #line 9 "pure2-trailing-commas.cpp2"
@@ -53,14 +53,14 @@ template<typename T, typename U> [[nodiscard]] auto g(T const& a, U const& b) ->
     i.construct(a * 2);
 return std::move(i.value()); }
 
-vals::vals(auto&& i_)
+constexpr vals::vals(auto&& i_)
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) 
-                                                           : i{ CPP2_FORWARD(i_) }{}
+                                                            : i{ CPP2_FORWARD(i_) }{}
 
-auto vals::operator=(auto&& i_) -> vals& 
+constexpr auto vals::operator=(auto&& i_) -> vals& 
 requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) {
-                                                           i = CPP2_FORWARD(i_);
-                                                           return *this;}
+                                                            i = CPP2_FORWARD(i_);
+                                                            return *this;}
 #line 11 "pure2-trailing-commas.cpp2"
 auto main() -> int{
 {

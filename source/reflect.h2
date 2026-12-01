@@ -1719,7 +1719,7 @@ copyable: (inout t: meta::type_declaration) =
         );
     }
     else if !smfs.out_this_in_that {
-        t.add_member( "operator=: (out this, that) = { }");
+        t.add_member( "operator=: (out this, that) == { }");
     }
 }
 
@@ -1946,11 +1946,11 @@ struct: (inout t: meta::type_declaration) =
     {
         //  Then to enable construction from corresponding values
         //  requires a constructor... an exception to the rule of zero
-        t.add_member("    operator=: (implicit out this, (ctor_params)$) = { (ctor_inits)$ }");
+        t.add_member("    operator=: (implicit out this, (ctor_params)$) == { (ctor_inits)$ }");
 
         //  And if all members had initializers, we need a default constructor
         if !found_member_without_initializer {
-            t.add_member("    operator=: (implicit out this) = { }");
+            t.add_member("    operator=: (implicit out this) == { }");
         }
     }
 }
@@ -2530,6 +2530,59 @@ singleton: (inout t: meta::type_declaration) =
                   "        static _instance: (t.name())$ = ();"
                   "        return _instance;\n"
                   "    }\n" );
+}
+
+
+//-----------------------------------------------------------------------
+//
+//  aggregate
+//
+//  A Cpp1 aggregate: public members, no constructors. A literal type when its
+//  members are, so it can be an `==` constant and a template argument, and Cpp1
+//  callers keep designated initializers and aggregate CTAD.
+//
+aggregate: (inout t: meta::type_declaration) =
+{
+    for t.get_members() do (inout m)
+    {
+        m.require( m.make_public(), "all aggregate members must be public");
+        if m.is_function() {
+            mf := m.as_function();
+            t.require( !mf.is_virtual(), "an aggregate may not have a virtual function");
+            t.require( !mf.has_name("operator="), "an aggregate may not have a user-defined operator=");
+        }
+    }
+    t.cpp1_rule_of_zero();
+}
+
+
+//-----------------------------------------------------------------------
+//
+//  result
+//
+//  A Damp design result: an @aggregate over the scalar T with a memberwise
+//  as<U>(), each member cast if it is a T, converted with .as<U>() if its type
+//  names T, copied otherwise.
+//
+result: (inout t: meta::type_declaration) =
+{
+    t.aggregate();
+    args: std::string = ();
+    for t.get_member_objects() do (m)
+    {
+        ty := m.type();
+        if !args.empty() { args += ", "; }
+        if ty == "T" {
+            args += "unchecked_narrow<U>((m.name())$)";
+        }
+        else if ty.find("<T>") != ty.npos || ty.find(", T>") != ty.npos {
+            args += "(m.name())$.as<U>()";
+        }
+        else {
+            args += m.name();
+        }
+    }
+    t.add_member( "as: <U: type> (this) -> (t.name())$<U> == ((args)$);" );
 }
 
 
@@ -8690,6 +8743,12 @@ apply_metafunctions: (
         }
         else if name == "cpp1_rule_of_zero" {
             cpp1_rule_of_zero( rtype );
+        }
+        else if name == "aggregate" {
+            aggregate( rtype );
+        }
+        else if name == "result" {
+            result( rtype );
         }
         else if name == "struct" {
             cpp2_struct( rtype );
