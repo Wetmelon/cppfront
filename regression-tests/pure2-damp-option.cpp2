@@ -1,0 +1,15 @@
+// @option<kind>: an @aggregate whose option_kind names its kind, which is how a design call
+// recognizes it in its trailing pack.
+kind: namespace = {
+    input_limits: @struct type = { }
+}
+input_limits: @option<kind::input_limits> <T: type> type = {
+    lower: T = -1;
+    upper: T = 1;
+}
+main: () = {
+    static_assert(std::is_same_v<input_limits<double>::option_kind, kind::input_limits>);
+    l: input_limits<double> == (-2.0, 2.0);
+    static_assert(l.upper == 2.0);
+    std::cout << l.lower << " " << l.upper << "\n";
+}

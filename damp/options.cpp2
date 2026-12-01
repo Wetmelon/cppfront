@@ -20,9 +20,18 @@ count_of_kind: <Kind, Opts...: type> (_...: Opts) -> std::size_t == {
     return n;
 }
 
+// An option declared in Cpp2: @option<kind> is an @aggregate with option_kind, so Damp's own
+// OptionOf recognizes it.
+RateLimit: @option<damp::design::kind::InputRateLimits> <T: type> type = {
+    lower: T = -1;
+    upper: T = 1;
+}
+
 main: () -> int = {
     lim: damp::design::InputLimits<1, double> = ();
     static_assert(option_count<damp::design::kind::InputLimits, decltype(lim), int> == 1);
     static_assert(count_of_kind<damp::design::kind::InputLimits>(lim, 3) == 1);
+    static_assert(damp::design::OptionOf<RateLimit<double>, damp::design::kind::InputRateLimits>);
+    static_assert(option_count<damp::design::kind::InputRateLimits, decltype(lim), RateLimit<double>> == 1);
     return 0;
 }

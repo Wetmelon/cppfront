@@ -2588,6 +2588,23 @@ result: (inout t: meta::type_declaration) =
 
 //-----------------------------------------------------------------------
 //
+//  option
+//
+//  A Damp design option: an @aggregate with `option_kind` naming its kind,
+//  which is how a design call recognizes it in its trailing pack.
+//  @option<damp::design::kind::InputLimits>
+//
+option: (inout t: meta::type_declaration) =
+{
+    t.require( t.get_arguments().ssize() == 1,
+               "@option takes the option's kind: @option<damp::design::kind::InputLimits>");
+    t.add_member( "option_kind: type == (t.get_argument(0))$;" );
+    t.aggregate();
+}
+
+
+//-----------------------------------------------------------------------
+//
 //  print - output a pretty-printed visualization of t
 //
 print: (t: meta::type_declaration) =
@@ -8749,6 +8766,9 @@ apply_metafunctions: (
         }
         else if name == "result" {
             result( rtype );
+        }
+        else if name == "option" {
+            option( rtype );
         }
         else if name == "struct" {
             cpp2_struct( rtype );
