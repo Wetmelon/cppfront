@@ -54,18 +54,17 @@ template<typename T> class plant {
     public: T tau {1}; 
 };
 [[nodiscard]] constexpr auto design(cpp2::impl::in<plant<double>> p) -> gains<double>;
-auto main() -> int;
 #line 16 "pure2-damp-aggregate-result.cpp2"
 [[nodiscard]] constexpr auto design(cpp2::impl::in<plant<double>> p) -> gains<double> { return { 1.0 / CPP2_ASSERT_NOT_ZERO(CPP2_TYPEOF(1.0),p.k), interval<double>{-p.tau, p.tau}, true };  }
-
+gains<double> inline constexpr k{ design(plant<double>{2.0, 3.0}) };
+auto main() -> int;
 
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-damp-aggregate-result.cpp2"
 
-#line 17 "pure2-damp-aggregate-result.cpp2"
+#line 18 "pure2-damp-aggregate-result.cpp2"
 auto main() -> int{
-    gains<double> constexpr k{ design(plant<double>{2.0, 3.0}) };
     static_assert(k.kp == 0.5 && k.span.upper == 3.0);
     gains<float> constexpr f{ CPP2_UFCS_TEMPLATE(as<float>)(k) };
     static_assert(f.kp == 0.5f && f.span.lower == -3.0f && f.ok);
