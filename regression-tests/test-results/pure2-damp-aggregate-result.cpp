@@ -56,7 +56,7 @@ auto main() -> int;
 template <typename T> template<typename U> [[nodiscard]] constexpr auto interval<T>::as() const& -> interval<U> { return { cpp2::unchecked_narrow<U>(lower), cpp2::unchecked_narrow<U>(upper) }; }
 template <typename T> template<typename U> [[nodiscard]] constexpr auto gains<T>::as() const& -> gains<U> { return { cpp2::unchecked_narrow<U>(kp), CPP2_UFCS_TEMPLATE(as<U>)(span), ok }; }
 #line 16 "pure2-damp-aggregate-result.cpp2"
-[[nodiscard]] constexpr auto design(cpp2::impl::in<plant<double>> p) -> gains<double> { return { 1.0 / CPP2_ASSERT_NOT_ZERO(CPP2_TYPEOF(1.0),p.k), interval<double>{-p.tau, p.tau}, true };  }
+[[nodiscard]] constexpr auto design(cpp2::impl::in<plant<double>> p) -> gains<double> { return { 1.0 / CPP2_ASSERT_NOT_ZERO(CPP2_TYPEOF(1.0),p.k), {-p.tau, p.tau}, true };  }
 #line 17 "pure2-damp-aggregate-result.cpp2"
 auto main() -> int{
     gains<double> constexpr k{ design(plant<double>{2.0, 3.0}) };
