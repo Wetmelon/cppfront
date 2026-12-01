@@ -263,6 +263,8 @@ main: () = {
 
 > Note: A function alias is compiled to a Cpp1 `#!cpp constexpr` function.
 
+> Note: Cpp1 can call a `#!cpp constexpr` function at compile time only after its definition. So a function alias outside a function body is defined at the end of the run of function declarations it belongs to, before the next type, object, alias, or namespace (a type's `==` member functions and object aliases belong to the run that follows the type). Everything after that point can use it at compile time, for example to initialize an object alias. Its body can call any function in that run, but can't use a type, object, or alias declared after it.
+
 
 ### <a id="object-aliases"></a> Object aliases
 

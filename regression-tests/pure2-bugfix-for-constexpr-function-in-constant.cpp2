@@ -1,0 +1,52 @@
+//  A '==' function, and a type's '==' members and object aliases, are defined
+//  after the run of function declarations they belong to (before the next type,
+//  object, alias or namespace), so that the constants after it can use them
+
+n: namespace = {
+
+//  'twice' calls 'one', declared after it in the same run of functions
+twice: () -> double == {
+    a := one();     // a comment in an early definition
+    return a + one();
+}
+one: () -> double == 1.0;
+
+x: double == twice();
+
+//  A deduced return type, and a function template
+answer: () -> _ == 42;
+id: <T> (v: T) -> T == v;
+y: _ == id(answer());
+
+}
+
+//  A type's '==' constructors, members and object alias, and a nested type's member
+point: type = {
+    public x: int = 0;
+    public y: int = 0;
+    operator=: (out this) == { }
+    operator=: (implicit out this, v: int) == { x = v; y = v + 1; }
+    sum: (this) -> int == x + y;
+    origin: point == ();
+
+    inner: type = {
+        twice: (v: int) -> int == 2 * v;
+    }
+}
+
+p: point == 3;
+s: int == p.sum() + point::inner::twice(p.x);
+o: int == point::origin.sum();
+
+//  An @struct, whose generated constructors are '=='
+pair: @struct type = {
+    a: int;
+    b: int;
+}
+q: pair == (1, 2);
+
+main: () = {
+    static_assert(n::x == 2.0 && n::y == 42);
+    static_assert(s == 13 && o == 0 && q.b == 2);
+    std::cout << n::x << " " << n::y << " " << s << " " << q.a << "\n";
+}

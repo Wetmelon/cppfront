@@ -66,7 +66,16 @@ class u {
   public: static const bool c;
   public: static auto g(auto const& s, auto const& sz) -> void;
 };
+#line 40 "mixed-bugfix-for-ufcs-non-local.cpp2"
+  inline CPP2_CONSTEXPR bool u::b{ CPP2_UFCS_NONLOCAL(f)(o) };
+  
+#line 42 "mixed-bugfix-for-ufcs-non-local.cpp2"
+  inline CPP2_CONSTEXPR bool u::c{ [](auto&& x) -> decltype(auto)
+requires (std::is_convertible_v<CPP2_TYPEOF(x), std::add_const_t<decltype(f(o))>&>)  { return CPP2_FORWARD(x);  }(true) };// Fails on Clang 12 (lambda in unevaluated context).
+#line 43 "mixed-bugfix-for-ufcs-non-local.cpp2"
+  
 
+#line 46 "mixed-bugfix-for-ufcs-non-local.cpp2"
 } // namespace ns
 
 auto main() -> int;
@@ -94,11 +103,6 @@ auto g() -> void{
 #line 27 "mixed-bugfix-for-ufcs-non-local.cpp2"
 [[nodiscard]] auto h() -> t<CPP2_UFCS_NONLOCAL(f)(o)> { return o;  }// Fails on Clang 12 (lambda in unevaluated context).
 
-#line 40 "mixed-bugfix-for-ufcs-non-local.cpp2"
-  inline CPP2_CONSTEXPR bool u::b{ CPP2_UFCS_NONLOCAL(f)(o) };
-  
-  inline CPP2_CONSTEXPR bool u::c{ [](auto&& x) -> decltype(auto)
-requires (std::is_convertible_v<CPP2_TYPEOF(x), std::add_const_t<decltype(f(o))>&>)  { return CPP2_FORWARD(x);  }(true) };// Fails on Clang 12 (lambda in unevaluated context).
 #line 43 "mixed-bugfix-for-ufcs-non-local.cpp2"
   auto u::g(auto const& s, auto const& sz) -> void{
                                   if (cpp2::cpp2_default.is_active() && !(CPP2_UFCS(sz)(s) != 0) ) { cpp2::cpp2_default.report_violation(""); }}

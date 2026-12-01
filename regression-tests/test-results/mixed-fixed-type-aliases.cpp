@@ -32,6 +32,9 @@ template<typename T> class mytype {
 };
 
 [[nodiscard]] auto main(int const argc_, char** argv_) -> int;
+#line 16 "mixed-fixed-type-aliases.cpp2"
+    template <typename T> template<typename U> inline CPP2_CONSTEXPR bool mytype<T>::myvalue{ true };
+
 
 //=== Cpp2 function definitions =================================================
 
@@ -43,9 +46,6 @@ auto test(auto const& x) -> void{
         << cpp2::impl::as_<std::string>(std::is_floating_point_v<CPP2_TYPEOF(x)>) 
         << "\n";
 }
-
-#line 16 "mixed-fixed-type-aliases.cpp2"
-    template <typename T> template<typename U> inline CPP2_CONSTEXPR bool mytype<T>::myvalue{ true };
 
 #line 19 "mixed-fixed-type-aliases.cpp2"
 [[nodiscard]] auto main(int const argc_, char** argv_) -> int{

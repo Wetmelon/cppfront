@@ -40,6 +40,9 @@ CPP2_REQUIRES (std::is_same_v<T,int> && std::is_same_v<U,int> && std::is_convert
 #line 18 "pure2-requires-clauses.cpp2"
 [[nodiscard]] constexpr auto f(auto const& x) -> int
 CPP2_REQUIRES (true) ;
+#line 18 "pure2-requires-clauses.cpp2"
+[[nodiscard]] constexpr auto f(auto const& x) -> int
+requires (true)  { return x;  }
 
 #line 20 "pure2-requires-clauses.cpp2"
 template<typename T> 
@@ -65,10 +68,6 @@ requires (std::is_same_v<T,int> && std::is_same_v<U,int> && std::is_convertible_
 {
     return CPP2_FORWARD(a) * CPP2_FORWARD(b); 
 }
-
-#line 18 "pure2-requires-clauses.cpp2"
-[[nodiscard]] constexpr auto f(auto const& x) -> int
-requires (true)  { return x;  }
 
 #line 20 "pure2-requires-clauses.cpp2"
 template<typename T> 

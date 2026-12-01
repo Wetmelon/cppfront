@@ -53,6 +53,9 @@ class t {
 #line 26 "pure2-bugfix-for-non-local-function-expression-body.cpp2"
 
 auto main() -> int;
+#line 24 "pure2-bugfix-for-non-local-function-expression-body.cpp2"
+    inline CPP2_CONSTEXPR int t::k{ []() -> int{auto v {6}; return v; }() };
+
 
 //=== Cpp2 function definitions =================================================
 
@@ -63,9 +66,6 @@ namespace n {
 
 #line 20 "pure2-bugfix-for-non-local-function-expression-body.cpp2"
 }
-
-#line 24 "pure2-bugfix-for-non-local-function-expression-body.cpp2"
-    inline CPP2_CONSTEXPR int t::k{ []() -> int{auto v {6}; return v; }() };
 
 #line 27 "pure2-bugfix-for-non-local-function-expression-body.cpp2"
 auto main() -> int{

@@ -3865,6 +3865,304 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_100_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_101_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_102_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_103_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_104_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_105_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_106_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_107_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_108_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_109_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_110_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_111_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_112_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_113_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_114_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_115_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_116_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_117_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_118_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_119_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_49_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_50_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_51_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_52_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_53_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_54_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_55_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_56_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_57_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_58_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_59_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_60_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_61_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_62_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_63_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_64_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_65_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_66_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_67_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_68_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_69_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_70_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_71_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_72_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_73_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_74_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_75_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_76_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_77_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_78_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_79_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_80_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_81_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_82_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_83_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_84_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_85_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_86_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_87_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_88_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_89_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_90_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_91_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_92_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_93_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_94_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_95_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_96_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_97_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_98_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_99_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_12_case_insensitive.cpp2"
@@ -4210,8 +4508,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_01_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_01_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4264,8 +4561,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_02_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_02_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4318,8 +4614,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_03_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_03_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4372,8 +4667,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_04_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_04_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4426,8 +4720,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_05_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_05_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4480,8 +4773,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_06_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_06_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -4604,8 +4896,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_07_matcher<CharT>::to_string() -> std::string{return R"('ab*c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_07_matcher<CharT>::to_string() -> std::string{return R"('ab*c'i)"; }
 
 
 
@@ -4728,8 +5019,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_08_matcher<CharT>::to_string() -> std::string{return R"('ab*bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_08_matcher<CharT>::to_string() -> std::string{return R"('ab*bc'i)"; }
 
 
 
@@ -4852,8 +5142,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_09_matcher<CharT>::to_string() -> std::string{return R"('ab*bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_09_matcher<CharT>::to_string() -> std::string{return R"('ab*bc'i)"; }
 
 
 
@@ -4976,8 +5265,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_10_matcher<CharT>::to_string() -> std::string{return R"('ab*?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_10_matcher<CharT>::to_string() -> std::string{return R"('ab*?bc'i)"; }
 
 
 
@@ -5054,8 +5342,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_100_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_100_matcher<CharT>::to_string() -> std::string{return R"('[a-zA-Z_][a-zA-Z0-9_]*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_100_matcher<CharT>::to_string() -> std::string{return R"('[a-zA-Z_][a-zA-Z0-9_]*'i)"; }
 
 
 
@@ -5362,8 +5649,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_101_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_101_matcher<CharT>::to_string() -> std::string{return R"('^a(bc+|b[eh])g|.h$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_101_matcher<CharT>::to_string() -> std::string{return R"('^a(bc+|b[eh])g|.h$'i)"; }
 
 
 
@@ -5840,8 +6126,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_102_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_102_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_102_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
 
 
 
@@ -6318,8 +6603,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_103_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_103_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_103_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
 
 
 
@@ -6796,8 +7080,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_104_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_104_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_104_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
 
 
 
@@ -7274,8 +7557,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_105_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_105_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_105_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
 
 
 
@@ -7752,8 +8034,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_106_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_106_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_106_matcher<CharT>::to_string() -> std::string{return R"('(bc+d$|ef*g.|h?i(j|k))'i)"; }
 
 
 
@@ -7936,8 +8217,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_107_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_107_matcher<CharT>::to_string() -> std::string{return R"('((((((((((a))))))))))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_107_matcher<CharT>::to_string() -> std::string{return R"('((((((((((a))))))))))'i)"; }
 
 
 
@@ -8121,8 +8401,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_108_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_108_matcher<CharT>::to_string() -> std::string{return R"('((((((((((a))))))))))\10'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_108_matcher<CharT>::to_string() -> std::string{return R"('((((((((((a))))))))))\10'i)"; }
 
 
 
@@ -8292,8 +8571,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_109_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_109_matcher<CharT>::to_string() -> std::string{return R"('(((((((((a)))))))))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_109_matcher<CharT>::to_string() -> std::string{return R"('(((((((((a)))))))))'i)"; }
 
 
 
@@ -8416,8 +8694,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_11_matcher<CharT>::to_string() -> std::string{return R"('ab{0,}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_11_matcher<CharT>::to_string() -> std::string{return R"('ab{0,}?bc'i)"; }
 
 
 
@@ -8470,8 +8747,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_110_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_110_matcher<CharT>::to_string() -> std::string{return R"('multiple words of text'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_110_matcher<CharT>::to_string() -> std::string{return R"('multiple words of text'i)"; }
 
 
 
@@ -8524,8 +8800,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_111_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_111_matcher<CharT>::to_string() -> std::string{return R"('multiple words'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_111_matcher<CharT>::to_string() -> std::string{return R"('multiple words'i)"; }
 
 
 
@@ -8682,8 +8957,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_112_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_112_matcher<CharT>::to_string() -> std::string{return R"('(.*)c(.*)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_112_matcher<CharT>::to_string() -> std::string{return R"('(.*)c(.*)'i)"; }
 
 
 
@@ -8866,8 +9140,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_113_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_113_matcher<CharT>::to_string() -> std::string{return R"('\((.*), (.*)\)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_113_matcher<CharT>::to_string() -> std::string{return R"('\((.*), (.*)\)'i)"; }
 
 
 
@@ -8905,8 +9178,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_114_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_114_matcher<CharT>::to_string() -> std::string{return R"('[k]'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_114_matcher<CharT>::to_string() -> std::string{return R"('[k]'i)"; }
 
 
 
@@ -8959,8 +9231,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_115_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_115_matcher<CharT>::to_string() -> std::string{return R"('abcd'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_115_matcher<CharT>::to_string() -> std::string{return R"('abcd'i)"; }
 
 
 
@@ -9058,8 +9329,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_116_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_116_matcher<CharT>::to_string() -> std::string{return R"('a(bc)d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_116_matcher<CharT>::to_string() -> std::string{return R"('a(bc)d'i)"; }
 
 
 
@@ -9167,8 +9437,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_117_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_117_matcher<CharT>::to_string() -> std::string{return R"('a[-]?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_117_matcher<CharT>::to_string() -> std::string{return R"('a[-]?c'i)"; }
 
 
 
@@ -9235,8 +9504,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_118_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_118_matcher<CharT>::to_string() -> std::string{return R"('(abc)\1'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_118_matcher<CharT>::to_string() -> std::string{return R"('(abc)\1'i)"; }
 
 
 
@@ -9326,8 +9594,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_119_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_119_matcher<CharT>::to_string() -> std::string{return R"('([a-c]*)\1'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_119_matcher<CharT>::to_string() -> std::string{return R"('([a-c]*)\1'i)"; }
 
 
 
@@ -9450,8 +9717,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_12_matcher<CharT>::to_string() -> std::string{return R"('ab+?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_12_matcher<CharT>::to_string() -> std::string{return R"('ab+?bc'i)"; }
 
 
 
@@ -9574,8 +9840,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_13_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_13_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
 
 
 
@@ -9698,8 +9963,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_14_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_14_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
 
 
 
@@ -9822,8 +10086,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_15_matcher<CharT>::to_string() -> std::string{return R"('ab{1,}bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_15_matcher<CharT>::to_string() -> std::string{return R"('ab{1,}bc'i)"; }
 
 
 
@@ -9946,8 +10209,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_16_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_16_matcher<CharT>::to_string() -> std::string{return R"('ab+bc'i)"; }
 
 
 
@@ -10070,8 +10332,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_17_matcher<CharT>::to_string() -> std::string{return R"('ab{1,}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_17_matcher<CharT>::to_string() -> std::string{return R"('ab{1,}?bc'i)"; }
 
 
 
@@ -10194,8 +10455,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_18_matcher<CharT>::to_string() -> std::string{return R"('ab{1,3}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_18_matcher<CharT>::to_string() -> std::string{return R"('ab{1,3}?bc'i)"; }
 
 
 
@@ -10318,8 +10578,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_19_matcher<CharT>::to_string() -> std::string{return R"('ab{3,4}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_19_matcher<CharT>::to_string() -> std::string{return R"('ab{3,4}?bc'i)"; }
 
 
 
@@ -10442,8 +10701,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_20_matcher<CharT>::to_string() -> std::string{return R"('ab{4,5}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_20_matcher<CharT>::to_string() -> std::string{return R"('ab{4,5}?bc'i)"; }
 
 
 
@@ -10566,8 +10824,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_21_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_21_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
 
 
 
@@ -10690,8 +10947,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_22_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_22_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
 
 
 
@@ -10814,8 +11070,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_23_matcher<CharT>::to_string() -> std::string{return R"('ab{0,1}?bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_23_matcher<CharT>::to_string() -> std::string{return R"('ab{0,1}?bc'i)"; }
 
 
 
@@ -10938,8 +11193,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_24_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_24_matcher<CharT>::to_string() -> std::string{return R"('ab??bc'i)"; }
 
 
 
@@ -11062,8 +11316,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_25_matcher<CharT>::to_string() -> std::string{return R"('ab??c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_25_matcher<CharT>::to_string() -> std::string{return R"('ab??c'i)"; }
 
 
 
@@ -11186,8 +11439,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_26_matcher<CharT>::to_string() -> std::string{return R"('ab{0,1}?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_26_matcher<CharT>::to_string() -> std::string{return R"('ab{0,1}?c'i)"; }
 
 
 
@@ -11242,8 +11494,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_27_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_27_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
 
 
 
@@ -11298,8 +11549,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_28_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_28_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
 
 
 
@@ -11353,8 +11603,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_29_matcher<CharT>::to_string() -> std::string{return R"('^abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_29_matcher<CharT>::to_string() -> std::string{return R"('^abc'i)"; }
 
 
 
@@ -11409,8 +11658,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_30_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_30_matcher<CharT>::to_string() -> std::string{return R"('^abc$'i)"; }
 
 
 
@@ -11464,8 +11712,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_31_matcher<CharT>::to_string() -> std::string{return R"('abc$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_31_matcher<CharT>::to_string() -> std::string{return R"('abc$'i)"; }
 
 
 
@@ -11503,8 +11750,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_32_matcher<CharT>::to_string() -> std::string{return R"('^'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_32_matcher<CharT>::to_string() -> std::string{return R"('^'i)"; }
 
 
 
@@ -11542,8 +11788,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_33_matcher<CharT>::to_string() -> std::string{return R"('$'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_33_matcher<CharT>::to_string() -> std::string{return R"('$'i)"; }
 
 
 
@@ -11613,8 +11858,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_34_matcher<CharT>::to_string() -> std::string{return R"('a.c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_34_matcher<CharT>::to_string() -> std::string{return R"('a.c'i)"; }
 
 
 
@@ -11684,8 +11928,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_35_matcher<CharT>::to_string() -> std::string{return R"('a.c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_35_matcher<CharT>::to_string() -> std::string{return R"('a.c'i)"; }
 
 
 
@@ -11755,8 +11998,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_36_matcher<CharT>::to_string() -> std::string{return R"('a\Nc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_36_matcher<CharT>::to_string() -> std::string{return R"('a\Nc'i)"; }
 
 
 
@@ -11864,8 +12106,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_37_matcher<CharT>::to_string() -> std::string{return R"('a.*?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_37_matcher<CharT>::to_string() -> std::string{return R"('a.*?c'i)"; }
 
 
 
@@ -11973,8 +12214,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_38_matcher<CharT>::to_string() -> std::string{return R"('a.*c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_38_matcher<CharT>::to_string() -> std::string{return R"('a.*c'i)"; }
 
 
 
@@ -12044,8 +12284,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_39_matcher<CharT>::to_string() -> std::string{return R"('a[bc]d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_39_matcher<CharT>::to_string() -> std::string{return R"('a[bc]d'i)"; }
 
 
 
@@ -12115,8 +12354,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_40_matcher<CharT>::to_string() -> std::string{return R"('a[bc]d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_40_matcher<CharT>::to_string() -> std::string{return R"('a[bc]d'i)"; }
 
 
 
@@ -12186,8 +12424,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_41_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_41_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]e'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_41_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]e'i)"; }
 
 
 
@@ -12257,8 +12494,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_42_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_42_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]e'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_42_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]e'i)"; }
 
 
 
@@ -12312,8 +12548,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_43_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_43_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_43_matcher<CharT>::to_string() -> std::string{return R"('a[b-d]'i)"; }
 
 
 
@@ -12367,8 +12602,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_44_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_44_matcher<CharT>::to_string() -> std::string{return R"('a[-b]'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_44_matcher<CharT>::to_string() -> std::string{return R"('a[-b]'i)"; }
 
 
 
@@ -12422,8 +12656,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_45_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_45_matcher<CharT>::to_string() -> std::string{return R"('a[b-]'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_45_matcher<CharT>::to_string() -> std::string{return R"('a[b-]'i)"; }
 
 
 
@@ -12476,8 +12709,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_46_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_46_matcher<CharT>::to_string() -> std::string{return R"('a]'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_46_matcher<CharT>::to_string() -> std::string{return R"('a]'i)"; }
 
 
 
@@ -12547,8 +12779,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_47_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_47_matcher<CharT>::to_string() -> std::string{return R"('a[]]b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_47_matcher<CharT>::to_string() -> std::string{return R"('a[]]b'i)"; }
 
 
 
@@ -12618,8 +12849,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_48_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_48_matcher<CharT>::to_string() -> std::string{return R"('a[^bc]d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_48_matcher<CharT>::to_string() -> std::string{return R"('a[^bc]d'i)"; }
 
 
 
@@ -12689,8 +12919,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_49_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_49_matcher<CharT>::to_string() -> std::string{return R"('a[^bc]d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_49_matcher<CharT>::to_string() -> std::string{return R"('a[^bc]d'i)"; }
 
 
 
@@ -12760,8 +12989,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_50_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_50_matcher<CharT>::to_string() -> std::string{return R"('a[^-b]c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_50_matcher<CharT>::to_string() -> std::string{return R"('a[^-b]c'i)"; }
 
 
 
@@ -12831,8 +13059,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_51_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_51_matcher<CharT>::to_string() -> std::string{return R"('a[^-b]c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_51_matcher<CharT>::to_string() -> std::string{return R"('a[^-b]c'i)"; }
 
 
 
@@ -12902,8 +13129,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_52_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_52_matcher<CharT>::to_string() -> std::string{return R"('a[^]b]c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_52_matcher<CharT>::to_string() -> std::string{return R"('a[^]b]c'i)"; }
 
 
 
@@ -12973,8 +13199,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_53_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_53_matcher<CharT>::to_string() -> std::string{return R"('a[^]b]c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_53_matcher<CharT>::to_string() -> std::string{return R"('a[^]b]c'i)"; }
 
 
 
@@ -13100,8 +13325,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_54_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_54_matcher<CharT>::to_string() -> std::string{return R"('ab|cd'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_54_matcher<CharT>::to_string() -> std::string{return R"('ab|cd'i)"; }
 
 
 
@@ -13227,8 +13451,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_55_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_55_matcher<CharT>::to_string() -> std::string{return R"('ab|cd'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_55_matcher<CharT>::to_string() -> std::string{return R"('ab|cd'i)"; }
 
 
 
@@ -13294,8 +13517,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_56_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_56_matcher<CharT>::to_string() -> std::string{return R"('()ef'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_56_matcher<CharT>::to_string() -> std::string{return R"('()ef'i)"; }
 
 
 
@@ -13349,8 +13571,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_57_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_57_matcher<CharT>::to_string() -> std::string{return R"('$b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_57_matcher<CharT>::to_string() -> std::string{return R"('$b'i)"; }
 
 
 
@@ -13403,8 +13624,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_58_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_58_matcher<CharT>::to_string() -> std::string{return R"('a\(b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_58_matcher<CharT>::to_string() -> std::string{return R"('a\(b'i)"; }
 
 
 
@@ -13525,8 +13745,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_59_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_59_matcher<CharT>::to_string() -> std::string{return R"('a\(*b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_59_matcher<CharT>::to_string() -> std::string{return R"('a\(*b'i)"; }
 
 
 
@@ -13647,8 +13866,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_60_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_60_matcher<CharT>::to_string() -> std::string{return R"('a\(*b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_60_matcher<CharT>::to_string() -> std::string{return R"('a\(*b'i)"; }
 
 
 
@@ -13701,8 +13919,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_61_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_61_matcher<CharT>::to_string() -> std::string{return R"('a\\b'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_61_matcher<CharT>::to_string() -> std::string{return R"('a\\b'i)"; }
 
 
 
@@ -13781,8 +13998,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_62_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_62_matcher<CharT>::to_string() -> std::string{return R"('((a))'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_62_matcher<CharT>::to_string() -> std::string{return R"('((a))'i)"; }
 
 
 
@@ -13893,8 +14109,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_63_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_63_matcher<CharT>::to_string() -> std::string{return R"('(a)b(c)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_63_matcher<CharT>::to_string() -> std::string{return R"('(a)b(c)'i)"; }
 
 
 
@@ -14055,8 +14270,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_64_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_64_matcher<CharT>::to_string() -> std::string{return R"('a+b+c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_64_matcher<CharT>::to_string() -> std::string{return R"('a+b+c'i)"; }
 
 
 
@@ -14217,8 +14431,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_65_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_65_matcher<CharT>::to_string() -> std::string{return R"('a{1,}b{1,}c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_65_matcher<CharT>::to_string() -> std::string{return R"('a{1,}b{1,}c'i)"; }
 
 
 
@@ -14326,8 +14539,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_66_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_66_matcher<CharT>::to_string() -> std::string{return R"('a.+?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_66_matcher<CharT>::to_string() -> std::string{return R"('a.+?c'i)"; }
 
 
 
@@ -14435,8 +14647,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_67_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_67_matcher<CharT>::to_string() -> std::string{return R"('a.*?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_67_matcher<CharT>::to_string() -> std::string{return R"('a.*?c'i)"; }
 
 
 
@@ -14544,8 +14755,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_68_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_68_matcher<CharT>::to_string() -> std::string{return R"('a.{0,5}?c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_68_matcher<CharT>::to_string() -> std::string{return R"('a.{0,5}?c'i)"; }
 
 
 
@@ -14765,8 +14975,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_69_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_69_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_69_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)*'i)"; }
 
 
 
@@ -14986,8 +15195,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_70_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_70_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,}'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_70_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,}'i)"; }
 
 
 
@@ -15207,8 +15415,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_71_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_71_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)+'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_71_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)+'i)"; }
 
 
 
@@ -15428,8 +15635,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_72_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_72_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){1,}'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_72_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){1,}'i)"; }
 
 
 
@@ -15649,8 +15855,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_73_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_73_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)?'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_73_matcher<CharT>::to_string() -> std::string{return R"('(a+|b)?'i)"; }
 
 
 
@@ -15870,8 +16075,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_74_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_74_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,1}'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_74_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,1}'i)"; }
 
 
 
@@ -16091,8 +16295,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_75_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_75_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,1}?'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_75_matcher<CharT>::to_string() -> std::string{return R"('(a+|b){0,1}?'i)"; }
 
 
 
@@ -16168,8 +16371,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::reg
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_76_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_76_matcher<CharT>::to_string() -> std::string{return R"('[^ab]*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_76_matcher<CharT>::to_string() -> std::string{return R"('[^ab]*'i)"; }
 
 
 
@@ -16222,8 +16424,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_77_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_77_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_77_matcher<CharT>::to_string() -> std::string{return R"('abc'i)"; }
 
 
 
@@ -16314,8 +16515,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_78_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_78_matcher<CharT>::to_string() -> std::string{return R"('a*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_78_matcher<CharT>::to_string() -> std::string{return R"('a*'i)"; }
 
 
 
@@ -16425,8 +16625,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_79_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_79_matcher<CharT>::to_string() -> std::string{return R"('([abc])*d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_79_matcher<CharT>::to_string() -> std::string{return R"('([abc])*d'i)"; }
 
 
 
@@ -16536,8 +16735,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_80_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_80_matcher<CharT>::to_string() -> std::string{return R"('([abc])*bcd'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_80_matcher<CharT>::to_string() -> std::string{return R"('([abc])*bcd'i)"; }
 
 
 
@@ -16768,8 +16966,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_81_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_81_matcher<CharT>::to_string() -> std::string{return R"('a|b|c|d|e'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_81_matcher<CharT>::to_string() -> std::string{return R"('a|b|c|d|e'i)"; }
 
 
 
@@ -17029,8 +17226,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_82_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_82_matcher<CharT>::to_string() -> std::string{return R"('(a|b|c|d|e)f'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_82_matcher<CharT>::to_string() -> std::string{return R"('(a|b|c|d|e)f'i)"; }
 
 
 
@@ -17153,8 +17349,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_83_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_83_matcher<CharT>::to_string() -> std::string{return R"('abcd*efg'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_83_matcher<CharT>::to_string() -> std::string{return R"('abcd*efg'i)"; }
 
 
 
@@ -17261,8 +17456,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_84_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_84_matcher<CharT>::to_string() -> std::string{return R"('ab*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_84_matcher<CharT>::to_string() -> std::string{return R"('ab*'i)"; }
 
 
 
@@ -17369,8 +17563,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_85_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_85_matcher<CharT>::to_string() -> std::string{return R"('ab*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_85_matcher<CharT>::to_string() -> std::string{return R"('ab*'i)"; }
 
 
 
@@ -17525,8 +17718,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_86_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_86_matcher<CharT>::to_string() -> std::string{return R"('(ab|cd)e'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_86_matcher<CharT>::to_string() -> std::string{return R"('(ab|cd)e'i)"; }
 
 
 
@@ -17580,8 +17772,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_87_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_87_matcher<CharT>::to_string() -> std::string{return R"('[abhgefdc]ij'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_87_matcher<CharT>::to_string() -> std::string{return R"('[abhgefdc]ij'i)"; }
 
 
 
@@ -17737,8 +17928,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_88_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_88_matcher<CharT>::to_string() -> std::string{return R"('^(ab|cd)e'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_88_matcher<CharT>::to_string() -> std::string{return R"('^(ab|cd)e'i)"; }
 
 
 
@@ -17877,8 +18067,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_89_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_89_matcher<CharT>::to_string() -> std::string{return R"('(abc|)ef'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_89_matcher<CharT>::to_string() -> std::string{return R"('(abc|)ef'i)"; }
 
 
 
@@ -18087,8 +18276,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_90_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_90_matcher<CharT>::to_string() -> std::string{return R"('(a|b)c*d'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_90_matcher<CharT>::to_string() -> std::string{return R"('(a|b)c*d'i)"; }
 
 
 
@@ -18297,8 +18485,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_91_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_91_matcher<CharT>::to_string() -> std::string{return R"('(ab|ab*)bc'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_91_matcher<CharT>::to_string() -> std::string{return R"('(ab|ab*)bc'i)"; }
 
 
 
@@ -18457,8 +18644,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_92_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_92_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)c*'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_92_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)c*'i)"; }
 
 
 
@@ -18646,8 +18832,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_93_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_93_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)(c*d)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_93_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)(c*d)'i)"; }
 
 
 
@@ -18835,8 +19020,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_94_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_94_matcher<CharT>::to_string() -> std::string{return R"('a([bc]+)(c*d)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_94_matcher<CharT>::to_string() -> std::string{return R"('a([bc]+)(c*d)'i)"; }
 
 
 
@@ -19024,8 +19208,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_95_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_95_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)(c+d)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_95_matcher<CharT>::to_string() -> std::string{return R"('a([bc]*)(c+d)'i)"; }
 
 
 
@@ -19133,8 +19316,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_96_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_96_matcher<CharT>::to_string() -> std::string{return R"('a[bcd]*dcdcde'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_96_matcher<CharT>::to_string() -> std::string{return R"('a[bcd]*dcdcde'i)"; }
 
 
 
@@ -19242,8 +19424,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_97_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_97_matcher<CharT>::to_string() -> std::string{return R"('a[bcd]+dcdcde'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_97_matcher<CharT>::to_string() -> std::string{return R"('a[bcd]+dcdcde'i)"; }
 
 
 
@@ -19452,8 +19633,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_98_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_98_matcher<CharT>::to_string() -> std::string{return R"('(ab|a)b*c'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_98_matcher<CharT>::to_string() -> std::string{return R"('(ab|a)b*c'i)"; }
 
 
 
@@ -19606,8 +19786,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_12_case_insensitive::regex_99_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_99_matcher<CharT>::to_string() -> std::string{return R"('((a)(b)c)(d)'i)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_12_case_insensitive::regex_99_matcher<CharT>::to_string() -> std::string{return R"('((a)(b)c)(d)'i)"; }
 
 
 #line 410 "pure2-regex_12_case_insensitive.cpp2"

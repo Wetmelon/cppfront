@@ -380,6 +380,43 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_06_boundaries.cpp2"
@@ -623,8 +660,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_01_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_01_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
 
 
 
@@ -677,8 +713,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_02_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_02_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
 
 
 
@@ -731,8 +766,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_03_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_03_matcher<CharT>::to_string() -> std::string{return R"(\ba\b)"; }
 
 
 
@@ -785,8 +819,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_04_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_04_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
 
 
 
@@ -839,8 +872,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_05_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_05_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
 
 
 
@@ -893,8 +925,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_06_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_06_matcher<CharT>::to_string() -> std::string{return R"(\by\b)"; }
 
 
 
@@ -947,8 +978,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_07_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_07_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
 
 
 
@@ -1001,8 +1031,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_08_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_08_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
 
 
 
@@ -1055,8 +1084,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_09_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_09_matcher<CharT>::to_string() -> std::string{return R"(\Ba\B)"; }
 
 
 
@@ -1109,8 +1137,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_10_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_10_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
 
 
 
@@ -1163,8 +1190,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_11_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_11_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
 
 
 
@@ -1217,8 +1243,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_12_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_12_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
 
 
 
@@ -1271,8 +1296,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_13_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_13_matcher<CharT>::to_string() -> std::string{return R"(\By\b)"; }
 
 
 
@@ -1325,8 +1349,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_14_matcher<CharT>::to_string() -> std::string{return R"(\by\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_14_matcher<CharT>::to_string() -> std::string{return R"(\by\B)"; }
 
 
 
@@ -1379,8 +1402,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_15_matcher<CharT>::to_string() -> std::string{return R"(\By\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_15_matcher<CharT>::to_string() -> std::string{return R"(\By\B)"; }
 
 
 
@@ -1418,8 +1440,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_15_
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_16_matcher<CharT>::to_string() -> std::string{return R"(\b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_16_matcher<CharT>::to_string() -> std::string{return R"(\b)"; }
 
 
 
@@ -1457,8 +1478,7 @@ template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_16_
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_06_boundaries::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_17_matcher<CharT>::to_string() -> std::string{return R"(\B)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_06_boundaries::regex_17_matcher<CharT>::to_string() -> std::string{return R"(\B)"; }
 
 
 #line 206 "pure2-regex_06_boundaries.cpp2"

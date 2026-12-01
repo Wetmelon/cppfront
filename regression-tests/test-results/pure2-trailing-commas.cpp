@@ -38,6 +38,16 @@ CPP2_REQUIRES_ (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) 
 
 auto main() -> int;
 
+constexpr vals::vals(auto&& i_)
+requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) 
+                                                            : i{ CPP2_FORWARD(i_) }{}
+
+constexpr auto vals::operator=(auto&& i_) -> vals& 
+requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) {
+                                                            i = CPP2_FORWARD(i_);
+                                                            return *this;}
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-trailing-commas.cpp2"
@@ -53,14 +63,6 @@ template<typename T, typename U> [[nodiscard]] auto g(T const& a, U const& b) ->
     i.construct(a * 2);
 return std::move(i.value()); }
 
-constexpr vals::vals(auto&& i_)
-requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) 
-                                                            : i{ CPP2_FORWARD(i_) }{}
-
-constexpr auto vals::operator=(auto&& i_) -> vals& 
-requires (std::is_convertible_v<CPP2_TYPEOF(i_), std::add_const_t<int>&>) {
-                                                            i = CPP2_FORWARD(i_);
-                                                            return *this;}
 #line 11 "pure2-trailing-commas.cpp2"
 auto main() -> int{
 {

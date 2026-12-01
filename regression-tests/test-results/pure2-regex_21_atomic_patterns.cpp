@@ -330,6 +330,24 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_21_atomic_patterns.cpp2"
@@ -650,8 +668,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_01_matcher<CharT>::to_string() -> std::string{return R"((?>a+)b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_01_matcher<CharT>::to_string() -> std::string{return R"((?>a+)b)"; }
 
 
 
@@ -805,8 +822,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_02_matcher<CharT>::to_string() -> std::string{return R"(((?>a+)b))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_02_matcher<CharT>::to_string() -> std::string{return R"(((?>a+)b))"; }
 
 
 
@@ -960,8 +976,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_03_matcher<CharT>::to_string() -> std::string{return R"((?>(a+))b)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_03_matcher<CharT>::to_string() -> std::string{return R"((?>(a+))b)"; }
 
 
 
@@ -1255,8 +1270,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_04_matcher<CharT>::to_string() -> std::string{return R"(((?>[^()]+)|\([^()]*\))+)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_04_matcher<CharT>::to_string() -> std::string{return R"(((?>[^()]+)|\([^()]*\))+)"; }
 
 
 
@@ -1411,8 +1425,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_05_matcher<CharT>::to_string() -> std::string{return R"(round\(((?>[^()]+))\))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_05_matcher<CharT>::to_string() -> std::string{return R"(round\(((?>[^()]+))\))"; }
 
 
 
@@ -1605,8 +1618,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_21_atomic_patterns::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_06_matcher<CharT>::to_string() -> std::string{return R"(^((?>(?:aa)?b)?))"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_21_atomic_patterns::regex_06_matcher<CharT>::to_string() -> std::string{return R"(^((?>(?:aa)?b)?))"; }
 
 
 #line 184 "pure2-regex_21_atomic_patterns.cpp2"

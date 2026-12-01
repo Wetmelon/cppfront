@@ -1240,6 +1240,88 @@ public: [[nodiscard]] static auto to_string() -> std::string;
 };
 auto main() -> int;
 
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
+
+template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
+
+
 //=== Cpp2 function definitions =================================================
 
 #line 1 "pure2-regex_02_ranges.cpp2"
@@ -1570,8 +1652,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_01_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_01_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_01_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
 
 
 
@@ -1688,8 +1769,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_02_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_02_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_02_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
 
 
 
@@ -1806,8 +1886,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_03_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_03_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_03_matcher<CharT>::to_string() -> std::string{return R"(ab*c)"; }
 
 
 
@@ -1924,8 +2003,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_04_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_04_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_04_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2042,8 +2120,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_05_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_05_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_05_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2160,8 +2237,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_06_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_06_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_06_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2278,8 +2354,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_07_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_07_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_07_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2396,8 +2471,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_08_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_08_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_08_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2514,8 +2588,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_09_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_09_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_09_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2632,8 +2705,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_10_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_10_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_10_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2750,8 +2822,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_11_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_11_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_11_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2868,8 +2939,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_12_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_12_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_12_matcher<CharT>::to_string() -> std::string{return R"(ab*bc)"; }
 
 
 
@@ -2986,8 +3056,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_13_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_13_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_13_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
 
 
 
@@ -3104,8 +3173,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_14_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_14_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_14_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
 
 
 
@@ -3222,8 +3290,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_15_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_15_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_15_matcher<CharT>::to_string() -> std::string{return R"(ab{0,}bc)"; }
 
 
 
@@ -3340,8 +3407,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_16_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_16_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_16_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -3458,8 +3524,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_17_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_17_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_17_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -3576,8 +3641,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_18_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_18_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_18_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -3694,8 +3758,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_19_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_19_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_19_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -3812,8 +3875,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_20_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_20_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_20_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -3930,8 +3992,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_21_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_21_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_21_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
 
 
 
@@ -4048,8 +4109,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_22_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_22_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_22_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -4166,8 +4226,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_23_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_23_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_23_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -4284,8 +4343,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_24_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_24_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_24_matcher<CharT>::to_string() -> std::string{return R"(ab+bc)"; }
 
 
 
@@ -4402,8 +4460,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_25_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_25_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_25_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
 
 
 
@@ -4520,8 +4577,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_26_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_26_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_26_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
 
 
 
@@ -4638,8 +4694,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_27_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_27_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_27_matcher<CharT>::to_string() -> std::string{return R"(ab{1,}bc)"; }
 
 
 
@@ -4756,8 +4811,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_28_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_28_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_28_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
 
 
 
@@ -4874,8 +4928,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_29_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_29_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_29_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
 
 
 
@@ -4992,8 +5045,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_30_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_30_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_30_matcher<CharT>::to_string() -> std::string{return R"(ab{1,3}bc)"; }
 
 
 
@@ -5110,8 +5162,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_31_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_31_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_31_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
 
 
 
@@ -5228,8 +5279,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_32_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_32_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_32_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
 
 
 
@@ -5346,8 +5396,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_33_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_33_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_33_matcher<CharT>::to_string() -> std::string{return R"(ab{3,4}bc)"; }
 
 
 
@@ -5464,8 +5513,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_34_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_34_matcher<CharT>::to_string() -> std::string{return R"(ab{4,5}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_34_matcher<CharT>::to_string() -> std::string{return R"(ab{4,5}bc)"; }
 
 
 
@@ -5582,8 +5630,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_35_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_35_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_35_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
 
 
 
@@ -5700,8 +5747,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_36_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_36_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_36_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
 
 
 
@@ -5818,8 +5864,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_37_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_37_matcher<CharT>::to_string() -> std::string{return R"(ab{0,1}bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_37_matcher<CharT>::to_string() -> std::string{return R"(ab{0,1}bc)"; }
 
 
 
@@ -5936,8 +5981,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_38_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_38_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_38_matcher<CharT>::to_string() -> std::string{return R"(ab?bc)"; }
 
 
 
@@ -6054,8 +6098,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_39_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_39_matcher<CharT>::to_string() -> std::string{return R"(ab?c)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_39_matcher<CharT>::to_string() -> std::string{return R"(ab?c)"; }
 
 
 
@@ -6172,8 +6215,7 @@ int i{0};
   return -1; 
   }
 
-  template <typename CharT> [[nodiscard]] constexpr auto test_tests_02_ranges::regex_40_matcher<CharT>::is_start_match() -> bool { return false; }
-template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_40_matcher<CharT>::to_string() -> std::string{return R"(ab{0,1}c)"; }
+  template <typename CharT> [[nodiscard]] auto test_tests_02_ranges::regex_40_matcher<CharT>::to_string() -> std::string{return R"(ab{0,1}c)"; }
 
 
 #line 252 "pure2-regex_02_ranges.cpp2"

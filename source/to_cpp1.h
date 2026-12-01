@@ -248,6 +248,7 @@ public:
 
 private:
     phases phase = phase0_type_decls;
+    int    early_definitions_comment = 0;  // phase 1's next_comment while printing early definitions
 
     auto inc_phase() -> void {
         switch (phase) {
@@ -454,7 +455,8 @@ private:
                 )
             {
                 //  Emit non-function body comments in phase1_type_defs_func_decls,
-                //  and emit function body comments in phase2_func_defs
+                //  and emit function body comments in phase2_func_defs (unless
+                //  they were printed early, with an early definition)
                 assert(pparser);
                 if (
                     (
@@ -465,6 +467,7 @@ private:
                     (
                         phase == phase2_func_defs
                         && pparser->is_within_function_body( comments[next_comment].start.lineno )
+                        && !comments[next_comment].dbg_was_printed
                         )
                     )
                 {
@@ -965,6 +968,80 @@ public:
         inc_phase();
     }
 
+    //  Print some phase2_func_defs definitions early, in the middle of
+    //  phase1_type_defs_func_decls (see cppfront::emit_early_definitions):
+    //  switch the modal phase, but unlike next_phase keep our position and
+    //  don't start over with the comments
+    //
+    auto begin_early_definitions()
+        -> void
+    {
+        assert(phase == phase1_type_defs_func_decls);
+        phase                     = phase2_func_defs;
+        early_definitions_comment = next_comment;
+    }
+
+    auto end_early_definitions()
+        -> void
+    {
+        assert(phase == phase2_func_defs);
+
+        //  Generated code is printed as extra text, which doesn't track our
+        //  position, so make sure what follows starts on a new line
+        if (last_printed_char != '\n') {
+            assert(out);
+            *out << "\n";
+            last_printed_char = '\n';
+        }
+
+        phase        = phase1_type_defs_func_decls;
+        next_comment = std::max(next_comment, early_definitions_comment);
+    }
+
+    //  An early definition's source position is before our current one, so
+    //  restart there with a #line directive (as phase2_func_defs prints one
+    //  before every function definition), and catch up with the comments
+    //  from there (the ones outside its body were printed already, and the
+    //  ones in other bodies are not printed by this definition, which ends
+    //  before them)
+    //
+    auto begin_early_definition(lineno_t line)
+        -> void
+    {
+        //  Ignore requests from generated code (negative line numbers)
+        if (line < 1) {
+            return;
+        }
+
+        reset_line_to(line, true);
+        printed_extra = false;
+        assert(pcomments);
+        next_comment = 0;
+        while (
+            next_comment < std::ssize(*pcomments)
+            && (*pcomments)[next_comment].start.lineno < line
+            )
+        {
+            ++next_comment;
+        }
+    }
+
+    //  Print the comments at the end of the early definition's last line,
+    //  if it didn't end that line already
+    //
+    auto end_early_definition(lineno_t line)
+        -> void
+    {
+        //  Ignore requests from generated code (negative line numbers)
+        if (line < 1) {
+            return;
+        }
+
+        if (curr_pos.colno > 1) {
+            flush_comments( {curr_pos.lineno+1, 1} );
+        }
+    }
+
     //  Provide an option to store to a given string instead, which is
     //  useful for capturing Cpp1-formatted output for generated code
     //
@@ -1040,6 +1117,11 @@ class cppfront
     bool                      emitting_that_function          = false;
     bool                      emitting_move_that_function     = false;
     std::vector<token const*> already_moved_that_members      = {};
+
+    //  Definitions that phase 1 emits early (see emit_early_definitions)
+    std::vector<declaration_node const*> pending_early_definitions  = {};
+    bool                                 emitting_early_definitions = false;
+    declaration_node const*              early_definition           = {};  // the one being emitted
 
     struct arg_info {
         passing_style pass   = passing_style::in;
@@ -1521,8 +1603,10 @@ public:
                         auto decls = parser.get_parse_tree_declarations_in_range(map_iter->second);
                         for (auto& decl : decls) {
                             assert(decl);
-                            emit(*decl);
+                            emit_namespace_scope_declaration(*decl);
                         }
+                        //  The end of the section ends a run of function declarations
+                        emit_early_definitions();
                         ++map_iter;
                     }
                 }
@@ -5734,6 +5818,139 @@ public:
 
 
     //-----------------------------------------------------------------------
+    //  Early definitions
+    //
+    //  Cpp1 can call a constexpr function in a constant expression only after
+    //  its definition, but phase 1 emits the namespace-scope '==' objects, the
+    //  type definitions, and a mixed file's Cpp1 code, before phase 2 emits any
+    //  function definition. So a '==' function that isn't local to a function
+    //  body, and a type's '==' members and object aliases, are instead defined
+    //  in phase 1, in source order with the types and objects that can use them:
+    //
+    //  - in a namespace scope, a run of function declarations is followed by
+    //    the definitions of its '==' functions, and of the '==' members of the
+    //    type just before the run (out of line, after the outermost type, as
+    //    phase 2 would emit them)
+    //
+    //  - so a run's definitions are emitted before the next type, object, alias
+    //    or namespace in the same scope, or at the end of the scope (or of the
+    //    Cpp2 section in a mixed file)
+    //
+    //  Everything after the run can then use them at compile time, and their
+    //  bodies can use everything up to the end of the run, including any of
+    //  its functions. Their bodies can't use a type, object or alias declared
+    //  after the run: in Cpp1 at that point it is incomplete or undeclared.
+    //
+    //  Everything that isn't '==' is emitted as before.
+    //
+    auto is_defined_early(declaration_node const& n) const
+        -> bool
+    {
+        //  A '==' function, or a type-scope object alias...
+        if (n.is_function()) {
+            if (
+                !n.is_constexpr
+                || !n.has_name()
+                || !n.initializer
+                )
+            {
+                return false;
+            }
+        }
+        else if (
+            !n.is_object_alias()
+            || !n.parent_is_type()
+            )
+        {
+            return false;
+        }
+
+        //  ... that isn't local to a function
+        for (auto parent = n.parent_declaration; parent; parent = parent->parent_declaration)
+        {
+            if (
+                !parent->is_namespace()
+                && !parent->is_type()
+                )
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    auto has_early_definitions(declaration_node const& n) const
+        -> bool
+    {
+        if (is_defined_early(n)) {
+            return true;
+        }
+        if (n.is_type()) {
+            for (auto decl : n.get_nested_declarations()) {
+                assert(decl);
+                if (has_early_definitions(*decl)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    //  Emit a namespace-scope declaration, and in phase 1 the early
+    //  definitions that come before it
+    //
+    auto emit_namespace_scope_declaration(declaration_node const& n)
+        -> void
+    {
+        if (printer.get_phase() != printer.phase1_type_defs_func_decls) {
+            emit(n);
+            return;
+        }
+
+        //  Anything but a function ends a run of function declarations,
+        //  and may use the run's '==' functions at compile time
+        if (!n.is_function()) {
+            emit_early_definitions();
+        }
+
+        emit(n);
+
+        if (has_early_definitions(n)) {
+            pending_early_definitions.push_back(&n);
+        }
+    }
+
+    //  Emit the definitions pending from the run of function declarations
+    //  that just ended, in phase 1
+    //
+    auto emit_early_definitions()
+        -> void
+    {
+        if (pending_early_definitions.empty()) {
+            return;
+        }
+        assert(
+            printer.get_phase() == printer.phase1_type_defs_func_decls
+            && !emitting_early_definitions
+        );
+
+        printer.begin_early_definitions();
+        emitting_early_definitions = true;
+
+        //  For a function this emits its definition, and for a type
+        //  the definitions of its '==' members (emit skips the others)
+        for (auto decl : pending_early_definitions) {
+            assert(decl);
+            emit(*decl);
+        }
+        pending_early_definitions.clear();
+
+        emitting_early_definitions = false;
+        printer.end_early_definitions();
+    }
+
+
+    //-----------------------------------------------------------------------
     //
     auto emit(
         declaration_node const& n,
@@ -5809,9 +6026,49 @@ public:
         };
 
 
+        //  A definition that phase 1 emitted early is not emitted again in
+        //  phase 2, and phase 1's early definitions of a type's members skip
+        //  the type's other members (see emit_early_definitions)
+        auto begins_early_definition = false;
+        if (
+            printer.get_phase() == printer.phase2_func_defs
+            && !early_definition
+            )
+        {
+            if (is_defined_early(n)) {
+                if (!emitting_early_definitions) {
+                    return;
+                }
+                begins_early_definition = true;
+                early_definition = &n;
+                printer.begin_early_definition(n.position().lineno);
+            }
+            else if (
+                emitting_early_definitions
+                && !has_early_definitions(n)
+                )
+            {
+                return;
+            }
+        }
+        auto guard_early = finally([&]{
+            if (begins_early_definition) {
+                printer.end_early_definition(n.position().lineno);
+                early_definition = {};
+            }
+        });
+
         //  Declarations are handled in multiple passes,
-        //  but we only want to emit the error messages once (in phase 2)
-        if (!sema.check(n, printer.get_phase() == printer.phase2_func_defs))
+        //  but we only want to emit the error messages once (in phase 2,
+        //  or with an early definition, but not for the types around it)
+        if (!sema.check(
+            n,
+            printer.get_phase() == printer.phase2_func_defs
+            && (
+                !emitting_early_definitions
+                || early_definition
+                )
+            ))
         {
             return;
         }
@@ -6159,11 +6416,13 @@ public:
 
         //  Print a line directive before every function definition, excluding lambdas.
         //  This is needed to enable debugging with lldb.
+        //  (An early definition has printed its own already.)
         if (
             printer.get_phase() == printer.phase2_func_defs
             && n.is_function()
             && n.has_name()
             && n.initializer
+            && !begins_early_definition
             )
         {
             printer.print_extra("");
@@ -6429,7 +6688,7 @@ public:
                 if (stmt->is_declaration()) {
                     auto& decl = std::get<statement_node::declaration>(stmt->statement);
                     assert(decl);
-                    emit(*decl);
+                    emit_namespace_scope_declaration(*decl);
                 }
                 else if (stmt->is_using()) {
                     auto& use = std::get<statement_node::using_>(stmt->statement);
@@ -6444,6 +6703,9 @@ public:
                     return;
                 }
             }
+
+            //  In phase 1, the end of the namespace ends a run of function declarations
+            emit_early_definitions();
 
             printer.print_cpp2("}\n", compound_stmt->close_brace);
         }
