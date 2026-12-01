@@ -2591,12 +2591,19 @@ public:
             //  If this expression is just a single expression-list, we can
             //  take over direct control of emitting it without needing to
             //  go through the whole grammar, and surround it with braces
+            //  (a list with a comma even when the return type is deduced,
+            //  which Cpp1 then rejects instead of a comma operator silently
+            //  returning the last element)
             if (n.expression->is_expression_list()) {
-                if (!is_deduced_return) {
+                auto braces =
+                    !is_deduced_return
+                    || is_list_with_comma(*n.expression->get_expression_list());
+
+                if (braces) {
                     printer.print_cpp2( "{ ", n.position() );
                 }
                 emit(*n.expression->get_expression_list(), false);
-                if (!is_deduced_return) {
+                if (braces) {
                     printer.print_cpp2( " }", n.position() );
                 }
             }
@@ -3339,9 +3346,10 @@ public:
         auto saw_dollar        = false;
 
         struct text_chunks_with_parens_position {
-            std::vector<text_with_pos> text_chunks;
-            source_position            open_pos;
-            source_position            close_pos;
+            std::vector<text_with_pos>  text_chunks;
+            source_position             open_pos;
+            source_position             close_pos;
+            expression_list_node const* braced_arg = {};    // the first argument emitted as a braced-init-list
         };
 
         auto args = std::optional<text_chunks_with_parens_position>{};
@@ -3401,6 +3409,11 @@ public:
                 assert (i->expr_list);
                 if (!i->expr_list->expressions.empty()) {
                     local_args.text_chunks = print_to_text_chunks(*i->expr_list);
+                }
+                for (auto const& x : i->expr_list->expressions) {
+                    if (!local_args.braced_arg) {
+                        local_args.braced_arg = braced_list_argument(*x.expr);
+                    }
                 }
 
                 flush_args();
@@ -3507,6 +3520,18 @@ public:
                 if (funcname.starts_with("cpp2::move(*this).")) {
                     prefix.emplace_back(funcname + "(", args.value().open_pos );
                 }
+                //  A braced-init-list can't be deduced into the UFCS macro's
+                //  forwarding lambda, so the call has to name what it calls
+                else if (auto list = args.value().braced_arg) {
+                    auto name = i->id_expr->to_string();
+                    errors.emplace_back(
+                        list->position(),
+                        "a list argument is a braced-init-list, which the UFCS call to '" + name
+                            + "' can't forward - use '.." + name + "' to call the member function, call '"
+                            + name + "' with the object as its first argument, or give the list its type with ':T = (...)'"
+                    );
+                    return;
+                }
                 else {
                     prefix.emplace_back(ufcs_string + "(" + funcname + ")(", args.value().open_pos );
                 }
@@ -3586,12 +3611,29 @@ public:
                 assert(i->op);
                 last_was_prefixed = false;
 
-                //  Enable subscript bounds checks
-                if (
+                //  A list index is a braced-init-list: it isn't bounds checked
+                //  (only an integral index is), and the subscript is parenthesized
+                //  so that the list's commas can't split an enclosing macro's
+                //  arguments (a bounds check or a zero-division check)
+                auto braced_index =
+                    i->op->type() == lexeme::LeftBracket
+                    && std::ssize(i->expr_list->expressions) == 1
+                    && braced_list_argument(*i->expr_list->expressions.front().expr)
+                    ;
+                auto bounds_check =
                     flag_safe_subscripts
                     && i->op->type() == lexeme::LeftBracket
                     && std::ssize(i->expr_list->expressions) == 1
-                    )
+                    && !braced_index
+                    ;
+
+                if (braced_index) {
+                    prefix.emplace_back( "(", i->op->position() );
+                    suffix.emplace_back( ")", i->op->position() );
+                }
+
+                //  Enable subscript bounds checks
+                if (bounds_check)
                 {
                     suffix.emplace_back( ")", i->op->position() );
                 }
@@ -3641,11 +3683,7 @@ public:
                 }
 
                 //  Enable subscript bounds checks
-                if (
-                    flag_safe_subscripts
-                    && i->op->type() == lexeme::LeftBracket
-                    && std::ssize(i->expr_list->expressions) == 1
-                    )
+                if (bounds_check)
                 {
                     if (auto lit = i->expr_list->expressions.front().expr->get_literal();
                         lit
@@ -4205,6 +4243,51 @@ public:
 
 
     //-----------------------------------------------------------------------
+    //  Cpp2 has no comma operator, so a parenthesized expression-list with
+    //  a comma is a list -- except for a ( x, ... ) fold over Cpp1's comma
+    //
+    auto is_list_with_comma(expression_list_node const& n)
+        -> bool
+    {
+        return
+            std::ssize(n.expressions) > 1
+            && std::none_of(
+                n.expressions.begin(),
+                n.expressions.end(),
+                [](auto const& x) { return x.expr->is_id_expression() && x.expr->is_fold_expression(); }
+            );
+    }
+
+    //  An argument or list element that is a list with a comma is emitted as
+    //  a braced-init-list, as the whole list of an initializer or a return
+    //  already is, recursively -- and so is an empty (), which is then a
+    //  value-initialized {}. A single parenthesized (x) is a grouping, which
+    //  is looked through when it holds a list since Cpp1 can't parenthesize
+    //  a braced-init-list. Returns the list to emit in braces, or null.
+    //
+    auto braced_list_argument(expression_node const& n)
+        -> expression_list_node const*
+    {
+        auto list = n.get_expression_list();
+        while (
+            list
+            && std::ssize(list->expressions) == 1
+            )
+        {
+            list = list->expressions.front().expr->get_expression_list();
+        }
+        if (
+            list
+            && (list->is_empty() || is_list_with_comma(*list))
+            )
+        {
+            return list;
+        }
+        return {};
+    }
+
+
+    //-----------------------------------------------------------------------
     //
     auto emit(
         expression_list_node const& n,
@@ -4218,8 +4301,9 @@ public:
             && parens_ok
             ;
         add_parens |=
-            n.is_fold_expression() &&
-            !(n.inside_initializer && current_declarations.back()->initializer->position() != n.open_paren->position())
+            n.is_fold_expression()
+            && !is_list_with_comma(n)
+            && !(n.inside_initializer && current_declarations.back()->initializer->position() != n.open_paren->position())
             ;
 
         if (n.default_initializer) {
@@ -4266,7 +4350,14 @@ public:
 
             assert(x.expr);
             current_args.push_back( {x.pass} );
-            emit(*x.expr);
+            if (auto list = braced_list_argument(*x.expr)) {
+                printer.print_cpp2("{", list->position());
+                emit(*list, false);
+                printer.print_cpp2("}", list->position());
+            }
+            else {
+                emit(*x.expr);
+            }
             current_args.pop_back();
 
             if (is_out) {
@@ -4329,18 +4420,25 @@ public:
             if (
                 generating_return
                 && n.expr->is_expression_list()
-                && !n.expr->get_expression_list()->is_fold_expression()
+                && (
+                    !n.expr->get_expression_list()->is_fold_expression()
+                    || is_list_with_comma(*n.expr->get_expression_list())
+                    )
                 )
             {
-                auto is_deduced_return =
-                    !function_returns.empty()
-                    && function_returns.back().is_deduced;
+                //  A list with a comma is a list even when the return type is
+                //  deduced (and then Cpp1 rejects it, instead of a comma operator
+                //  silently returning the last element)
+                auto braces =
+                    function_returns.empty()
+                    || !function_returns.back().is_deduced
+                    || is_list_with_comma(*n.expr->get_expression_list());
 
-                if (!is_deduced_return) {
+                if (braces) {
                     printer.print_cpp2( "{ ", n.position() );
                 }
                 emit(*n.expr->get_expression_list(), false);
-                if (!is_deduced_return) {
+                if (braces) {
                     printer.print_cpp2( " }", n.position() );
                 }
             }
@@ -4559,6 +4657,10 @@ public:
                 auto expr  = n.declaration->initializer->get_if<expression_statement_node>();
                 assert(expr->expr);
                 auto empty = expr && expr->is_empty_expression_list();
+                auto list  =
+                    expr
+                    && expr->expr->is_expression_list()
+                    && is_list_with_comma(*expr->expr->get_expression_list());
 
                 auto guard = stack_element(current_declarations, &*n.declaration);
                 if (is_statement) {
@@ -4570,6 +4672,12 @@ public:
 
                 if (empty && !is_statement) {
                     printer.print_cpp2( "{}", n.declaration->initializer->position() );
+                }
+                //  A default argument that is a list with a comma is a braced-init-list
+                else if (list && !is_statement) {
+                    printer.print_cpp2( "{", n.declaration->initializer->position() );
+                    emit(*n.declaration->initializer, false);
+                    printer.print_cpp2( "}", n.declaration->initializer->position() );
                 }
                 else {
                     emit(*n.declaration->initializer, false);
