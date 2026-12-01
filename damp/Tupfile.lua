@@ -13,14 +13,14 @@ local headers = tup.foreach_rule(
 local sources = tup.foreach_rule(
     { '*.cpp2', extra_inputs = { CPPFRONT } },
     '^o CPPFRONT %f^ sh -c "./' .. CPPFRONT .. ' ' .. CPPFRONT_FLAGS .. ' %f -o %o"',
-    'build/%B.cpp'
+    'build/cpp/%B.cpp'
 )
 sources.extra_inputs = headers
 
 local exes = tup.foreach_rule(
     sources,
     '^j CXX %B^ ' .. CXX .. ' ' .. CXXFLAGS .. ' ' .. WARNINGS .. ' ' .. INCLUDES .. ' %f ' .. LDFLAGS .. ' -o %o',
-    'build/%B.exe'
+    'build/bin/%B.exe'
 )
 
-tup.foreach_rule(exes, '^ RUN %B^ sh -c "./%f > %o"', 'build/%B.out')
+tup.foreach_rule(exes, '^ RUN %B^ sh -c "./%f > %o"', 'build/obj/%B.out')
