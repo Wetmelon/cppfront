@@ -1,0 +1,64 @@
+// Cart-pole LQR, examples/control/cart_pole in Cpp2: Damp (Cpp1) used from Cpp2.
+#include "damp/control.hpp"
+
+// No `cart_pole: namespace`: inside a Cpp2 namespace, cppfront drops every statement but the
+// return from the lambda below (a namespace variant of hsutter/cppfront#814).
+
+// Nameplate
+M:      double == 1.0;   // cart mass [kg]
+m_pole: double == 0.1;   // pole mass [kg]
+L:      double == 0.5;   // pole half-length [m]
+g:      double == 9.81;  // gravity [m/s²]
+b_fric: double == 0.1;   // cart viscous friction [N·s/m]
+Ts:     double == 0.01;  // 100 Hz control
+
+// Linearize at upright (θ = 0). A function with a deduced return type is declared before it is
+// defined in the lowered Cpp1, so a constant can't call it: an immediately invoked lambda instead.
+sys: _ == :() -> _ = {
+    a22 := -b_fric / M;
+    a23 := -(m_pole * g) / M;
+    a42 := -a22 / L;
+    a43 := ((M + m_pole) * g) / (M * L);
+    b2  := 1.0 / M;
+    b4  := -b2 / L;
+
+    // No braced rows in Cpp2: Matrix{{…}, {…}} becomes vcat of RowVecs.
+    A := damp::vcat(damp::RowVec(0.0, 1.0, 0.0, 0.0),
+                    damp::RowVec(0.0, a22, a23, 0.0),
+                    damp::RowVec(0.0, 0.0, 0.0, 1.0),
+                    damp::RowVec(0.0, a42, a43, 0.0));
+    B := damp::ColVec(0.0, b2, 0.0, b4);
+    C := damp::vcat(damp::RowVec(1.0, 0.0, 0.0, 0.0),
+                    damp::RowVec(0.0, 0.0, 1.0, 0.0));
+    // No designated initializers: StateSpace{.A, .B, .C} becomes positional.
+    return :damp::StateSpace = (A, B, C);
+}();
+
+Q:   _ == damp::diag(10.0, 0.1, 100.0, 10.0);  // x, ẋ, θ, θ̇
+R:   double == 1.0;
+
+// {.Q = Q, .R = R} becomes a named temporary, positional, CTAD'd: R must be a 1×1 to size NU.
+lqr_d: _ == damp::design::state_feedback(sys, Ts, :damp::design::LQRWeights = (Q, damp::diag(R)));
+
+control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>) -> damp::ColVec<1, T>
+    = law.step(x);
+
+// Sketch
+controller: damp::Law<lqr_d, float> = ();
+
+read_state: () -> damp::ColVec<4, float> = damp::ColVec(0.0f, 0.0f, 0.0f, 0.0f);
+write_force_pwm: (u_newtons: float) = { _ = u_newtons; }
+
+loop: () = {
+    x := read_state();
+    u := control_period(controller, x)(0);
+    write_force_pwm(u);
+}
+
+main: () -> int = {
+    (copy i := 0) while i < 10 next i++ { loop(); }
+    return 0;
+}
+
+// One tick, out of line: compared against the Cpp1 build's in tick_cpp1.cpp.
+tick: (x: damp::ColVec<4, float>) -> float = control_period(controller, x)(0);

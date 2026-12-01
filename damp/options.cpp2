@@ -1,0 +1,28 @@
+// Damp's option machinery (design/options.hpp) in Cpp2, against Damp's own option types.
+#include "damp/control.hpp"
+
+// A requires-expression followed by && and a `typename` inside a template argument do not parse:
+// the kind lookup moves to a Cpp1 alias.
+namespace damp::design::detail {
+template<typename O> struct OptionKindOf { using type = void; };
+template<typename O> requires requires { typename O::option_kind; } struct OptionKindOf<O> { using type = typename O::option_kind; };
+template<typename O> using option_kind_t = typename OptionKindOf<damp::remove_cvref_t<O>>::type;
+}
+
+OptionOf: <O, Kind> concept = std::is_same_v<damp::design::detail::option_kind_t<O>, Kind>;
+
+option_count: <Kind, Opts...: type> std::size_t == (std::size_t(0) + ... + (OptionOf<Opts, Kind> as std::size_t));
+
+// Damp's the<Kind>: a comma fold over a lambda that captures by reference.
+count_of_kind: <Kind, Opts...: type> (_...: Opts) -> std::size_t == {
+    n: std::size_t = 0;
+    (:() = { if constexpr OptionOf<Opts, Kind> { n&$*++; } }(), ...);
+    return n;
+}
+
+main: () -> int = {
+    lim: damp::design::InputLimits<1, double> = ();
+    static_assert(option_count<damp::design::kind::InputLimits, decltype(lim), int> == 1);
+    static_assert(count_of_kind<damp::design::kind::InputLimits>(lim, 3) == 1);
+    return 0;
+}

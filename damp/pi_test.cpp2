@@ -1,0 +1,33 @@
+#include "pi.h"
+
+// Design at compile time, deploy as float: Damp's ladder in Cpp2.
+kRes: _ == damp2::pi(:damp2::FOPDT<double> = (2.0, 1.0, 0.1), 0.01, 0.2, :damp2::Interval<double> = (-1.0, 1.0));
+law: damp2::PIController<float> = kRes.as<float>();
+
+main: () -> int = {
+    static_assert(kRes.success);
+    static_assert(kRes.gains.Kp > 1.66 && kRes.gains.Kp < 1.67);   // 1 / (2 · 0.3)
+
+    // The law is usable at compile time too.
+    static_assert(:() -> bool == {
+        c: damp2::PIController<double> = kRes;
+        u := c.step(1.0, 0.0);
+        _ = c;                                                      // else: 'modified value discarded'
+        return u == 1.0;                                            // clamped at the upper limit
+    }());
+
+    // Run 200 ticks against the plant, Euler-stepped, no dead time.
+    y: float = 0;
+    (copy k := 0) while k < 200 next k++ {
+        u := law.step(1.0f, y);
+        y += 0.01f * (2.0f * u - y);
+    }
+    std::printf("y after 2 s: %.3f, limits refused: %d\n", y as double, !law.set_limits(:damp2::Interval<float> = (1.0f, -1.0f)));
+    return 0;
+}
+
+// Cpp1 callers of the Cpp2 types: designated initializers on an @aggregate, a result as a template argument.
+template<const auto& Res> struct UsesDesign { static constexpr double kp = Res.gains.Kp; };
+static_assert(UsesDesign<kRes>::kp > 1.66);
+inline constexpr auto kRes2 = damp2::pi(damp2::FOPDT<double>{.K = 2.0, .theta = 0.1}, 0.01, 0.2, damp2::Interval<double>{.upper = 1.0});
+static_assert(kRes2.gains.Kp == kRes.gains.Kp && kRes2.limits.lower < -1e300);

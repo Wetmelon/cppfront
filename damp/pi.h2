@@ -1,0 +1,114 @@
+// A PI law in Damp's shape, authored in Cpp2: design → result → runtime tick.
+// Reuses Damp's Cpp1 math (isfinite, clamp, refuse_failed_design); everything else is Cpp2.
+#include "damp/control.hpp"
+
+damp2: namespace = {
+
+// A scalar box [lower, upper], unbounded ends by default.
+Interval: @result <T: type> type = {
+    lower: T = -damp::numeric_limits<T>::max();
+    upper: T = damp::numeric_limits<T>::max();
+
+    valid: (this) -> bool == damp::isfinite(lower) && damp::isfinite(upper) && lower <= upper;
+    clamp: (this, x: T) -> T == damp::clamp(x, lower, upper);
+}
+
+// First order plus dead time: K e^{-θs} / (τs + 1).
+FOPDT: @aggregate <T: type> type = {
+    K: T = 1;
+    tau: T = 1;
+    theta: T = 0;
+}
+
+PIGains: @result <T: type> type = {
+    Kp: T = 0;
+    Ki: T = 0;
+}
+
+PIResult: @result <T: type> type = {
+    gains: PIGains<T> = ();
+    Ts: T = 0;
+    limits: Interval<T> = ();
+    status: damp::design::DesignStatus = damp::design::DesignStatus::ok;
+    success: bool = true;
+}
+
+// SIMC: Kp = τ / (K (τc + θ)), Tᵢ = min(τ, 4 (τc + θ)).
+pi: <T: type> (model: FOPDT<T>, Ts: T, tau_c: T, limits: Interval<T>) -> PIResult<T> == {
+    res: PIResult<T> = ();
+    res.Ts = Ts;
+    res.limits = limits;
+    if !damp::finite_positive(Ts) {
+        res.status = damp::design::DesignStatus::invalid_sample_time;
+        res.success = false;
+        return res;
+    }
+    loop_time := tau_c + model.theta;
+    if !damp::finite_positive(loop_time) || !damp::finite_positive(model.tau) || !damp::isfinite(model.K) || model.K == 0 {
+        res.status = damp::design::DesignStatus::invalid_parameter;
+        res.success = false;
+        return res;
+    }
+    Ti := damp::min(model.tau, T(4) * loop_time);
+    res.gains.Kp = model.tau / (model.K * loop_time);
+    res.gains.Ki = res.gains.Kp / Ti;
+    return res;
+}
+
+// @result: an aggregate with a generated memberwise as<U>(); no hand-written conversions above.
+
+// The runtime: u = Kp e + ξ, ξ integrated with conditional integration against the clamp.
+PIController: @copyable <T: type> type = {
+    kp: T = 0;
+    ki_ts: T = 0;
+    lim: Interval<T> = ();
+    xi: T = 0;
+    last_u: T = 0;
+    valid_: bool = false;
+
+    operator=: (out this) == { }
+
+    // Assign-from-design: implicit, refuses a failed design under constant evaluation.
+    operator=: (implicit out this, r: PIResult<T>) == {
+        kp = r.gains.Kp;
+        ki_ts = r.gains.Ki * r.Ts;
+        lim = r.limits;
+        xi = 0;
+        last_u = 0;
+        valid_ = r.success && r.limits.valid();
+        if !r.success && std::is_constant_evaluated() {
+            damp::detail::refuse_failed_design(r.status);
+        }
+    }
+
+    valid: (this) -> bool == valid_;
+    limits: (this) -> Interval<T> == lim;
+
+    // Refuses a limit that is not a box: false, nothing changed.
+    set_limits: (inout this, l: Interval<T>) -> bool == {
+        if !l.valid() { return false; }
+        lim = l;
+        return true;
+    }
+
+    step: (inout this, r: T, y: T) -> T == {
+        if !valid_ { return 0; }
+        e := r - y;
+        u_unsat := kp * e + xi + ki_ts * e;
+        u := lim.clamp(u_unsat);
+        if u == u_unsat || (u_unsat > u) != (e > T(0)) {   // conditional integration
+            xi += ki_ts * e;
+        }
+        last_u = u;
+        return u;
+    }
+
+    // A clamp after the law: the integral holds against the excess.
+    back_calculate: (inout this, u_sat: T, u_ff: T) == {
+        excess := u_sat - (last_u + u_ff);
+        xi += excess;
+        last_u = u_sat - u_ff;
+    }
+}
+
+}
