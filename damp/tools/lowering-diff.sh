@@ -49,7 +49,13 @@ for f in *.cpp2 *.h2; do
         continue
     fi
     if [ ! -e "$gen" ] && [ ! -e "$expected/$gen" ]; then
-        continue # an error test: no lowering expected, none made
+        # an error test: no lowering expected, none made; a new one has only its messages to record
+        if [ ! -e "$expected/$f.output" ]; then
+            changed=$((changed + 1))
+            echo "NEW      $f.output"
+            [ "$update" = "--update" ] && cp "$f.output" "$expected/$f.output"
+        fi
+        continue
     fi
     changed=$((changed + 1))
     if [ ! -e "$gen" ]; then
