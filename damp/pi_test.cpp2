@@ -1,8 +1,8 @@
 #include "pi.h"
 
-// Design at compile time, deploy as float: Damp's ladder in Cpp2.
+// Design at compile time, deploy as float: Damp's ladder in Cpp2, and Damp's spelling of the deploy.
 kRes: _ == damp2::pi(:damp2::FOPDT<double> = (2.0, 1.0, 0.1), 0.01, 0.2, :damp2::Interval<double> = (-1.0, 1.0));
-law: damp2::PIController<float> = kRes.as<float>();
+law: damp::Law<kRes, float> = ();
 
 main: () -> int = {
     static_assert(kRes.success);
@@ -14,6 +14,24 @@ main: () -> int = {
         u := c.step(1.0, 0.0);
         _ = c;                                                      // else: 'modified value discarded'
         return u == 1.0;                                            // clamped at the upper limit
+    }());
+
+    // Its gains in members, as constants of the type, or dense: the same ticks.
+    static_assert(:() -> bool == {
+        a: damp::Law<kRes, float> = ();
+        b: damp::Law<kRes, float>::Constant = ();
+        d: damp::Law<kRes, float>::Dense = kRes.as<float>();
+        same := true;
+        y: float = 0;
+        (copy k := 0) while k < 50 next k++ {
+            u := a.step(1.0f, y);
+            same = same && u == b.step(1.0f, y) && u == d.step(1.0f, y);
+            y += 0.01f * (2.0f * u - y);
+        }
+        _ = a;
+        _ = b;
+        _ = d;
+        return same;
     }());
 
     // Run 200 ticks against the plant, Euler-stepped, no dead time.
@@ -31,3 +49,8 @@ template<const auto& Res> struct UsesDesign { static constexpr double kp = Res.g
 static_assert(UsesDesign<kRes>::kp > 1.66);
 inline constexpr auto kRes2 = damp2::pi(damp2::FOPDT<double>{.K = 2.0, .theta = 0.1}, 0.01, 0.2, damp2::Interval<double>{.upper = 1.0});
 static_assert(kRes2.gains.Kp == kRes.gains.Kp && kRes2.limits.lower < -1e300);
+
+// set_gains(kp, ki_ts) on the default Law and ::Dense, none on ::Constant, whose gains take no RAM
+template<typename L> concept retunable = requires(L l) { l.set_gains(1.0f, 0.1f); };
+static_assert(retunable<damp::Law<kRes, float>> && retunable<damp::Law<kRes, float>::Dense> && !retunable<damp::Law<kRes, float>::Constant>);
+static_assert(sizeof(damp::Law<kRes, float>::Constant) + 2 * sizeof(float) == sizeof(damp::Law<kRes, float>));
