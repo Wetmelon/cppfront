@@ -84,6 +84,14 @@ Disable C++ run-time type information (RTTI). This should be used only if you mu
 
 If this option is selected, trying to using `as` for `*` (raw pointers) or `std::any` will assert.
 
+### `-freestanding`, `-fr`
+
+Target a freestanding C++ implementation, such as firmware with no operating system. This should be used only if you must run without the hosted standard library, and so you are already using a similar command line option for your Cpp1 compiler (such as `-ffreestanding`), or must not reach its hosted headers. The option emits `#define CPP2_FREESTANDING`; you can instead define that macro for every translation unit on your Cpp1 compiler's command line, which also keeps the Cpp1 files that include the generated ones in the same mode.
+
+If this option is selected, the Cpp2 support header `cpp2util.h` includes only freestanding standard headers (`-include-std` and `-import-std` then include every header that is freestanding in full), and a feature that needs a hosted header is a compile error that names it: string interpolation, `new`/`unique.new`/`shared.new`, postconditions (`post`), `main: (args)`, and `is`/`as` on `std::optional`, `std::expected`, `std::variant` and `std::any`.
+
+The predefined [contract groups](../cpp2/contracts.md#violation-handlers) are then constants, and each reports a violation to the one handler your program defines, `cpp2::handle_contract_violation`. There is no default handler, so nothing prints and nothing terminates unless your handler does.
+
 
 ## Cpp1 file content options
 

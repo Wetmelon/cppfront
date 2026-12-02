@@ -172,3 +172,23 @@ call_my_framework: (msg: * const char) = {
 //  Prints:
 //      sending error to my framework... [this is a test, this is only a test]
 ```
+
+### <a id="freestanding"></a> In a freestanding build
+
+With [`-freestanding`](../cppfront/options.md#-freestanding-fr) (or `CPP2_FREESTANDING` defined), there is no stream to print to, no default way to stop that suits every target, and no global state to install a handler in at run time. So the five predefined groups are constants, their handlers cannot be set, and each reports to the one violation handler that your program defines, the way C++26 lets a program replace `::handle_contract_violation` at link time:
+
+``` cpp title="A freestanding program's violation handler"
+cpp2: namespace = {
+handle_contract_violation: (group: * const char, msg: * const char, copy where: std::source_location) = {
+    //  Log it, enter a safe state, reset... or return, and the program goes on
+}
+}
+```
+
+(`copy where`: the declaration takes the `std::source_location` by value. Without `<source_location>` support, leave that parameter out.)
+
+There is no default: a program that can violate a check but defines no handler does not link. During constant evaluation the handler is never called: a violated check is a compile error, and a check that holds costs nothing.
+
+If the handler returns, the program continues after the check, and the built-in checks go on in a defined way where one exists: a subscript out of bounds reads the nearest element instead, an integer division by zero divides by 1, a lossy `as` gives the converted value, and a closed range `a ..= b` whose `b` is its type's maximum leaves `b` out. A null dereference, and a subscript of an empty container, have nothing to use instead: a handler that returns from those continues into the operation.
+
+Contract groups of your own, such as a local `cpp2::contract_group` with its own handler, work as in a hosted build.
