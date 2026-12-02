@@ -465,6 +465,21 @@ object_declaration: @copy_constructible type =
                  "cannot to_string this initializer: " + ret);
         return ret;
     }
+
+    //  Modifying operations
+    //
+    make_no_unique_address: (inout this) -> bool = n*.make_object_no_unique_address();
+
+    set_type: (inout this, source: std::string_view)
+    = {
+        decl := parse_statement("_: (source)$;");
+        if !(decl as bool) {
+            error("the provided source string is not a valid type");
+            return;
+        }
+        require( n*.replace_object_type(move decl),
+                 std::string("unexpected error while attempting to set the type:\n") + source );
+    }
 }
 
 
@@ -619,6 +634,18 @@ type_declaration: @copy_constructible type =
 
     disable_member_function_generation: (inout this) = n*.type_disable_member_function_generation();
     disable_ref_qualifier_generation  : (inout this) = n*.type_disable_ref_qualifier_generation();
+
+    //  Add a template parameter after the existing ones, e.g. "Alloc: type = std::allocator<T>"
+    add_template_parameter: (inout this, source: std::string_view)
+    = {
+        decl := parse_statement("_: <(source)$> type = { }");
+        if !(decl as bool) {
+            error("the provided source string is not a valid template parameter");
+            return;
+        }
+        require( n*.add_type_template_parameter(move decl),
+                 std::string("unexpected error while attempting to add template parameter:\n") + source );
+    }
 
     //  At some point we may want to allow this also for namespaces, but for now only types
     remove_marked_members: (inout this) = n*.type_remove_marked_members();
