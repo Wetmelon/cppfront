@@ -1,10 +1,10 @@
 
 main: () -> int = {
-    p: std::unique_ptr<int> = ();
-    i: std::vector<int>::iterator = ();
-    v: std::variant<std::monostate, int, int, std::string> = ();
-    a: std::any = ();
-    o: std::optional<std::string> = ();
+    p: std::unique_ptr<int> = [];
+    i: std::vector<int>::iterator = [];
+    v: std::variant<std::monostate, int, int, std::string> = [];
+    a: std::any = [];
+    o: std::optional<std::string> = [];
 
     std::cout << "\nAll these cases satisfy \"VOYDE AND EMPTIE\"\n";
 

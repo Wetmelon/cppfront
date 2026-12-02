@@ -10,7 +10,7 @@ decorate_and_print: (inout x) = {
 
 main: () -> int = {
     words: std::vector<std::string> =
-        ( "hello", "big", "world" );
+        [ "hello", "big", "world" ];
     view: std::span<std::string> = words;
 
     i := new<int>(0);

@@ -15,7 +15,7 @@ myclass: type = {
 N3: namespace == ::std::literals;
 
 myfunc: () = {
-    v: N1::pmr_vec<myclass::str> = ("xyzzy", "plugh");
+    v: N1::pmr_vec<myclass::str> = ["xyzzy", "plugh"];
 
     (v2 := v)
     for v2 do (s)

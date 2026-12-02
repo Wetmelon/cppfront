@@ -1,7 +1,7 @@
 
 main: () = {
     v: std::vector = 
-        ( "Aardvark", "Baboon", "Cat", "Dolphin", "Elephant", "Flicker", "Grue", "Wumpus" );
+        [ "Aardvark", "Baboon", "Cat", "Dolphin", "Elephant", "Flicker", "Grue", "Wumpus" ];
 
     std::cout << "We have some alpabetical animals:\n";
     for v.begin() ..< v.end() do (e) {
@@ -19,7 +19,7 @@ main: () = {
     }
 
     all_about: std::list = 
-        ( "Hokey", "Pokey" );
+        [ "Hokey", "Pokey" ];
         
     std::cout << "\nMake sure non-random-access iterators work:\n";
     for all_about.begin() ..< all_about.end() do (e) {

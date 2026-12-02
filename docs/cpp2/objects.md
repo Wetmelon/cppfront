@@ -8,7 +8,7 @@ Its declaration is written using the same **name `:` kind `=` value** [declarati
 
 - **kind** is the object's type. In most places, except type scopes, you can write the `_` wildcard as the type (or omit the type entirely) to ask for the type to be deduced. When the type is a template, the templated arguments can be inferred from the constructor (via [CTAD](../welcome/hello-world.md#ctad)).
 
-- **value** is the object's initial value. To use the default-constructed value, write `()`.
+- **value** is the object's initial value. A list of values is written in brackets, `[1, 2, 3]`. To use the default-constructed value, write `[]`.
 
 
 For example:
@@ -16,8 +16,8 @@ For example:
 ``` cpp title="Declaring some objects" hl_lines="3 4 7-9 12 13"
 //  numbers is an object of type std::vector<int>,
 //  defined as having the initial contents 1, 2, 3
-numbers: std::vector<int> = (1, 2, 3);
-numbers: std::vector = (1, 2, 3);       // same, deducing the vector's type
+numbers: std::vector<int> = [1, 2, 3];
+numbers: std::vector = [1, 2, 3];       // same, deducing the vector's type
 
 //  count is an object of type int, defined as having initial value -1
 count: int = -1;
@@ -47,7 +47,7 @@ An object in any scope can be initialized at its declaration. For example:
 shape: type = {
     //  An object at type scope (data member)
     //  initialized with its type's default value
-    points: std::vector<point2d> = ();
+    points: std::vector<point2d> = [];
 
     draw: (this, where: canvas) -> bool
     = {
@@ -89,7 +89,7 @@ g: () = {
             buf = copy_heads_default(); // constructs buf
         }
         else {
-            buf = (other, constructor); // constructs buf
+            buf = [other, constructor]; // constructs buf
         }
     }
     else {

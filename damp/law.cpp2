@@ -9,41 +9,41 @@ law_demo: namespace = {
 
 // Two double integrators, x = [p₁, v₁, p₂, v₂], u = [a₁, a₂]: the axes do not couple.
 axes: () -> _ == {
-    A: damp::Matrix = (
-        (0.0, 1.0, 0.0, 0.0),
-        (0.0, 0.0, 0.0, 0.0),
-        (0.0, 0.0, 0.0, 1.0),
-        (0.0, 0.0, 0.0, 0.0)
-    );
-    B: damp::Matrix = (
-        (0.0, 0.0),
-        (1.0, 0.0),
-        (0.0, 0.0),
-        (0.0, 1.0)
-    );
-    C: damp::Matrix = (
-        (1.0, 0.0, 0.0, 0.0),
-        (0.0, 0.0, 1.0, 0.0)
-    );
-    return :damp::StateSpace = (A, B, C);
+    A: damp::Matrix = [
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+    ];
+    B: damp::Matrix = [
+        [0.0, 0.0],
+        [1.0, 0.0],
+        [0.0, 0.0],
+        [0.0, 1.0]
+    ];
+    C: damp::Matrix = [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0]
+    ];
+    return :damp::StateSpace = [A, B, C];
 }
 
 Ts: double == 0.01;
 
 // The design result, which names the runtime it deploys as
 FeedbackResult: @result<Feedback> <T: type> type = {
-    K: damp::Matrix<2, 4, T> = ();
-    limits: damp::Bounds<2, T> = ();
+    K: damp::Matrix<2, 4, T> = [];
+    limits: damp::Bounds<2, T> = [];
     status: damp::design::DesignStatus = damp::design::DesignStatus::ok;
     success: bool = true;
 }
 
 // Damp's LQR, its K block-diagonal as the plant is, and a symmetric limit on each axis
 feedback: (u_max: double) -> FeedbackResult<double> == {
-    lqr := damp::design::state_feedback(axes(), Ts, (damp::diag(10.0, 1.0, 20.0, 2.0), damp::diag(1.0, 0.5)));
-    res: FeedbackResult<double> = ();
+    lqr := damp::design::state_feedback(axes(), Ts, [damp::diag(10.0, 1.0, 20.0, 2.0), damp::diag(1.0, 0.5)]);
+    res: FeedbackResult<double> = [];
     res.K = lqr.K;
-    res.limits = damp::Bounds<2, double>::symmetric((u_max, u_max));
+    res.limits = damp::Bounds<2, double>::symmetric([u_max, u_max]);
     res.status = lqr.status;
     res.success = lqr.success;
     return res;
@@ -51,8 +51,8 @@ feedback: (u_max: double) -> FeedbackResult<double> == {
 
 // The runtime, written once: u = sat(−K x). K is its gain, on whichever store the Law picks.
 Feedback: @law<K> <T: type> type = {
-    K: damp::Matrix<2, 4, T> = ();
-    lim: damp::Bounds<2, T> = ();
+    K: damp::Matrix<2, 4, T> = [];
+    lim: damp::Bounds<2, T> = [];
 
     // From the design, on every store; a failed one is refused when constant-evaluated
     operator=: (implicit out this, r: FeedbackResult<T>) == {
@@ -70,15 +70,15 @@ kRes: FeedbackResult<double> == feedback(5.0);
 
 // The three stores agree on a tick
 agree: (x: damp::ColVec<4, float>) -> bool == {
-    a: damp::Law<kRes, float> = ();
-    b: damp::Law<kRes, float>::Constant = ();
+    a: damp::Law<kRes, float> = [];
+    b: damp::Law<kRes, float>::Constant = [];
     c: damp::Law<kRes, float>::Dense = kRes.as<float>();
     return a.step(x) == b.step(x) && b.step(x) == c.step(x);
 }
 
 // set_gains keeps the design's zeros on the default store; ::Dense takes any finite gain
 retunes: () -> bool == {
-    a: damp::Law<kRes, float> = ();
+    a: damp::Law<kRes, float> = [];
     d: damp::Law<kRes, float>::Dense = kRes.as<float>();
     K0 := kRes.as<float>().K;
     K := K0;
@@ -86,8 +86,8 @@ retunes: () -> bool == {
     on_structure := a.set_gains(K);
     K(0, 2) = 1.0f;                                      // a nonzero where the design has an exact 0
     new_nonzero := a.set_gains(K);
-    x: damp::ColVec<4, float> = (0.1f, 0.0f, 0.1f, 0.0f);
-    u_kept: damp::ColVec<2, float> = (-((2.0f * K0(0, 0)) * 0.1f), -(K0(1, 2) * 0.1f));
+    x: damp::ColVec<4, float> = [0.1f, 0.0f, 0.1f, 0.0f];
+    u_kept: damp::ColVec<2, float> = [-((2.0f * K0(0, 0)) * 0.1f), -(K0(1, 2) * 0.1f)];
     unchanged := a.step(x) == u_kept;                    // the doubled gain, and nothing from K(0, 2)
     dense_takes := d.set_gains(K);
     _ = a;
@@ -98,8 +98,8 @@ retunes: () -> bool == {
 }
 
 // The sketch: deployed in float, one law per store
-law: damp::Law<law_demo::kRes, float> = ();
-constant: damp::Law<law_demo::kRes, float>::Constant = ();
+law: damp::Law<law_demo::kRes, float> = [];
+constant: damp::Law<law_demo::kRes, float>::Constant = [];
 dense: damp::Law<law_demo::kRes, float>::Dense = law_demo::kRes.as<float>();
 
 // One tick each, out of line: the codegen check reads these
@@ -109,11 +109,11 @@ tick_dense: (x: damp::ColVec<4, float>) -> damp::ColVec<2, float> = dense.step(x
 
 main: (args) -> int = {
     static_assert(law_demo::kRes.success);
-    static_assert(law_demo::agree((0.1f, -0.2f, 0.3f, 0.05f)));
+    static_assert(law_demo::agree([0.1f, -0.2f, 0.3f, 0.05f]));
     static_assert(law_demo::retunes());
 
     // At run time, on a state the compiler can't fold
-    x: damp::ColVec<4, float> = (0.1f, -0.2f, 0.3f * unchecked_narrow<float>(args.argc), 0.05f);
+    x: damp::ColVec<4, float> = [0.1f, -0.2f, 0.3f * unchecked_narrow<float>(args.argc), 0.05f];
     u := tick_law(x);
     uc := tick_constant(x);
     ud := tick_dense(x);

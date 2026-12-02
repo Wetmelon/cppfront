@@ -319,7 +319,7 @@ name_or_number: @union type = {
 }
 
 main: () = {
-    x: name_or_number = ();
+    x: name_or_number = [];
 
     x.set_name("xyzzy");            // now x is a string
     assert( x.is_name() );
@@ -356,7 +356,7 @@ name_or_other: @union <T:type> type
 }
 
 main: () = {
-    x: name_or_other<int> = ();
+    x: name_or_other<int> = [];
     x.set_other(42);
     std::cout << x.other() * 3.14 << "\n";
     std::cout << x.to_string(); // prints "42" here, but is legal
@@ -441,7 +441,7 @@ name_matcher: @regex type
 }
 
 main: (args) = {
-    m: name_matcher = ();
+    m: name_matcher = [];
 
     data: std::string = "Donald Duck";
     if args.ssize() >= 2 {

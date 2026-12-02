@@ -103,7 +103,7 @@ To disable this check at a specific place in your code, use `unchecked_subscript
 
 ``` cpp title="Subscript bounds" hl_lines="12 13"
 main: () = {
-    v: std::vector = ( 1, 2, 3, 4, 5 );
+    v: std::vector = [ 1, 2, 3, 4, 5 ];
     s: std::span   = v;
 
     idx := calc_index(s);

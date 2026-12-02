@@ -41,7 +41,7 @@ my_variant: type == std::variant<std::monostate, int, int, std::optional<int>, s
 
 main: () -> int = {
 
-    v: std::variant<std::monostate, int, int, std::optional<int>, std::any, *int, std::unique_ptr<int>, my_variant> = ();
+    v: std::variant<std::monostate, int, int, std::optional<int>, std::any, *int, std::unique_ptr<int>, my_variant> = [];
 
     header(1, "std::monostate");
     v..emplace<0>();

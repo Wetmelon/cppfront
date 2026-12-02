@@ -4,11 +4,11 @@
 cpp2: namespace = {
 
 taylor: <R, dim: int> type  = {
-    public v : std::array<R, dim> = ();
+    public v : std::array<R, dim> = [];
 
     operator=:(out this) = {}
     operator=:(out this, d1: R) = {
-        v = ();
+        v = [];
         v[0] = d1;
     }
     operator=:(out this, that) = {}
@@ -84,7 +84,7 @@ taylor: <R, dim: int> type  = {
 
     // Overload for simple handling of prefix -.
     operator-: (this) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
 
         (copy k:= 1)
         while k <= dim next k += 1 {
@@ -95,7 +95,7 @@ taylor: <R, dim: int> type  = {
     }
 
     add: (this, o: taylor, v0: R, o0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
 
         (copy k:= 1)
         while k <= dim next k += 1 {
@@ -106,7 +106,7 @@ taylor: <R, dim: int> type  = {
     }
 
     sub: (this, o: taylor, v0: R, o0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
 
         (copy k:= 1)
         while k <= dim next k += 1 {
@@ -118,7 +118,7 @@ taylor: <R, dim: int> type  = {
 
     mul: <dim_o: int> (this, in_ref o: taylor<R, dim_o>, v0: R, o0: R) -> taylor<R, std::max(dim, dim_o)> = {
         dim_r : int == std::max(dim, dim_o);
-        r: taylor<R, dim_r> = ();
+        r: taylor<R, dim_r> = [];
 
         (copy k:= 1)
         while k <= dim_r next k += 1 {
@@ -131,7 +131,7 @@ taylor: <R, dim: int> type  = {
     }
 
     div: (this, o: taylor, v0: R, o0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
         r0: R = v0 / o0;
 
         factor : R = 1.0 / o0;
@@ -149,7 +149,7 @@ taylor: <R, dim: int> type  = {
     }
 
     sqrt: (this, v0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
         r0: R = std::sqrt(v0);
 
         factor : R = 0.5 / r0;
@@ -168,7 +168,7 @@ taylor: <R, dim: int> type  = {
     }
 
     log: (this, v0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
         r0: R = std::log(v0);
 
         factor : R = 1.0 / v0;
@@ -187,7 +187,7 @@ taylor: <R, dim: int> type  = {
     }
 
     exp: (this, v0: R) -> taylor = {
-        r: taylor = ();
+        r: taylor = [];
         r0: R = std::exp(v0);
 
         factor : R = 1.0 / v0;
@@ -223,8 +223,8 @@ taylor: <R, dim: int> type  = {
 
 
     sin: (this, v0: R) -> taylor = {
-        t: taylor = ();
-        r: taylor = ();
+        t: taylor = [];
+        r: taylor = [];
         
         comp_sin_cos(r, t, this, v0);
         _ = t;
@@ -233,8 +233,8 @@ taylor: <R, dim: int> type  = {
     }
 
     cos: (this, v0: R) -> taylor = {
-        t: taylor = ();
-        r: taylor = ();
+        t: taylor = [];
+        r: taylor = [];
         
         comp_sin_cos(t, r, this, v0);
         _ = t;

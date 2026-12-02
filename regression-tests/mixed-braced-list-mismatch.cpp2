@@ -17,6 +17,6 @@ col(T, Ts...) -> col<T, 1 + sizeof...(Ts)>;
 main: () = {
     //  Rows don't fit a column vector: this is a Cpp1 error, not col{2.0, 4.0}
     //  picked by the comma operator
-    x: col == ((1.0, 2.0), (3.0, 4.0));
+    x: col == [[1.0, 2.0], [3.0, 4.0]];
     _ = x;
 }

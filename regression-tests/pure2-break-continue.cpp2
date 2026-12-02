@@ -159,9 +159,9 @@ do_break_outer: () =
 
 for_continue_inner: () =
 {
-    vi: std::vector = ( 0, 1, 2 );
+    vi: std::vector = [ 0, 1, 2 ];
     for vi do (i) {
-        vj: std::vector = ( 0, 1, 2 );
+        vj: std::vector = [ 0, 1, 2 ];
         inner: for vj do (j) {
             std::cout << i << j << " ";
             if j == 1 {
@@ -176,9 +176,9 @@ for_continue_inner: () =
 
 for_continue_outer: () =
 {
-    vi: std::vector = ( 0, 1, 2 );
+    vi: std::vector = [ 0, 1, 2 ];
     outer: for vi do (i) {
-        vj: std::vector = ( 0, 1, 2 );
+        vj: std::vector = [ 0, 1, 2 ];
         for vj do (j) {
             std::cout << i << j << " ";
             if j == 1 {
@@ -193,9 +193,9 @@ for_continue_outer: () =
 
 for_break_inner: () =
 {
-    vi: std::vector = ( 0, 1, 2 );
+    vi: std::vector = [ 0, 1, 2 ];
     for vi do (i) {
-        vj: std::vector = ( 0, 1, 2 );
+        vj: std::vector = [ 0, 1, 2 ];
         inner: for vj do (j) {
             std::cout << i << j << " ";
             if j == 1 {
@@ -210,9 +210,9 @@ for_break_inner: () =
 
 for_break_outer: () =
 {
-    vi: std::vector = ( 0, 1, 2 );
+    vi: std::vector = [ 0, 1, 2 ];
     outer: for vi do (i) {
-        vj: std::vector = ( 0, 1, 2 );
+        vj: std::vector = [ 0, 1, 2 ];
         for vj do (j) {
             std::cout << i << j << " ";
             if j == 1 {

@@ -9,7 +9,7 @@ main: () -> int = {
     p := new<int>(11);
     std::cout << p * << "\n";
 
-    v : std::vector<int> = ( 1, 2, 3 );
+    v : std::vector<int> = [ 1, 2, 3 ];
     std::cout << (1+2)*(3+v[0]);
     std::cout << "\n13*14 is (13*14)$\n";
     f<(1>2)>(3,4);

@@ -20,19 +20,19 @@ linearize_upright: () -> _ == {
     b2  := 1.0 / M;
     b4  := -b2 / L;
 
-    A: damp::Matrix = (
-        (0.0, 1.0, 0.0, 0.0),
-        (0.0, a22, a23, 0.0),
-        (0.0, 0.0, 0.0, 1.0),
-        (0.0, a42, a43, 0.0)
-    );
-    B: damp::ColVec = (0.0, b2, 0.0, b4);
-    C: damp::Matrix = (
-        (1.0, 0.0, 0.0, 0.0),
-        (0.0, 0.0, 1.0, 0.0)
-    );
+    A: damp::Matrix = [
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, a22, a23, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, a42, a43, 0.0]
+    ];
+    B: damp::ColVec = [0.0, b2, 0.0, b4];
+    C: damp::Matrix = [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0]
+    ];
     // No designated initializers: StateSpace{.A, .B, .C} becomes positional.
-    return :damp::StateSpace = (A, B, C);
+    return :damp::StateSpace = [A, B, C];
 }
 
 sys: _ == linearize_upright();
@@ -40,7 +40,7 @@ sys: _ == linearize_upright();
 Q:   _ == damp::diag(10.0, 0.1, 100.0, 10.0);  // x, ẋ, θ, θ̇
 R:   double == 1.0;
 
-lqr_d: _ == damp::design::state_feedback(sys, Ts, (Q, R));
+lqr_d: _ == damp::design::state_feedback(sys, Ts, [Q, R]);
 
 control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>) -> damp::ColVec<1, T>
     = law.step(x);
@@ -48,7 +48,7 @@ control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>
 }
 
 // Sketch
-controller: damp::Law<cart_pole::lqr_d, float> = ();
+controller: damp::Law<cart_pole::lqr_d, float> = [];
 
 read_state: () -> damp::ColVec<4, float> = damp::ColVec(0.0f, 0.0f, 0.0f, 0.0f);
 write_force_pwm: (u_newtons: float) = { _ = u_newtons; }

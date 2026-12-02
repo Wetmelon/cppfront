@@ -1,7 +1,7 @@
 
 main: () -> int
 = {
-    words: std::vector<std::string> = ( "decorated", "hello", "world" );
+    words: std::vector<std::string> = [ "decorated", "hello", "world" ];
 
     s: std::span<std::string> = words;
     _ = words;

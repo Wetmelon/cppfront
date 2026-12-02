@@ -26,16 +26,16 @@ PIGains: @result <T: type> type = {
 }
 
 PIResult: @result<PIController> <T: type> type = {
-    gains: PIGains<T> = ();
+    gains: PIGains<T> = [];
     Ts: T = 0;
-    limits: Interval<T> = ();
+    limits: Interval<T> = [];
     status: damp::design::DesignStatus = damp::design::DesignStatus::ok;
     success: bool = true;
 }
 
 // SIMC: Kp = τ / (K (τc + θ)), Tᵢ = min(τ, 4 (τc + θ)).
 pi: <T: type> (model: FOPDT<T>, Ts: T, tau_c: T, limits: Interval<T>) -> PIResult<T> == {
-    res: PIResult<T> = ();
+    res: PIResult<T> = [];
     res.Ts = Ts;
     res.limits = limits;
     if !damp::finite_positive(Ts) {
@@ -64,7 +64,7 @@ pi: <T: type> (model: FOPDT<T>, Ts: T, tau_c: T, limits: Interval<T>) -> PIResul
 PIController: @law<kp, ki_ts> <T: type> type = {
     kp: T = 0;
     ki_ts: T = 0;
-    lim: Interval<T> = ();
+    lim: Interval<T> = [];
     xi: T = 0;
     last_u: T = 0;
     valid_: bool = false;

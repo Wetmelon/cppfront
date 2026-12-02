@@ -12,9 +12,9 @@ main: () = {
     (copy a := 42,) while false { a++; }
     _ = g(1, 2,);
 
-    grouping: std::vector = (0, 1, 2,);
+    grouping: std::vector = [0, 1, 2,];
 
-    array: std::array = (0, 1, 2,);
+    array: std::array = [0, 1, 2,];
 
     _ = array;
     _ = grouping;

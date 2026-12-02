@@ -5,7 +5,7 @@
 
 main: () -> int
 = {
-    words: std::vector<std::string> = ( "decorated", "hello", "world" );
+    words: std::vector<std::string> = [ "decorated", "hello", "world" ];
 
     p: *int = nullptr;
 

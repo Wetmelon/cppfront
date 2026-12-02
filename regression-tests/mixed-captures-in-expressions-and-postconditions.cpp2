@@ -4,7 +4,7 @@
 
 main: () -> int = {
     vec: std::vector<std::string>
-            = ("hello", "2022");
+            = ["hello", "2022"];
 
     y: std::string = "\n";
     callback := :(x) = std::cout << x << y&$*;
@@ -14,7 +14,7 @@ main: () -> int = {
     std::ranges::for_each( vec, callback );
 }
 
-vec: std::vector<int> = ();
+vec: std::vector<int> = [];
 
 insert_at: (where: int, val: int)
     pre( 0 <= where && where <= vec.ssize() )

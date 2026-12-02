@@ -5,11 +5,11 @@ auto in(int min, int max) {
 in_2_3: (x: int) -> bool = 2 <= x && x <= 3;
 
 main: ()->int = {
-    v: std::variant<double, std::string, double> = ();
+    v: std::variant<double, std::string, double> = [];
     v = "rev dodgson";
     test(v);
 
-    o: std::optional<int> = ();
+    o: std::optional<int> = [];
     test(o);
     o = 42;
     test(o);

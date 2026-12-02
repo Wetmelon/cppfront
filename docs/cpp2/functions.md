@@ -183,7 +183,7 @@ set: <Key> type = {
 use_inserted_position: (_) = { }
 
 main: () = {
-    m: set<std::string> = ();
+    m: set<std::string> = [];
     ret := m.insert("xyzzy");
     if ret.inserted {
         use_inserted_position( ret.where );
@@ -292,7 +292,7 @@ Every loop can have a `next` clause, that is performed at the end of each loop b
 For example:
 
 ``` cpp title="Using loops" hl_lines="4 5 13 16 17 22-24"
-words: std::vector<std::string> = ("Adam", "Betty");
+words: std::vector<std::string> = ["Adam", "Betty"];
 i := 0;
 
 while i < words.ssize() // while this condition is true
@@ -400,7 +400,7 @@ dot: (a: std::array<double, 4>, x: std::array<double, 4>) -> double == {
 //  The product of a lower-triangular s by x, where an inner loop's
 //  bounds can use an outer loop's value
 lower_times: (s: std::array<std::array<double, 3>, 3>, x: std::array<double, 3>) -> std::array<double, 3> == {
-    y: std::array<double, 3> = ();
+    y: std::array<double, 3> = [];
     for constexpr 0 ..< 3 do (r) {
         for constexpr 0 ..= r do (c) {
             std::get<r>(y) += std::get<c>(std::get<r>(s)) * std::get<c>(x);
@@ -476,7 +476,7 @@ my_singleton: type = {
     operator=: (out this) = { }
     
     instance : () -> forward my_singleton = { 
-        static _instance: my_singleton = ();    // singleton variable
+        static _instance: my_singleton = [];    // singleton variable
         return _instance; 
     }
     //--------------------------------------------------------------------

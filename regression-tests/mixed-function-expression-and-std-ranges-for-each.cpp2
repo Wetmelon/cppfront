@@ -7,7 +7,7 @@
 
 main: () -> int = {
     vec: std::vector<std::string>
-            = ("hello", "2022");
+            = ["hello", "2022"];
 
     std::ranges::for_each
         ( vec, :(x) = std::cout << x << "\n" );

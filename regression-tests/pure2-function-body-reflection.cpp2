@@ -60,13 +60,13 @@ test: @sample_traverser type =
 
     qualified_ids: () -> _
     = {
-        v : std::vector<int> = (1, 2, 3);
+        v : std::vector<int> = [1, 2, 3];
         return v.ssize();
     }
 
     loops: ()
     = {
-        v: std::vector = (1, 2, 3);
+        v: std::vector = [1, 2, 3];
 
         (copy index := 1)
         for v

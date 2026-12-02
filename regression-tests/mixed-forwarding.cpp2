@@ -23,12 +23,12 @@ apply_explicit_forward: (forward t: std::pair<X, X>) = {
 }
 
 main: ()->int = {
-    t1: std::pair<X,X> = (1,2);
+    t1: std::pair<X,X> = [1,2];
     apply_implicit_forward(t1);
     use(t1);
     apply_implicit_forward(t1);
 
-    t2: std::pair<X,X> = (3,4);
+    t2: std::pair<X,X> = [3,4];
     apply_explicit_forward(t2);
     use(t2);
     apply_explicit_forward(t2);

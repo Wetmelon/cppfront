@@ -25,7 +25,7 @@ main: (args) -> int
         std::cout << arg << "\n";
     }
 
-    app: QCoreApplication = (args.argc, args.argv);
+    app: QCoreApplication = [args.argc, args.argv];
     return app.exec();
 }
 ```
@@ -59,11 +59,13 @@ The usual `#!cpp // line comments` and `#!cpp /* stream comments */` are support
 
 All lists use `,` commas between list items, and may be enclosed by
 
-- `(` `)` parentheses, for most lists
+- `(` `)` parentheses, for parameter lists and function call arguments
 
-- `[` `]` brackets, for calling the subscript operator
+- `[` `]` brackets, for a list value such as `[1, 2, 3]` (an initializer, an argument, a list element, or a return value; it lowers to a Cpp1 braced-init-list), and for calling the subscript operator
 
 - `<` `>` angle brackets, for template parameter/argument lists
+
+Parentheses never make a list: `(x)` groups one expression, and a parenthesized list such as `(1, 2)` or an empty `()` is an error that says to write `[1, 2]` or `[]`. So `[x]` is a list of one element, and Cpp1's two initializations each have one spelling: `std::vector<int>(3, 1)` passes constructor arguments (three `1`s), and `:std::vector<int> = [3, 1]` is a list (`3` and `1`).
 
 For example:
 
@@ -71,9 +73,9 @@ For example:
 print: <T,U> (t: T, u: U) = { std::cout << t << u << "\n"; }
 
 main: () = {
-    array: std::array = ('A', 'B', 'C');
+    array: std::array = ['A', 'B', 'C'];
 
-    for (0, 1, 2) do (e) {
+    for [0, 1, 2] do (e) {
         print( e, array[e] );
     }
     //  Prints:
@@ -84,7 +86,7 @@ main: () = {
 ```
 
 
-An extra comma at the end of the list, before the closing `)` or `>`, is always allowed but ignored if present (for details, see [Design note: Commas](https://github.com/hsutter/cppfront/wiki/Design-note%3A-Commas)).
+An extra comma at the end of the list, before the closing `)`, `]` or `>`, is always allowed but ignored if present (for details, see [Design note: Commas](https://github.com/hsutter/cppfront/wiki/Design-note%3A-Commas)).
 
 For example:
 
@@ -92,9 +94,9 @@ For example:
 print: <T,U,> (t: T, u: U,) = { std::cout << t << u << "\n"; }
 
 main: () = {
-    array: std::array = ('A', 'B', 'C',);
+    array: std::array = ['A', 'B', 'C',];
 
-    for (0, 1, 2,) do (e) {
+    for [0, 1, 2,] do (e) {
         print( e, array[e,], );
     }
     //  Prints:

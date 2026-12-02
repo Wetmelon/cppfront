@@ -36,7 +36,7 @@ print_decorated: (x) = std::cout << ">> [" << x << "]\n";
 
 //  Flip a coin! Exercise <mutex> <cstdlib> <ctime> and 'as'...
 //
-rand_init_flag: std::once_flag = ();
+rand_init_flag: std::once_flag = [];
 
 flip_a_coin: () -> bool = {
     std::call_once(rand_init_flag, srand, time(nullptr) as unsigned );

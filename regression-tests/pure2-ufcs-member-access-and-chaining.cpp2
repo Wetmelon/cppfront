@@ -22,7 +22,7 @@ main: () -> int = {
 
     res.no_return();
 
-    obj: mytype = ();
+    obj: mytype = [];
     obj..hun(42);   // explicit non-UFCS
 }
 

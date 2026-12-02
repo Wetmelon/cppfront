@@ -33,7 +33,7 @@ main: () -> int = {
         std::cout << "i is between 10 and 30" << std::endl;
     }
 
-    v : std::vector<int> = ();
+    v : std::vector<int> = [];
 
     if empty(v) {
         std::cout << "v is empty" << std::endl;

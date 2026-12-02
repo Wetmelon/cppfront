@@ -1,0 +1,9 @@
+//  A parenthesized list or an empty () is an error that names the
+//  brackets: each has one spelling, [a, b] and []
+f: (v: std::vector<int>) -> int = unchecked_narrow<int>(v.ssize());
+
+main: () = {
+    a: std::vector<int> = (1, 2);
+    b: std::vector<int> = ();
+    _ = f((3, 4));
+}

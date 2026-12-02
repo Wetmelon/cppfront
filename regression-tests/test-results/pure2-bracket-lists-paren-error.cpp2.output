@@ -1,0 +1,5 @@
+pure2-bracket-lists-paren-error.cpp2...
+pure2-bracket-lists-paren-error.cpp2(6,27): error: a list is written in brackets, [a, b] - parentheses only group one expression
+pure2-bracket-lists-paren-error.cpp2(7,27): error: an empty list is written [] - parentheses only group an expression
+pure2-bracket-lists-paren-error.cpp2(8,11): error: a list is written in brackets, [a, b] - parentheses only group one expression
+

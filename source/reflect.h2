@@ -38,8 +38,8 @@ compiler_services: @polymorphic_base @copy_constructible type =
     errors_original_size : int;
     generated_tokens     : *stable_vector<token>;
     parser               : cpp2::parser;
-    metafunction_name    : std::string = ();
-    metafunction_args    : std::vector<std::string> = ();
+    metafunction_name    : std::string = [];
+    metafunction_args    : std::vector<std::string> = [];
     metafunctions_used   : bool = false;
 
     //  Constructor
@@ -61,7 +61,7 @@ compiler_services: @polymorphic_base @copy_constructible type =
         file_name            = filename;
         errors_original_size = cpp2::unchecked_narrow<int>(std::ssize(errors*));
         generated_tokens     = generated_tokens_;
-        parser               = (errors*, includes*, extra_cpp1*, extra_build*, file_name);
+        parser               = [errors*, includes*, extra_cpp1*, extra_build*, file_name];
     }
 
     //  Common API
@@ -161,7 +161,7 @@ compiler_services: @polymorphic_base @copy_constructible type =
     position: (virtual this)
         -> source_position
     = {
-        return ();
+        return [];
     }
 
     //  Error diagnosis and handling, integrated with compiler output
@@ -211,7 +211,7 @@ compiler_services: @polymorphic_base @copy_constructible type =
 
 reflection_base: @polymorphic_base @copy_constructible <T> type =
 {
-    this: compiler_services = ();
+    this: compiler_services = [];
 
     protected n: *T;
 
@@ -247,7 +247,7 @@ reflection_base: @polymorphic_base @copy_constructible <T> type =
 //
 declaration: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<declaration_node> = ();
+    this: reflection_base<declaration_node> = [];
 
     operator=: (
         out this,
@@ -255,7 +255,7 @@ declaration: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<declaration_node> = (n_, s);
+        reflection_base<declaration_node> = [n_, s];
     }
 
     is_public        : (this) -> bool = n*.is_public();
@@ -281,7 +281,7 @@ declaration: @polymorphic_base @copy_constructible type =
 
     has_initializer: (this) -> bool = n*.has_initializer();
 
-    get_initializer: (this) -> statement = (n*.initializer.get(), this);
+    get_initializer: (this) -> statement = [n*.initializer.get(), this];
 
     is_global        : (this) -> bool = n*.is_global();
     is_function      : (this) -> bool = n*.is_function();
@@ -298,11 +298,11 @@ declaration: @polymorphic_base @copy_constructible type =
 
     is_function_expression : (this) -> bool = n*.is_function_expression();
 
-    as_function           : (this) -> function_declaration  = (n, this);
-    as_object             : (this) -> object_declaration    = (n, this);
-    as_type               : (this) -> type_declaration      = (n, this);
-    as_nonglobal_namespace: (this) -> namespace_declaration = (n, this);
-    as_alias              : (this) -> alias_declaration     = (n, this);
+    as_function           : (this) -> function_declaration  = [n, this];
+    as_object             : (this) -> object_declaration    = [n, this];
+    as_type               : (this) -> type_declaration      = [n, this];
+    as_nonglobal_namespace: (this) -> namespace_declaration = [n, this];
+    as_alias              : (this) -> alias_declaration     = [n, this];
 
     get_parent  : (this) -> declaration           = declaration(n*.parent_declaration, this);
 
@@ -332,7 +332,7 @@ declaration: @polymorphic_base @copy_constructible type =
 //
 function_declaration: @copy_constructible type =
 {
-    this: declaration = ();
+    this: declaration = [];
 
     operator=: (
         out this,
@@ -340,7 +340,7 @@ function_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        declaration = (n_, s);
+        declaration = [n_, s];
         assert( n*.is_function() );
     }
 
@@ -384,8 +384,8 @@ function_declaration: @copy_constructible type =
 
     has_compound_body            : (this) -> bool = n*.is_function_with_compound_body();
 
-    get_body                     : (this) -> statement          = (n*.get_function_body(), this);
-    get_compound_body            : (this) -> compound_statement = (n*.get_function_compound_body(), this);
+    get_body                     : (this) -> statement          = [n*.get_function_body(), this];
+    get_compound_body            : (this) -> compound_statement = [n*.get_function_compound_body(), this];
     get_unnamed_return_type      : (this) -> std::string        = n*.unnamed_return_type_to_string();
     get_signature                : (this) -> std::string        = n*.signature_to_string();
 
@@ -394,7 +394,7 @@ function_declaration: @copy_constructible type =
     get_parameters: (this)
         -> std::vector<parameter_declaration>
     = {
-        ret: std::vector<parameter_declaration> = ();
+        ret: std::vector<parameter_declaration> = [];
         for n*.get_function_parameters() do (param) {
             _ = ret.emplace_back( param, this );
         }
@@ -404,7 +404,7 @@ function_declaration: @copy_constructible type =
     get_returns: (this)
         -> std::vector<parameter_declaration>
     = {
-        ret: std::vector<parameter_declaration> = ();
+        ret: std::vector<parameter_declaration> = [];
         for n*.get_function_returns() do (param) {
             _ = ret.emplace_back( param, this );
         }
@@ -437,7 +437,7 @@ function_declaration: @copy_constructible type =
 //
 object_declaration: @copy_constructible type =
 {
-    this: declaration = ();
+    this: declaration = [];
 
     operator=: (
         out this,
@@ -445,7 +445,7 @@ object_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        declaration = (n_, s);
+        declaration = [n_, s];
         assert( n*.is_object() );
     }
 
@@ -488,7 +488,7 @@ object_declaration: @copy_constructible type =
 //
 type_or_namespace_declaration: @copy_constructible type =
 {
-    this: declaration = ();
+    this: declaration = [];
 
     operator=: (
         out this,
@@ -496,7 +496,7 @@ type_or_namespace_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        declaration = (n_, s);
+        declaration = [n_, s];
         assert( n*.is_type() || n*.is_namespace() );
     }
 
@@ -517,7 +517,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_member_functions: (this)
         -> std::vector<function_declaration>
     = {
-        ret: std::vector<function_declaration> = ();
+        ret: std::vector<function_declaration> = [];
         for n*.get_nested_declarations(declaration_node::functions)
         do  (d) {
             _ = ret.emplace_back( d, this );
@@ -528,7 +528,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_member_functions_needing_initializer: (this)
         -> std::vector<function_declaration>
     = {
-        ret: std::vector<function_declaration> = ();
+        ret: std::vector<function_declaration> = [];
         for n*.get_nested_declarations(declaration_node::functions)
         do  (d)
         if  !d*.has_initializer()
@@ -543,7 +543,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_member_objects: (this)
         -> std::vector<object_declaration>
     = {
-        ret: std::vector<object_declaration> = ();
+        ret: std::vector<object_declaration> = [];
         for n*.get_nested_declarations(declaration_node::objects) do (d) {
             _ = ret.emplace_back( d, this );
         }
@@ -553,7 +553,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_member_types: (this)
         -> std::vector<type_declaration>
     = {
-        ret: std::vector<type_declaration> = ();
+        ret: std::vector<type_declaration> = [];
         for n*.get_nested_declarations(declaration_node::types) do (d) {
             _ = ret.emplace_back( d, this );
         }
@@ -563,7 +563,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_member_aliases: (this)
         -> std::vector<alias_declaration>
     = {
-        ret: std::vector<alias_declaration> = ();
+        ret: std::vector<alias_declaration> = [];
         for n*.get_nested_declarations(declaration_node::aliases) do (d) {
             _ = ret.emplace_back( d, this );
         }
@@ -573,7 +573,7 @@ type_or_namespace_declaration: @copy_constructible type =
     get_members: (this)
         -> std::vector<declaration>
     = {
-        ret: std::vector<declaration> = ();
+        ret: std::vector<declaration> = [];
         for n*.get_nested_declarations(declaration_node::all) do (d) {
             _ = ret.emplace_back( d, this );
         }
@@ -599,7 +599,7 @@ type_or_namespace_declaration: @copy_constructible type =
 
 type_declaration: @copy_constructible type =
 {
-    this: type_or_namespace_declaration = ();
+    this: type_or_namespace_declaration = [];
 
     operator=: (
         out this,
@@ -607,7 +607,7 @@ type_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        type_or_namespace_declaration = (n_, s);
+        type_or_namespace_declaration = [n_, s];
         assert( n*.is_type() );
     }
 
@@ -655,7 +655,7 @@ type_declaration: @copy_constructible type =
 
 namespace_declaration: @copy_constructible type =
 {
-    this: type_or_namespace_declaration = ();
+    this: type_or_namespace_declaration = [];
 
     operator=: (
         out this,
@@ -663,7 +663,7 @@ namespace_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        type_or_namespace_declaration = (n_, s);
+        type_or_namespace_declaration = [n_, s];
         assert( n*.is_namespace() );
     }
 }
@@ -674,7 +674,7 @@ namespace_declaration: @copy_constructible type =
 //
 alias_declaration: @copy_constructible type =
 {
-    this: declaration = ();
+    this: declaration = [];
 
     operator=: (
         out this,
@@ -682,7 +682,7 @@ alias_declaration: @copy_constructible type =
         s : compiler_services
     ) =
     {
-        declaration = (n_, s);
+        declaration = [n_, s];
         assert( n*.is_alias() );
     }
 }
@@ -693,7 +693,7 @@ alias_declaration: @copy_constructible type =
 //
 parameter_declaration: @copy_constructible type =
 {
-    this: reflection_base<parameter_declaration_node> = ();
+    this: reflection_base<parameter_declaration_node> = [];
 
     operator=: (
         out this,
@@ -701,10 +701,10 @@ parameter_declaration: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<parameter_declaration_node> = (n_, s);
+        reflection_base<parameter_declaration_node> = [n_, s];
     }
 
-    get_declaration  : (this) -> object_declaration = (n*.declaration.get(), this);
+    get_declaration  : (this) -> object_declaration = [n*.declaration.get(), this];
     get_passing_style: (this) -> passing_style      = n*.pass;
 
     is_implicit: (this) -> bool = n*.mod == parameter_declaration_node::modifier::implicit ;
@@ -739,7 +739,7 @@ assignment_expression     : type == binary_expression< "assignment"     , logica
 
 binary_expression: @copy_constructible <Name: String, Term> type =
 {
-    this: reflection_base<binary_expression_node<Name, Term>> = ();
+    this: reflection_base<binary_expression_node<Name, Term>> = [];
 
     operator=: (
         out this,
@@ -747,7 +747,7 @@ binary_expression: @copy_constructible <Name: String, Term> type =
         s : compiler_services
     )
     = {
-        reflection_base<binary_expression_node<Name, Term>> = (n_, s);
+        reflection_base<binary_expression_node<Name, Term>> = [n_, s];
     }
 
     is_fold_expression      : (this) -> bool = this.n*.is_fold_expression      ();
@@ -764,7 +764,7 @@ binary_expression: @copy_constructible <Name: String, Term> type =
         op:   std::string;
         term: T;
 
-        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; term = (ptr, cs); }
+        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; term = [ptr, cs]; }
 
         get_op:   (this) -> std::string = op;
         get_term: (this) -> T           = term;
@@ -772,88 +772,88 @@ binary_expression: @copy_constructible <Name: String, Term> type =
 
     get_terms: (this) -> _ = {
         if constexpr std::is_same_v<Term, is_as_expression_node> {
-            ret: std::vector<term_t<is_as_expression>> = ();
+            ret: std::vector<term_t<is_as_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, multiplicative_expression_node> {
-            ret: std::vector<term_t<multiplicative_expression>> = ();
+            ret: std::vector<term_t<multiplicative_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, additive_expression_node      > {
-            ret: std::vector<term_t<additive_expression>> = ();
+            ret: std::vector<term_t<additive_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, shift_expression_node         > {
-            ret: std::vector<term_t<shift_expression>> = ();
+            ret: std::vector<term_t<shift_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, compare_expression_node       > {
-            ret: std::vector<term_t<compare_expression>> = ();
+            ret: std::vector<term_t<compare_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, relational_expression_node    > {
-            ret: std::vector<term_t<relational_expression>> = ();
+            ret: std::vector<term_t<relational_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, equality_expression_node      > {
-            ret: std::vector<term_t<equality_expression>> = ();
+            ret: std::vector<term_t<equality_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, bit_and_expression_node       > {
-            ret: std::vector<term_t<bit_and_expression>> = ();
+            ret: std::vector<term_t<bit_and_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, bit_xor_expression_node       > {
-            ret: std::vector<term_t<bit_xor_expression>> = ();
+            ret: std::vector<term_t<bit_xor_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, bit_or_expression_node        > {
-            ret: std::vector<term_t<bit_or_expression>> = ();
+            ret: std::vector<term_t<bit_or_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, logical_and_expression_node   > {
-            ret: std::vector<term_t<logical_and_expression>> = ();
+            ret: std::vector<term_t<logical_and_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
         if constexpr std::is_same_v<Term, logical_or_expression_node    > {
-            ret: std::vector<term_t<logical_or_expression>> = ();
+            ret: std::vector<term_t<logical_or_expression>> = [];
             _ = ret.emplace_back( "", this.n*.expr.get(), this );
             for this.n*.terms do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
             return ret;
         }
     }
 
-    as_expression_list: (this) -> expression_list = (this.n*.get_expression_list(), this);
+    as_expression_list: (this) -> expression_list = [this.n*.get_expression_list(), this];
     as_literal        : (this) -> std::string     = this.n*.get_literal()*.to_string();
 
     //  Get the postfix-expression, if that's the entire expression (not actually binary)
-    get_if_only_a_postfix_expression: (this) -> postfix_expression = (this.n*.get_if_only_a_postfix_expression_node(), this);
+    get_if_only_a_postfix_expression: (this) -> postfix_expression = [this.n*.get_if_only_a_postfix_expression_node(), this];
     //  Get left-hand postfix-expression
-    get_lhs_postfix_expression      : (this) -> postfix_expression = (this.n*.get_postfix_expression_node()          , this);
+    get_lhs_postfix_expression      : (this) -> postfix_expression = [this.n*.get_postfix_expression_node()          , this];
     //  Get first right-hand postfix-expression, if there is one
-    get_second_postfix_expression   : (this) -> postfix_expression = (this.n*.get_second_postfix_expression_node()   , this);
+    get_second_postfix_expression   : (this) -> postfix_expression = [this.n*.get_second_postfix_expression_node()   , this];
 
     is_result_a_temporary_variable  : (this) -> bool               = this.n*.is_result_a_temporary_variable();
 
@@ -866,7 +866,7 @@ binary_expression: @copy_constructible <Name: String, Term> type =
 //
 expression_list: @copy_constructible type =
 {
-    this: reflection_base<expression_list_node> = ();
+    this: reflection_base<expression_list_node> = [];
 
     operator=: (
         out this,
@@ -874,7 +874,7 @@ expression_list: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<expression_list_node> = (n_, s);
+        reflection_base<expression_list_node> = [n_, s];
     }
 
     is_empty          : (this) -> bool = n*.is_empty          ();
@@ -883,7 +883,7 @@ expression_list: @copy_constructible type =
     get_expressions: (this)
         -> std::vector<expression>
     = {
-        ret: std::vector<expression> = ();
+        ret: std::vector<expression> = [];
         for n*.get_expressions() do (expr) {
             _ = ret.emplace_back(expression(expr.expr.get(), this));
         }
@@ -899,7 +899,7 @@ expression_list: @copy_constructible type =
 //
 prefix_expression: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<prefix_expression_node> = ();
+    this: reflection_base<prefix_expression_node> = [];
 
     operator=: (
         out this,
@@ -907,18 +907,18 @@ prefix_expression: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<prefix_expression_node> = (n_, s);
+        reflection_base<prefix_expression_node> = [n_, s];
     }
 
     get_ops: (this) -> std::vector<std::string> = {
-        ret: std::vector<std::string> = ();
+        ret: std::vector<std::string> = [];
         for n*.ops do (op) {
             _ = ret.emplace_back(op*.to_string());
         }
         return ret;
     }
 
-    get_postfix_expression: (this) -> postfix_expression = (this.n*.expr.get(), this);
+    get_postfix_expression: (this) -> postfix_expression = [this.n*.expr.get(), this];
 
     is_fold_expression            : (this) -> bool = n*.is_fold_expression            ();
     is_identifier                 : (this) -> bool = n*.is_identifier                 ();
@@ -928,7 +928,7 @@ prefix_expression: @polymorphic_base @copy_constructible type =
     is_literal                    : (this) -> bool = n*.is_literal                    ();
     is_result_a_temporary_variable: (this) -> bool = n*.is_result_a_temporary_variable();
 
-    as_expression_list: (this) -> expression_list = (this.n*.get_expression_list(), this);
+    as_expression_list: (this) -> expression_list = [this.n*.get_expression_list(), this];
     as_literal        : (this) -> std::string     = n*.get_literal()*.to_string();
     as_identifier     : (this) -> std::string     = n*.get_identifier()*.to_string();
 
@@ -941,7 +941,7 @@ prefix_expression: @polymorphic_base @copy_constructible type =
 //
 postfix_expression: @copy_constructible type =
 {
-    this: reflection_base<postfix_expression_node> = ();
+    this: reflection_base<postfix_expression_node> = [];
 
     operator=: (
         out this,
@@ -949,10 +949,10 @@ postfix_expression: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<postfix_expression_node> = (n_, s);
+        reflection_base<postfix_expression_node> = [n_, s];
     }
 
-    get_primary_expression: (this) -> primary_expression = (this.n*.expr.get(), this);
+    get_primary_expression: (this) -> primary_expression = [this.n*.expr.get(), this];
 
     term_t: @copy_constructible type = {
         private term_: * const postfix_expression_node::term;
@@ -972,13 +972,13 @@ postfix_expression: @copy_constructible type =
         is_expression_list : (this) -> bool            = term_*.expr_list.get() != nullptr;
         is_expression      : (this) -> bool            = term_*.last_expr.get() != nullptr;
 
-        get_id_expression  : (this) -> id_expression   = (term_*.id_expr  .get(), cs_*);
-        get_expression_list: (this) -> expression_list = (term_*.expr_list.get(), cs_*);
-        get_expression     : (this) -> expression      = (term_*.last_expr.get(), cs_*);
+        get_id_expression  : (this) -> id_expression   = [term_*.id_expr  .get(), cs_*];
+        get_expression_list: (this) -> expression_list = [term_*.expr_list.get(), cs_*];
+        get_expression     : (this) -> expression      = [term_*.last_expr.get(), cs_*];
     }
 
     get_terms: (this) -> _ = {
-        ret: std::vector<term_t> = ();
+        ret: std::vector<term_t> = [];
         for this.n*.ops do (t) { _ = ret.emplace_back( t&, this& ); }
         return ret;
     }
@@ -991,7 +991,7 @@ postfix_expression: @copy_constructible type =
     is_literal        : (this) -> bool = n*.is_literal        ();
 
     as_identifier     : (this) -> std::string     = n*.get_identifier()*.to_string();
-    as_expression_list: (this) -> expression_list = (this.n*.get_expression_list(), this);
+    as_expression_list: (this) -> expression_list = [this.n*.get_expression_list(), this];
     as_literal        : (this) -> std::string     = n*.get_literal()*.to_string();
 
     get_first_token_ignoring_this: (this) -> std::string_view = {
@@ -1012,7 +1012,7 @@ postfix_expression: @copy_constructible type =
 //
 template_arg: @copy_constructible type =
 {
-    this: reflection_base<template_argument> = ();
+    this: reflection_base<template_argument> = [];
 
     operator=: (
         out this,
@@ -1020,14 +1020,14 @@ template_arg: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<template_argument> = (n_, s);
+        reflection_base<template_argument> = [n_, s];
     }
 
     is_expression: (this) -> bool = n*.is_expression();
     is_type_id   : (this) -> bool = n*.is_type_id   ();
 
-    as_expression: (this) -> expression = (this.n*.get_expression(), this);
-    as_type_id   : (this) -> type_id    = (this.n*.get_type_id(),    this);
+    as_expression: (this) -> expression = [this.n*.get_expression(), this];
+    as_type_id   : (this) -> type_id    = [this.n*.get_type_id(),    this];
 
     to_string: (this) -> std::string = n*.to_string();
 }
@@ -1038,7 +1038,7 @@ template_arg: @copy_constructible type =
 //
 unqualified_id: @copy_constructible type =
 {
-    this: reflection_base<unqualified_id_node> = ();
+    this: reflection_base<unqualified_id_node> = [];
 
     operator=: (
         out this,
@@ -1046,7 +1046,7 @@ unqualified_id: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<unqualified_id_node> = (n_, s);
+        reflection_base<unqualified_id_node> = [n_, s];
     }
 
     is_identifier : (this) -> bool        = n*.is_identifier();
@@ -1070,7 +1070,7 @@ unqualified_id: @copy_constructible type =
 //
 qualified_id: @copy_constructible type =
 {
-    this: reflection_base<qualified_id_node> = ();
+    this: reflection_base<qualified_id_node> = [];
 
     operator=: (
         out this,
@@ -1078,21 +1078,21 @@ qualified_id: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<qualified_id_node> = (n_, s);
+        reflection_base<qualified_id_node> = [n_, s];
     }
 
     term_t: @copy_constructible type = {
         op:          std::string;
         unqualified: unqualified_id;
 
-        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; unqualified = (ptr, cs); }
+        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; unqualified = [ptr, cs]; }
 
         get_op:          (this) -> std::string    = op;
         get_unqualified: (this) -> unqualified_id = unqualified;
     }
 
     get_terms: (this) -> _ = {
-        ret: std::vector<term_t> = ();
+        ret: std::vector<term_t> = [];
         for this.n*.ids do (t) { _ = ret.emplace_back( t.scope_op*, t.id.get(), this ); }
         return ret;
     }
@@ -1114,7 +1114,7 @@ qualified_id: @copy_constructible type =
 //
 type_id: @copy_constructible type =
 {
-    this: reflection_base<type_id_node> = ();
+    this: reflection_base<type_id_node> = [];
 
     operator=: (
         out this,
@@ -1122,7 +1122,7 @@ type_id: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<type_id_node> = (n_, s);
+        reflection_base<type_id_node> = [n_, s];
     }
 
     //get_template_args: (this) -> std::vector<template_arg> = {
@@ -1140,9 +1140,9 @@ type_id: @copy_constructible type =
     is_pointer_qualified : (this) -> bool = this.n*.is_pointer_qualified ();
     is_concept           : (this) -> bool = this.n*.is_concept           ();
 
-    as_postfix_expression: (this) -> postfix_expression = (n*.get_postfix_expression(), this);
-    as_qualified_id      : (this) -> qualified_id       = (n*.get_qualified_id(),       this);
-    as_unqualified_id    : (this) -> unqualified_id     = (n*.get_unqualified_id(),     this);
+    as_postfix_expression: (this) -> postfix_expression = [n*.get_postfix_expression(), this];
+    as_qualified_id      : (this) -> qualified_id       = [n*.get_qualified_id(),       this];
+    as_unqualified_id    : (this) -> unqualified_id     = [n*.get_unqualified_id(),     this];
     // TODO
     //as_function_typeid   : (this) -> function_typeid    = (n*.get_function_typeid(),    this);
     as_keyword           : (this) -> std::string        = n*.get_keyword()*.to_string();
@@ -1157,7 +1157,7 @@ type_id: @copy_constructible type =
 //
 primary_expression: @copy_constructible type =
 {
-    this: reflection_base<primary_expression_node> = ();
+    this: reflection_base<primary_expression_node> = [];
 
     operator=: (
         out this,
@@ -1165,7 +1165,7 @@ primary_expression: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<primary_expression_node> = (n_, s);
+        reflection_base<primary_expression_node> = [n_, s];
     }
 
     //get_template_args: (this) -> std::vector<template_arg> = {
@@ -1183,9 +1183,9 @@ primary_expression: @copy_constructible type =
     is_declaration    : (this) -> bool = n*.is_declaration    ();
 
     as_identifier     : (this) -> std::string     = n*.get_identifier()*.to_string();
-    as_expression_list: (this) -> expression_list = (this.n*.get_expression_list(), this);
+    as_expression_list: (this) -> expression_list = [this.n*.get_expression_list(), this];
     as_literal        : (this) -> std::string     = n*.get_literal()*.to_string();
-    as_declaration    : (this) -> declaration     = (this.n*.get_declaration(), this);
+    as_declaration    : (this) -> declaration     = [this.n*.get_declaration(), this];
 
     to_string: (this) -> std::string = n*.to_string();
 }
@@ -1196,7 +1196,7 @@ primary_expression: @copy_constructible type =
 //
 id_expression: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<id_expression_node> = ();
+    this: reflection_base<id_expression_node> = [];
 
     operator=: (
         out this,
@@ -1204,7 +1204,7 @@ id_expression: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<id_expression_node> = (n_, s);
+        reflection_base<id_expression_node> = [n_, s];
     }
 
     //get_template_args: (this) -> std::vector<template_arg> = {
@@ -1220,8 +1220,8 @@ id_expression: @polymorphic_base @copy_constructible type =
     is_unqualified    : (this) -> bool = n*.is_unqualified          ();
 
     as_identifier     : (this) -> std::string    = n*.get_identifier()*.to_string();
-    as_qualified      : (this) -> qualified_id   = (n*.get_qualified_id(),   this);
-    as_unqualified    : (this) -> unqualified_id = (n*.get_unqualified_id(), this);
+    as_qualified      : (this) -> qualified_id   = [n*.get_qualified_id(),   this];
+    as_unqualified    : (this) -> unqualified_id = [n*.get_unqualified_id(), this];
 
     to_string: (this) -> std::string = n*.to_string();
 }
@@ -1232,7 +1232,7 @@ id_expression: @polymorphic_base @copy_constructible type =
 //
 expression: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<expression_node> = ();
+    this: reflection_base<expression_node> = [];
 
     operator=: (
         out this,
@@ -1240,7 +1240,7 @@ expression: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<expression_node> = (n_, s);
+        reflection_base<expression_node> = [n_, s];
     }
 
     is_fold_expression      : (this) -> bool = n*.is_fold_expression      ();
@@ -1266,12 +1266,12 @@ expression: @polymorphic_base @copy_constructible type =
         )
     = {
         ret := n*.get_lhs_rhs_if_simple_assignment();
-        lhs = (ret.lhs, this);
-        rhs = (ret.rhs, this);
+        lhs = [ret.lhs, this];
+        rhs = [ret.rhs, this];
     }
 
-    as_assignment_expression: (this) -> assignment_expression = (n*.get_assignment_expression(), this);
-    as_expression_list      : (this) -> expression_list       = (n*.get_expression_list(), this);
+    as_assignment_expression: (this) -> assignment_expression = [n*.get_assignment_expression(), this];
+    as_expression_list      : (this) -> expression_list       = [n*.get_expression_list(), this];
     as_literal              : (this) -> std::string           = n*.get_literal()*.to_string();
 
     to_string: (this) -> std::string = n*.to_string();
@@ -1283,7 +1283,7 @@ expression: @polymorphic_base @copy_constructible type =
 //
 is_as_expression: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<is_as_expression_node> = ();
+    this: reflection_base<is_as_expression_node> = [];
 
     operator=: (
         out this,
@@ -1291,23 +1291,23 @@ is_as_expression: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<is_as_expression_node> = (n_, s);
+        reflection_base<is_as_expression_node> = [n_, s];
     }
 
     term_t: @copy_constructible type = {
         op:   std::string;
         expr: expression;
 
-        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; expr = (ptr, cs); }
+        operator=: (out this, forward o, forward ptr, forward cs) = { op = o; expr = [ptr, cs]; }
 
         get_op:   (this) -> std::string = op;
         get_expr: (this) -> expression  = expr;
     }
 
-    get_expression: (this) -> prefix_expression = (n*.expr.get(), this);
+    get_expression: (this) -> prefix_expression = [n*.expr.get(), this];
 
     get_terms: (this) -> _ = {
-        ret: std::vector<term_t> = ();
+        ret: std::vector<term_t> = [];
         for this.n*.ops do (t) { _ = ret.emplace_back( t.op*, t.expr.get(), this ); }
         return ret;
     }
@@ -1319,7 +1319,7 @@ is_as_expression: @polymorphic_base @copy_constructible type =
     is_expression_list: (this) -> bool = this.n*.is_expression_list();
     is_literal        : (this) -> bool = this.n*.is_literal        ();
                       
-    as_expression_list: (this) -> expression_list = (this.n*.get_expression_list(), this);
+    as_expression_list: (this) -> expression_list = [this.n*.get_expression_list(), this];
     as_literal        : (this) -> std::string     = n*.get_literal()*.to_string();
                       
     get_identifier    : (this) -> std::string_view = { 
@@ -1344,7 +1344,7 @@ is_as_expression: @polymorphic_base @copy_constructible type =
 //
 statement: @polymorphic_base @copy_constructible type =
 {
-    this: reflection_base<statement_node> = ();
+    this: reflection_base<statement_node> = [];
 
     operator=: (
         out this,
@@ -1352,13 +1352,13 @@ statement: @polymorphic_base @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<statement_node> = (n_, s);
+        reflection_base<statement_node> = [n_, s];
     }
 
     get_parameters: (this)
         -> std::vector<parameter_declaration>
     = {
-        ret: std::vector<parameter_declaration> = ();
+        ret: std::vector<parameter_declaration> = [];
         for n*.get_parameters() do (param) {
             _ = ret.emplace_back( param, this );
         }
@@ -1376,8 +1376,8 @@ statement: @polymorphic_base @copy_constructible type =
     is_inspect_expression   : (this) -> bool = n*.is_inspect();
     is_jump_statement       : (this) -> bool = n*.is_jump();
 
-    as_expression_statement : (this) -> expression_statement  = (n*.get_if<expression_statement_node>(), this);
-    as_compound_statement   : (this) -> compound_statement    = (n*.get_if<compound_statement_node>(), this);
+    as_expression_statement : (this) -> expression_statement  = [n*.get_if<expression_statement_node>(), this];
+    as_compound_statement   : (this) -> compound_statement    = [n*.get_if<compound_statement_node>(), this];
     as_selection_statement  : (this) -> selection_statement   = selection_statement  (n*.get_if<selection_statement_node>(), this);
     as_declaration          : (this) -> declaration           = declaration(n*.get_if<declaration_node>(), this);
     as_return_statement     : (this) -> return_statement      = return_statement     (n*.get_if<return_statement_node>(), this);
@@ -1396,7 +1396,7 @@ statement: @polymorphic_base @copy_constructible type =
 //
 expression_statement: @copy_constructible type =
 {
-    this: reflection_base<expression_statement_node> = ();
+    this: reflection_base<expression_statement_node> = [];
 
     operator=: (
         out this,
@@ -1404,10 +1404,10 @@ expression_statement: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<expression_statement_node> = (n_, s);
+        reflection_base<expression_statement_node> = [n_, s];
     }
 
-    get_expression: (this) -> expression  = (n*.expr.get(), this);
+    get_expression: (this) -> expression  = [n*.expr.get(), this];
 
     to_string     : (this) -> std::string = n*.to_string();
 }
@@ -1418,7 +1418,7 @@ expression_statement: @copy_constructible type =
 //
 compound_statement: @copy_constructible type =
 {
-    this: reflection_base<compound_statement_node> = ();
+    this: reflection_base<compound_statement_node> = [];
 
     operator=: (
         out this,
@@ -1426,13 +1426,13 @@ compound_statement: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<compound_statement_node> = (n_, s);
+        reflection_base<compound_statement_node> = [n_, s];
     }
 
     get_statements: (this)
         -> std::vector<statement>
     = {
-        ret: std::vector<statement> = ();
+        ret: std::vector<statement> = [];
         for n*.get_statements() do (stmt) {
             _ = ret.emplace_back( stmt, this );
         }
@@ -1457,7 +1457,7 @@ compound_statement: @copy_constructible type =
 //
 selection_statement: @copy_constructible type =
 {
-    this: reflection_base<selection_statement_node> = ();
+    this: reflection_base<selection_statement_node> = [];
 
     operator=: (
         out this,
@@ -1465,16 +1465,16 @@ selection_statement: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<selection_statement_node> = (n_, s);
+        reflection_base<selection_statement_node> = [n_, s];
     }
 
     has_false_branch_in_source_code: (this) -> bool = n*.has_false_branch_in_source_code();
     has_false_branch               : (this) -> bool = n*.has_false_branch();
 
     get_identifier  : (this) -> std::string_view      = n*.get_identifier()*.as_string_view();
-    get_expression  : (this) -> logical_or_expression = (n*.get_expression  (), this);
-    get_true_branch : (this) -> compound_statement    = (n*.get_true_branch (), this);
-    get_false_branch: (this) -> compound_statement    = (n*.get_false_branch(), this);
+    get_expression  : (this) -> logical_or_expression = [n*.get_expression  (), this];
+    get_true_branch : (this) -> compound_statement    = [n*.get_true_branch (), this];
+    get_false_branch: (this) -> compound_statement    = [n*.get_false_branch(), this];
 }
 
 
@@ -1483,7 +1483,7 @@ selection_statement: @copy_constructible type =
 //
 return_statement: @copy_constructible type =
 {
-    this: reflection_base<return_statement_node> = ();
+    this: reflection_base<return_statement_node> = [];
 
     operator=: (
         out this,
@@ -1491,12 +1491,12 @@ return_statement: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<return_statement_node> = (n_, s);
+        reflection_base<return_statement_node> = [n_, s];
     }
 
     has_expression: (this) -> bool       = n*.has_expression();
 
-    get_expression: (this) -> expression = (n*.get_expression(), this);
+    get_expression: (this) -> expression = [n*.get_expression(), this];
 }
 
 
@@ -1505,7 +1505,7 @@ return_statement: @copy_constructible type =
 //
 iteration_statement: @copy_constructible type =
 {
-    this: reflection_base<iteration_statement_node> = ();
+    this: reflection_base<iteration_statement_node> = [];
 
     operator=: (
         out this,
@@ -1513,7 +1513,7 @@ iteration_statement: @copy_constructible type =
         s : compiler_services
     )
     = {
-        reflection_base<iteration_statement_node> = (n_, s);
+        reflection_base<iteration_statement_node> = [n_, s];
     }
 
     is_do   : (this) -> bool = n*.is_do   ();
@@ -1522,12 +1522,12 @@ iteration_statement: @copy_constructible type =
     has_next: (this) -> bool = n*.has_next();
 
     get_label             : (this) -> std::string           = n*.get_label().to_string();
-    get_next_expression   : (this) -> assignment_expression = (n*.get_next_expression(),    this);
-    get_do_while_condition: (this) -> logical_or_expression = (n*.get_do_while_condition(), this);
-    get_do_while_body     : (this) -> compound_statement    = (n*.get_do_while_body(),      this);
-    get_for_range         : (this) -> expression            = (n*.get_for_range(),          this);
-    get_for_parameter     : (this) -> parameter_declaration = (n*.get_for_parameter(),      this);
-    get_for_body          : (this) -> statement             = (n*.get_for_body(),           this);
+    get_next_expression   : (this) -> assignment_expression = [n*.get_next_expression(),    this];
+    get_do_while_condition: (this) -> logical_or_expression = [n*.get_do_while_condition(), this];
+    get_do_while_body     : (this) -> compound_statement    = [n*.get_do_while_body(),      this];
+    get_for_range         : (this) -> expression            = [n*.get_for_range(),          this];
+    get_for_parameter     : (this) -> parameter_declaration = [n*.get_for_parameter(),      this];
+    get_for_body          : (this) -> statement             = [n*.get_for_body(),           this];
 }
 
 
@@ -1933,8 +1933,8 @@ cpp1_rule_of_zero: (inout t: meta::type_declaration) =
 //
 struct: (inout t: meta::type_declaration) =
 {
-    ctor_params: std::string = ();
-    ctor_inits : std::string = ();
+    ctor_params: std::string = [];
+    ctor_inits : std::string = [];
 
     found_member_without_initializer: = false;
 
@@ -1960,8 +1960,11 @@ struct: (inout t: meta::type_declaration) =
                 }
                 ctor_inits  += "(mo.name())$ = (mo.name())$_; ";
             }
-            else {
+            else if mo.has_initializer() {
                 ctor_inits += "(mo.type())$ = ((mo.initializer())$); ";
+            }
+            else {
+                ctor_inits += "(mo.type())$ = []; ";
             }
             found_member_without_initializer |= !mo.has_initializer();
         }
@@ -2012,9 +2015,9 @@ basic_enum: (
     bitwise : bool
     )
 = {
-    enumerators     : std::vector<value_member_info> = ();
-    min_value       : i64                            = ();
-    max_value       : i64                            = ();
+    enumerators     : std::vector<value_member_info> = [];
+    min_value       : i64                            = [];
+    max_value       : i64                            = [];
     underlying_type : std::string;
 
     t..reserve_names( "operator=", "operator<=>" );
@@ -2062,7 +2065,7 @@ basic_enum: (
         }
 
         //  Adding local variable 'e' to work around a Clang warning
-        e: value_member_info = ( mo.name() as std::string, "", value );
+        e: value_member_info = [ mo.name() as std::string, "", value ];
         enumerators.push_back( e );
 
         mo.mark_for_removal_from_enclosing_type();
@@ -2131,7 +2134,7 @@ basic_enum: (
     default_value := enumerators[0].name;
     if bitwise{
         default_value = "none";
-        e: value_member_info = ( "none", "", "0");
+        e: value_member_info = [ "none", "", "0"];
         enumerators.push_back( e );
     }
 
@@ -2171,7 +2174,7 @@ basic_enum: (
         if bitwise {
             to_string_impl += ", separator: std::string_view ) -> std::string = { \n"
                               "    ret : std::string = \"(\";\n"
-                              "    sep : std::string = ();\n"
+                              "    sep : std::string = [];\n"
                               "    if this == none { return \"(none)\"; }\n";
         }
         else {
@@ -2345,7 +2348,7 @@ flag_enum: (inout t: meta::type_declaration) =
 
 union: (inout t : meta::type_declaration)
 = {
-    alternatives : std::vector<value_member_info> = ();
+    alternatives : std::vector<value_member_info> = [];
 
     //  1. Gather: All the user-written members, and find/compute the max size
 
@@ -2371,14 +2374,14 @@ union: (inout t : meta::type_declaration)
                 );
 
         //  Adding local variable 'e' to work around a Clang warning
-        e: value_member_info = ( mo.name() as std::string, mo.type(), value as std::string );
+        e: value_member_info = [ mo.name() as std::string, mo.type(), value as std::string ];
         alternatives.push_back( e );
 
         mo.mark_for_removal_from_enclosing_type();
         _ = mo;
     }
 
-    discriminator_type: std::string = ();
+    discriminator_type: std::string = [];
     if alternatives.ssize() < std::numeric_limits<i8>::max() {
         discriminator_type = "i8";
     }
@@ -2412,7 +2415,7 @@ union: (inout t : meta::type_declaration)
             storage += "alignof((e.type)$), ";
         }
 
-        storage += " )> = ();\n";
+        storage += " )> = [];\n";
         t.add_member( storage );
     }
 
@@ -2477,7 +2480,7 @@ union: (inout t : meta::type_declaration)
         value_set += "    }\n";
 
         t.add_member( "    operator=: (out this, that) = {\n"
-                      "        _storage = ();\n"
+                      "        _storage = [];\n"
                       "        _discriminator = -1;\n"
                       + value_set
                     );
@@ -2554,7 +2557,7 @@ singleton: (inout t: meta::type_declaration) =
 
     t.add_member( "    private operator=: (out this) = { }\n" );
     t.add_member( "    instance: () -> forward (t.name())$ = {\n"
-                  "        static _instance: (t.name())$ = ();"
+                  "        static _instance: (t.name())$ = [];"
                   "        return _instance;\n"
                   "    }\n" );
 }
@@ -2625,8 +2628,8 @@ noisy: (t: meta::type_declaration) =
 python_param_names_and_types: (mf: meta::function_declaration)
     -> 
     (
-    names: std::string = (),
-    types: std::string = ()
+    names: std::string = [],
+    types: std::string = []
     ) 
 = {
     for mf.get_parameters()
@@ -2646,7 +2649,7 @@ python_param_names_and_types: (mf: meta::function_declaration)
 
 python: (inout t: meta::type_declaration) =
 {
-    bind: std::string = ();
+    bind: std::string = [];
     bind += "PYBIND11_MODULE((t.name())$lib, m) {\n";
     bind += "    pybind11::class_<(t.name())$>(m, \"(t.name())$\")\n";
 
@@ -2689,7 +2692,7 @@ python: (inout t: meta::type_declaration) =
 //
 javascript: (inout t: meta::type_declaration) =
 {
-    bind: std::string = ();
+    bind: std::string = [];
     bind += "using namespace emscripten;\n";
     bind += "EMSCRIPTEN_BINDINGS((t.name())$_module) {\n";
     bind += "    class_<(t.name())$>(\"(t.name())$\")\n";
@@ -4294,8 +4297,8 @@ autodiff_declaration_stack_item: @copy_constructible type = {
     public full_name:   std::string;  // namespace + type name
     public decl: meta::type_or_namespace_declaration;
 
-    public diff_request: std::vector<meta::declaration> = ();
-    public diff_done:    std::vector<meta::declaration> = ();
+    public diff_request: std::vector<meta::declaration> = [];
+    public diff_done:    std::vector<meta::declaration> = [];
 
     public declared_variables_stack: std::vector<std::vector<autodiff_declared_variable>> = (1);
 
@@ -4304,7 +4307,7 @@ autodiff_declaration_stack_item: @copy_constructible type = {
         decl      = decl_;
     }
 
-    lookup_declaration: (this, decl_name: std::string) -> (r: std::vector<meta::declaration> = ()) = {
+    lookup_declaration: (this, decl_name: std::string) -> (r: std::vector<meta::declaration> = []) = {
         for decl.get_members() do (cur) {
             if cur.has_name() && decl_name  == cur.name() {
                 r.push_back(cur);
@@ -4314,7 +4317,7 @@ autodiff_declaration_stack_item: @copy_constructible type = {
         }
     }
 
-    lookup_variable_declaration: (this, decl_name: std::string) -> (found: bool = false, r: autodiff_declared_variable = ()) = {
+    lookup_variable_declaration: (this, decl_name: std::string) -> (found: bool = false, r: autodiff_declared_variable = []) = {
         //  Note: Not using "for std::ranges::views::reverse(...)" because
         //  that does not work correctly in Clang 12 + older libstdc++
         (copy cur_context := declared_variables_stack.rbegin())
@@ -4344,7 +4347,7 @@ autodiff_context: type = {
     //   _ad1_: First derivative argument value
     //   _a2_ : Second argument value
     //   _ad2_: Second derivative argument value
-    public special_funcs : std::vector<autodiff_special_func> = (
+    public special_funcs : std::vector<autodiff_special_func> = [
         autodiff_special_func("sin", 1, /* is_member = */ false,
             "sin(_a1_)",
             "cos(_a1_) * _ad1_",
@@ -4382,7 +4385,7 @@ autodiff_context: type = {
             "_o_.push_back(_a1_);",
             "_od_.push_back(_ad1_);",
             "TODO")
-    );
+    ];
 
     public  fwd_suffix : std::string = "_d";
     public  rws_suffix : std::string = "_b";
@@ -4393,8 +4396,8 @@ autodiff_context: type = {
     public fwd_ad_type: std::string = "double";
     public rws_ad_type: std::string = "double";
 
-    public declaration_map  : std::map<std::string, std::vector<meta::declaration>> = ();
-    public declaration_stack: std::vector<autodiff_declaration_stack_item> = ();
+    public declaration_map  : std::map<std::string, std::vector<meta::declaration>> = [];
+    public declaration_stack: std::vector<autodiff_declaration_stack_item> = [];
 
     operator=:(out this) = {}
     operator=:(out this, order_: int, reverse_: bool) = {
@@ -4532,7 +4535,7 @@ autodiff_context: type = {
         return  passing_style::inout;
     }
 
-    lookup_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::declaration> = ()) = {
+    lookup_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::declaration> = []) = {
         //  Note: Not using "for std::ranges::views::reverse(...)" because
         //  that does not work correctly in Clang 12 + older libstdc++
         (copy cur := declaration_stack.rbegin())
@@ -4581,7 +4584,7 @@ autodiff_context: type = {
         return autodiff_declared_variable();
     }
 
-    lookup_function_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::function_declaration> = ()) = {
+    lookup_function_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::function_declaration> = []) = {
         r_all := lookup_declaration(decl_name);
 
         for r_all do (cur) {
@@ -4591,7 +4594,7 @@ autodiff_context: type = {
         }
     }
 
-    lookup_member_function_declaration: (inout this, obj_type: meta::type_declaration, decl_name: std::string) -> (r : std::vector<meta::function_declaration> = ()) = {
+    lookup_member_function_declaration: (inout this, obj_type: meta::type_declaration, decl_name: std::string) -> (r : std::vector<meta::function_declaration> = []) = {
         for obj_type.get_members() do (cur) {
             if cur.is_function() && cur.has_name() && decl_name  == cur.name() {
                 r.push_back(cur.as_function());
@@ -4601,7 +4604,7 @@ autodiff_context: type = {
         }
     }
 
-    lookup_type_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::type_declaration> = ()) = {
+    lookup_type_declaration: (inout this, decl_name: std::string) -> (r : std::vector<meta::type_declaration> = []) = {
         r_all := lookup_declaration(decl_name);
 
         for r_all do (cur) {
@@ -4612,7 +4615,7 @@ autodiff_context: type = {
     }
 
     lookup_special_function_handling: (this, func_name: std::string, n_args: int, is_member: bool) -> (m: bool, code_primal: std::string, code_fwd: std::string, code_rws: std::string) = {
-        lookup : autodiff_special_func = (func_name, n_args, is_member);
+        lookup : autodiff_special_func = [func_name, n_args, is_member];
 
         m = false;
         code_primal = "";
@@ -4706,7 +4709,7 @@ autodiff_context: type = {
         assert(!declaration_stack.empty());
 
         top := declaration_stack.back()&;
-        ad: autodiff_declaration_handler = (this&, top*.decl);
+        ad: autodiff_declaration_handler = [this&, top*.decl];
 
         for top*.diff_request do (cur) {
             if !is_in_list(cur, top*.diff_done) {
@@ -4780,7 +4783,7 @@ autodiff_diff_code: type = {
 // }
 
 autodiff_activity_check: type = {
-    this: simple_traverser = ();
+    this: simple_traverser = [];
 
     public ctx   : *autodiff_context;
     public active: bool              = false;
@@ -4896,7 +4899,7 @@ autodiff_handler_base: type = {
 }
 
 autodiff_expression_handler: type = {
-    this: simple_traverser = ();
+    this: simple_traverser = [];
     this: autodiff_handler_base;
 
     base: type == simple_traverser;
@@ -4974,7 +4977,7 @@ autodiff_expression_handler: type = {
     }
 
     handle_expression_list: (inout this, list: meta::expression_list) -> std::vector<primal_fwd_rws_name> = {
-        args : std::vector<primal_fwd_rws_name> = ();
+        args : std::vector<primal_fwd_rws_name> = [];
         for list.get_expressions() do (expr) {
             args.push_back(handle_expression_term(expr));
         }
@@ -4995,10 +4998,10 @@ autodiff_expression_handler: type = {
             }
 
             if decl.is_active {
-                return (primal, fwd, rws, true);
+                return [primal, fwd, rws, true];
             }
             else {
-                return (primal, "", "", false);
+                return [primal, "", "", false];
             }
 
         }
@@ -5006,14 +5009,14 @@ autodiff_expression_handler: type = {
             exprs := term..as_expression_list()..get_expressions();
             if exprs.ssize() != 1 {
                 term.error("Can not handle multiple expressions. (term.to_string())");
-                return ("error", "", "", false);
+                return ["error", "", "", false];
             }
             expr := exprs[0];
             bin_expr := expr..as_assignment_expression();
 
             if bin_expr.terms_size() != 0 {
                 term.error("Can not handle assign expr inside of expression. (expr.to_string())$");
-                return ("error", "", "", false);
+                return ["error", "", "", false];
             }
 
             return handle_expression_term(bin_expr.get_terms().front().get_term());
@@ -5033,12 +5036,12 @@ autodiff_expression_handler: type = {
                 ad.gen_declaration(t, "double"); // TODO: get type of expression
                 append(ad);
 
-                r : primal_fwd_rws_name = (t, t + ctx*.fwd_suffix, t + ctx*.rws_suffix, true); // TODO: Check why on return (t, t + ctx*.fwd_suffix) the primal is initialized empty. Probably because of the move(t)
+                r : primal_fwd_rws_name = [t, t + ctx*.fwd_suffix, t + ctx*.rws_suffix, true]; // TODO: Check why on return (t, t + ctx*.fwd_suffix) the primal is initialized empty. Probably because of the move(t)
                 _ = t;
                 return r;
             }
             else {
-                return (expr.to_string(), "", "", false);
+                return [expr.to_string(), "", "", false];
             }
         }
     }
@@ -5070,7 +5073,7 @@ autodiff_expression_handler: type = {
         object_d       : std::string = "";
         object_b       : std::string = "";
         function_name : std::string = "";
-        args          : std::vector<primal_fwd_rws_name> = ();
+        args          : std::vector<primal_fwd_rws_name> = [];
 
         primary := postfix.get_primary_expression();
 
@@ -5152,7 +5155,7 @@ autodiff_expression_handler: type = {
         }
 
         if has_return {
-            functions : std::vector<meta::function_declaration> = ();
+            functions : std::vector<meta::function_declaration> = [];
             if !object.empty() {
                 obj_decl := ctx*.lookup_variable_declaration(object);
                 obj_decl_types := ctx*.lookup_type_declaration(obj_decl.decl);
@@ -5516,9 +5519,9 @@ autodiff_expression_handler: type = {
         }
         else if primary.is_expression_list() {
             if primary.as_expression_list().is_empty() {
-                primal_expr = "()";
-                fwd_expr    = "()";
-                rws_expr    = "()";   // TODO: Check for reverse
+                primal_expr = "[]";
+                fwd_expr    = "[]";
+                rws_expr    = "[]";   // TODO: Check for reverse
             }
             else {
                 primary.error("AD: Do not know how to handle non empty expression list inside of primary_expression: (primary.to_string())$");
@@ -5526,8 +5529,8 @@ autodiff_expression_handler: type = {
         }
         else if primary.is_literal() {
             primal_expr = primary.to_string();
-            fwd_expr    = "()";
-            rws_expr    = "()";  // TODO: Check for reverse
+            fwd_expr    = "[]";
+            rws_expr    = "[]";  // TODO: Check for reverse
         }
         else if primary.is_declaration() {
             primary.error("AD: Do not know how to handle declaration inside of primary_expression: (primary.to_string())$");
@@ -5539,15 +5542,15 @@ autodiff_expression_handler: type = {
 }
 
 autodiff_stmt_handler: type = {
-    this: simple_traverser      = ();
+    this: simple_traverser      = [];
     this: autodiff_handler_base;
 
     base: type == simple_traverser;
 
     mf: meta::function_declaration;
 
-    last_params: std::vector<meta::parameter_declaration> = ();
-    overwritten: std::vector<std::string> = ();
+    last_params: std::vector<meta::parameter_declaration> = [];
+    overwritten: std::vector<std::string> = [];
 
     overwrite_push_pop: bool = false;
 
@@ -5640,13 +5643,13 @@ autodiff_stmt_handler: type = {
 
                 prim_init = " = " + ad.primal_expr;
                 fwd_init  = " = " + ad.fwd_expr;
-                rws_init  = " = ()"; // TODO: Proper initialization.
+                rws_init  = " = []"; // TODO: Proper initialization.
 
-                if ad.rws_expr != "()" {
+                if ad.rws_expr != "[]" {
                     diff.add_reverse_backprop(ad.prepare_backprop(ad.rws_expr, lhs));
                 }
 
-                if type == "_" && ad.fwd_expr == "()" {
+                if type == "_" && ad.fwd_expr == "[]" {
                     // Special handling for auto initialization from a literal.
                     fwd_init = " = " + ctx*.get_fwd_ad_type("double") + "()";
                 }
@@ -5688,8 +5691,8 @@ autodiff_stmt_handler: type = {
 
 
     traverse: (override inout this, stmt: meta::compound_statement) = {
-        ad         : autodiff_stmt_handler = (ctx, mf);
-        ad_push_pop: autodiff_stmt_handler = (ctx, mf);
+        ad         : autodiff_stmt_handler = [ctx, mf];
+        ad_push_pop: autodiff_stmt_handler = [ctx, mf];
         ad_push_pop.overwrite_push_pop = true;
 
         diff.add_forward("{\n");
@@ -6009,7 +6012,7 @@ autodiff_stmt_handler: type = {
 }
 
 autodiff_declaration_handler: type = {
-    this: simple_traverser      = ();
+    this: simple_traverser      = [];
     this: autodiff_handler_base;
 
     base: type == simple_traverser;
@@ -6122,10 +6125,10 @@ autodiff_declaration_handler: type = {
                 }
             }
             else {
-                diff.add_forward("r: (f.get_unnamed_return_type())$ = (), r(ctx*.fwd_suffix)$: (ctx*.get_fwd_ad_type(f.get_unnamed_return_type()))$ = (), ");
-                diff.add_reverse_primal("r: (f.get_unnamed_return_type())$ = (), ");
+                diff.add_forward("r: (f.get_unnamed_return_type())$ = [], r(ctx*.fwd_suffix)$: (ctx*.get_fwd_ad_type(f.get_unnamed_return_type()))$ = [], ");
+                diff.add_reverse_primal("r: (f.get_unnamed_return_type())$ = [], ");
                 if ctx*.is_taylor() {
-                    diff.add_reverse_primal("r(ctx*.fwd_suffix)$: (ctx*.get_fwd_ad_type(f.get_unnamed_return_type()))$ = (), ");
+                    diff.add_reverse_primal("r(ctx*.fwd_suffix)$: (ctx*.get_fwd_ad_type(f.get_unnamed_return_type()))$ = [], ");
                 }
             }
         }
@@ -6159,7 +6162,7 @@ autodiff_declaration_handler: type = {
         }
 
 
-        ad_impl : autodiff_stmt_handler = (ctx*&, f);
+        ad_impl : autodiff_stmt_handler = [ctx*&, f];
 
 
         for f.get_compound_body().get_statements() do (stmt)
@@ -6217,7 +6220,7 @@ autodiff_declaration_handler: type = {
 
     traverse: (override inout this, t: meta::type_declaration) = {
         ctx*.push_stack(t);
-        ad: autodiff_declaration_handler = (ctx, t);
+        ad: autodiff_declaration_handler = [ctx, t];
         ad.is_type_context = true;
 
         for t.get_members()
@@ -6297,28 +6300,28 @@ autodiff: (inout t: meta::type_declaration) =
         std::cout << "AD: Warning - reverse mode differentiation is very experimental\n";
     }
 
-    ad_ctx: autodiff_context = (order, reverse);
+    ad_ctx: autodiff_context = [order, reverse];
     ad_ctx.fwd_suffix = suffix;
     ad_ctx.rws_suffix = rws_suffix;
 
     if t.parent_is_nonglobal_namespace() {
         p := t.get_parent().as_nonglobal_namespace();
         ad_ctx.create_namespace_stack(p);
-        ad: autodiff_declaration_handler = (ad_ctx&, p);
+        ad: autodiff_declaration_handler = [ad_ctx&, p];
         ad.pre_traverse(t);
 
     }
     else if t.parent_is_type() {
         p := t.get_parent().as_type();
         ad_ctx.create_namespace_stack(p);
-        ad: autodiff_declaration_handler = (ad_ctx&, p);
+        ad: autodiff_declaration_handler = [ad_ctx&, p];
         ad.pre_traverse(t);
     }
     else {
         // TODO: Remove when global namespace is available.
         // Traverse without parent context
         ad_ctx.push_stack(t);
-        ad: autodiff_declaration_handler = (ad_ctx&, t);
+        ad: autodiff_declaration_handler = [ad_ctx&, t];
 
         for t.get_members()
         do  (m)
@@ -6497,7 +6500,7 @@ regex_token_list: @polymorphic_base type =
     reverse: (override this) -> token_ptr = {
         s : int = cpp2::unchecked_narrow<int>(tokens..size());
 
-        reverse_vec: token_vec = ();
+        reverse_vec: token_vec = [];
         reverse_vec..resize(s);
 
         i: int = 0;
@@ -6517,13 +6520,13 @@ regex_token_list: @polymorphic_base type =
 //
 parse_context_group_state: @struct<noforward> type = 
 {    
-    cur_match_list:        token_vec = ();         // Current list of matchers.
-    alternate_match_lists: token_vec = ();         // List of alternate matcher lists. E.g. ab|cd|xy.
-    modifiers :            expression_flags = ();  // Current modifiers for the group/regular expression.
+    cur_match_list:        token_vec = [];         // Current list of matchers.
+    alternate_match_lists: token_vec = [];         // List of alternate matcher lists. E.g. ab|cd|xy.
+    modifiers :            expression_flags = [];  // Current modifiers for the group/regular expression.
 
     //  Start a new alternative.
     next_alternative: (inout this) = {
-        new_list: token_vec = ();
+        new_list: token_vec = [];
         std::swap(new_list, cur_match_list);
         post_process_list(new_list);
         _ = alternate_match_lists..insert(alternate_match_lists..end(), shared.new<regex_token_list>(new_list));
@@ -6627,11 +6630,11 @@ parse_context: type =
 
     public is_start_match: bool = false;  // If the regex contains \G at the beginning.
 
-    cur_group_state:        parse_context_group_state = ();
-    cur_branch_reset_state: parse_context_branch_reset_state = ();
+    cur_group_state:        parse_context_group_state = [];
+    cur_branch_reset_state: parse_context_branch_reset_state = [];
 
     
-    public named_groups:  std::map<std::string, int> = ();
+    public named_groups:  std::map<std::string, int> = [];
 
     error_out: error_func; // TODO: Declaring std::function<void(std::string)> fails for cpp2.
     has_error: bool      = false;
@@ -6648,7 +6651,7 @@ parse_context: type =
     //  Returned group state needs to be stored and provided in `end_group`.
     start_group: (inout this) -> parse_context_group_state = 
     {
-        old_state: parse_context_group_state = ();
+        old_state: parse_context_group_state = [];
         old_state..swap(cur_group_state);
         cur_group_state.modifiers = old_state.modifiers;
 
@@ -6676,7 +6679,7 @@ parse_context: type =
 
     branch_reset_new_state: (inout this) -> parse_context_branch_reset_state = 
     {
-        old_state: parse_context_branch_reset_state = ();
+        old_state: parse_context_branch_reset_state = [];
         std::swap(old_state, cur_branch_reset_state);
 
         cur_branch_reset_state..set_active_reset(old_state.cur_group);
@@ -6950,7 +6953,7 @@ parse_context: type =
     }
 
     parse_until: (inout this, term: char) -> bool = {
-        cur_token: token_ptr = ();
+        cur_token: token_ptr = [];
 
         while valid() next _ = next()
         {
@@ -6991,7 +6994,7 @@ parse_context: type =
     parse: (inout this, modifiers: std::string) -> bool = 
     {
 
-        flags : expression_flags = ();
+        flags : expression_flags = [];
         if !parser_group_modifiers(modifiers, flags) { return false; }
         set_modifiers(flags);
 
@@ -7268,7 +7271,7 @@ alternative_token_gen: @polymorphic_base type =
         functions: std::string = "";
 
         for alternatives do (cur) {
-            groups: std::set<int> = ();
+            groups: std::set<int> = [];
             cur*..add_groups(groups);
 
             functions += ", " + ctx..generate_func(cur);
@@ -7303,7 +7306,7 @@ alternative_token_gen: @polymorphic_base type =
     reverse: (override this) -> token_ptr = {
         s : int = cpp2::unchecked_narrow<int>(alternatives..size());
 
-        reverse_vec: token_vec = ();
+        reverse_vec: token_vec = [];
         reverse_vec..resize(s);
 
         i: int = 0;
@@ -7322,7 +7325,7 @@ any_token: @polymorphic_base type =
     this: regex_token_check = (".");
 
     operator=:(out this, single_line: bool) = {
-        regex_token_check = (".", "any_token_matcher<char, (single_line)$>");
+        regex_token_check = [".", "any_token_matcher<char, (single_line)$>"];
     }
 
     parse: (inout ctx: parse_context) -> token_ptr = {
@@ -7481,7 +7484,7 @@ char_token: @polymorphic_base type =
 //
 class_token: @polymorphic_base type = 
 {
-    this            : regex_token = ();
+    this            : regex_token = [];
 
     negate          : bool;
     case_insensitive: bool;
@@ -7502,10 +7505,10 @@ class_token: @polymorphic_base type =
 
         start_pos := ctx..get_pos();
 
-        supported_classes: std::vector<std::string> = ("alnum", "alpha", "ascii", "blank", "cntrl", "digits", "graph",
-                                                       "lower", "print", "punct", "space", "upper", "word", "xdigit");
+        supported_classes: std::vector<std::string> = ["alnum", "alpha", "ascii", "blank", "cntrl", "digits", "graph",
+                                                       "lower", "print", "punct", "space", "upper", "word", "xdigit"];
 
-        classes: std::vector<std::string> = ();
+        classes: std::vector<std::string> = [];
 
         //  First step: parse until the end bracket and push single chars, ranges or groups on the class stack.
         is_negate := false;
@@ -7705,7 +7708,7 @@ global_group_reset_token_parse: (inout ctx: parse_context) -> token_ptr =
 //
 group_ref_token: @polymorphic_base type = 
 {
-    this            : regex_token = ();
+    this            : regex_token = [];
 
     id              : int;
     case_insensitive: bool;
@@ -7842,7 +7845,7 @@ group_ref_token: @polymorphic_base type =
 //
 group_token: @polymorphic_base type = 
 {
-    this: regex_token = ();
+    this: regex_token = [];
 
     number:       int       = -1;
     reverse_eval: bool      = false;
@@ -7930,7 +7933,7 @@ group_token: @polymorphic_base type =
 
                 //  Pop token and add a list. This fixes comments between a token and a range
                 if ctx..has_token() {
-                    list : token_vec = ();
+                    list : token_vec = [];
                     list..push_back(ctx..pop_token());
                     list..push_back(shared.new<regex_token_empty>("(?#(comment_str)$)"));
 
@@ -7952,7 +7955,7 @@ group_token: @polymorphic_base type =
                 ctx..branch_reset_restore_state(old_branch_state);
                 inner_ := ctx..end_group(old_parser_state);
 
-                list: token_vec = (shared.new<regex_token_empty>("(?|"), inner_, shared.new<regex_token_empty>(")"));
+                list: token_vec = [shared.new<regex_token_empty>("(?|"), inner_, shared.new<regex_token_empty>(")")];
                 return shared.new<regex_token_list>(list);
             }
             else if ctx..current() == '=' || ctx..current() == '!' 
@@ -8423,7 +8426,7 @@ range_token: @polymorphic_base type =
     generate_code: (override this, inout ctx: generation_context) = 
     {
         inner_name := ctx..generate_func(inner_token);
-        groups: std::set<int> = ();
+        groups: std::set<int> = [];
         inner_token*..add_groups(groups);
         reset_name := ctx..generate_reset(groups);
 
@@ -8441,7 +8444,7 @@ range_token: @polymorphic_base type =
 //
 special_range_token: @polymorphic_base type = 
 {
-    this : range_token = ();
+    this : range_token = [];
 
     parse: (inout ctx: parse_context) -> token_ptr = 
     {
@@ -8545,7 +8548,7 @@ regex_generator: <Error_out> type =
         // Extract modifiers and adapt regex.
         extract_modifiers();
 
-        parse_ctx: parse_context = (regex, error_out);
+        parse_ctx: parse_context = [regex, error_out];
         if !parse_ctx..parse(modifier) {
             return "";
         }
@@ -8553,7 +8556,7 @@ regex_generator: <Error_out> type =
         source += "{\n";
         source += "  context: <Iter> type == cpp2::regex::match_context<CharT, Iter, (parse_ctx..get_cur_group())$>;";
 
-        gen_ctx: generation_context = ();
+        gen_ctx: generation_context = [];
         source += gen_ctx..run(parse_ctx..get_as_token());
         source += "  entry: <Iter> (cur: Iter, inout ctx: context<Iter>) -> cpp2::regex::match_return<Iter> = {\n";
         source += "    ctx..set_group_start(0, cur);\n";
@@ -8593,7 +8596,7 @@ regex_generator: <Error_out> type =
 
 generate_regex: <Err> (regex: std::string_view, err: Err) -> std::string = 
 {
-    parser: regex_generator<Err> = (regex, err);
+    parser: regex_generator<Err> = [regex, err];
     r := parser..parse();
     _ = parser;
     return r;
@@ -8606,7 +8609,7 @@ regex_gen: (inout t: meta::type_declaration) =
     has_default := false;
     exact_name  := "regex";
     prefix      := "regex_";
-    expressions : std::map<std::string, std::string> = ();
+    expressions : std::map<std::string, std::string> = [];
 
     for t.get_member_objects() do (inout m)
     {
@@ -8648,7 +8651,7 @@ regex_gen: (inout t: meta::type_declaration) =
 
         if !regular_expression..empty() {
             t.add_member("public (expr.first)$_matcher: <CharT> type = (regular_expression)$");
-            t.add_member("public (expr.first)$: cpp2::regex::regular_expression<char, (expr.first)$_matcher<char>> = ();\n");
+            t.add_member("public (expr.first)$: cpp2::regex::regular_expression<char, (expr.first)$_matcher<char>> = [];\n");
         }
     }
 
@@ -8694,7 +8697,7 @@ result: (inout t: meta::type_declaration) =
     };
 
     t.aggregate();
-    args: std::string = ();
+    args: std::string = [];
     for t.get_member_objects() do (m)
     {
         ty := m.type();
@@ -8709,7 +8712,7 @@ result: (inout t: meta::type_declaration) =
             args += m.name();
         }
     }
-    t.add_member( "as: <U: type> (this) -> (t.name())$<U> == ((args)$);" );
+    t.add_member( "as: <U: type> (this) -> (t.name())$<U> == [(args)$];" );
 
     if !runtime.empty() {
         t.add_member( "_law: <U: type, Store: type> type == (runtime.front())$<U, Store>;" );
@@ -8760,10 +8763,10 @@ law: (inout t: meta::type_declaration) =
 
     t.add_template_parameter( "_store: type = cpp2::damp_law::dense" );
 
-    getters: std::string = ();
-    params : std::string = ();
-    checks : std::string = ();
-    stores : std::string = ();
+    getters: std::string = [];
+    params : std::string = [];
+    checks : std::string = [];
+    stores : std::string = [];
 
     (copy i := 0)
     for gains next i++ do (g)
@@ -8849,7 +8852,7 @@ apply_metafunctions: (
         name := meta*.to_string();
         name = name.substr(0, name.find('<'));
 
-        args: std::vector<std::string> = ();
+        args: std::vector<std::string> = [];
         for meta*.template_arguments()
         do  (arg)
             args.push_back( arg.to_string() );

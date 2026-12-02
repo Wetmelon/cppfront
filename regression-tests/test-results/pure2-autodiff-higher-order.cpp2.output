@@ -216,7 +216,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
     ) -> (out r: double, ) = 
     {
-        i: int = ();
+        i: int = [];
         r = x + y;
         i = 2;
         _ = i;
@@ -239,7 +239,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
     ) -> (out r: double, ) = 
     {
-        t: double = ();
+        t: double = [];
         t = x + y;
         r = t;
         return;
@@ -292,7 +292,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
     ) -> (out r: double, ) = 
     {
-        v: std::vector<double> = ();
+        v: std::vector<double> = [];
         v.push_back(x);
         v.push_back(y);
         r = 0.0;
@@ -309,7 +309,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
     ) -> (out r: double, ) = 
     {
-        t: type_outer = ();
+        t: type_outer = [];
         t.a = x;
         r = t.a + y;
         return;
@@ -320,7 +320,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
     ) -> (out r: double, ) = 
     {
-        t: type_outer = ();
+        t: type_outer = [];
         t.a = x;
         r = t.add(y);
         return;
@@ -670,8 +670,8 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
         in y: double, 
         in y_d: cpp2::taylor<double, 6>, 
     ) -> (
-            out r: double = (), 
-            out r_d: cpp2::taylor<double, 6> = (), 
+            out r: double = [], 
+            out r_d: cpp2::taylor<double, 6> = [], 
         ) = 
     {
         r_d = x_d + y_d;
@@ -706,7 +706,7 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
             out r_d: cpp2::taylor<double, 6> = 0.0, 
         ) = 
     {
-        i: int = ();
+        i: int = [];
         r_d = x_d + y_d;
         r = x + y;
         i = 2;
@@ -743,8 +743,8 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
             out r_d: cpp2::taylor<double, 6> = 0.0, 
         ) = 
     {
-        t_d: cpp2::taylor<double, 6> = ();
-        t: double = ();
+        t_d: cpp2::taylor<double, 6> = [];
+        t: double = [];
         t_d = x_d + y_d;
         t = x + y;
         r_d = t_d;
@@ -826,13 +826,13 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
             out r_d: cpp2::taylor<double, 6> = 0.0, 
         ) = 
     {
-        v_d: std::vector<cpp2::taylor<double, 6>> = ();
-        v: std::vector<double> = ();
+        v_d: std::vector<cpp2::taylor<double, 6>> = [];
+        v: std::vector<double> = [];
         v_d.push_back(x_d);
         v.push_back(x);
         v_d.push_back(y_d);
         v.push_back(y);
-        r_d = ();
+        r_d = [];
         r = 0.0;
         (copy t_d_iter: _ = v_d.begin(), )
         for v
@@ -858,8 +858,8 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
             out r_d: cpp2::taylor<double, 6> = 0.0, 
         ) = 
     {
-        t_d: type_outer_d = ();
-        t: type_outer = ();
+        t_d: type_outer_d = [];
+        t: type_outer = [];
         t_d.a_d = x_d;
         t.a = x;
         temp_1_d: cpp2::taylor<double, 6> = t_d.a_d;
@@ -879,8 +879,8 @@ ad_test:/* @autodiff<"order=6"> @print */ type =
             out r_d: cpp2::taylor<double, 6> = 0.0, 
         ) = 
     {
-        t_d: type_outer_d = ();
-        t: type_outer = ();
+        t_d: type_outer_d = [];
+        t: type_outer = [];
         t_d.a_d = x_d;
         t.a = x;
         temp_1: _ = t.add_d(t_d, y, y_d);

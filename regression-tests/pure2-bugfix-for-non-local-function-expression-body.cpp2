@@ -26,6 +26,6 @@ t: type = {
 
 main: () = {
     static_assert(n::x == 1.0 && n::y == 2 && n::z == 4 && t::k == 6);
-    a: t = ();
+    a: t = [];
     std::cout << n::x << " " << a.m << "\n";
 }

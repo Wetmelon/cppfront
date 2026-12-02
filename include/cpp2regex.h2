@@ -35,8 +35,8 @@ bview  : <CharT> type == std::basic_string_view<CharT>;
 //
 match_group: @struct<noforward> <Iter> type = 
 {
-    start: Iter = ();
-    end: Iter = ();
+    start: Iter = [];
+    end: Iter = [];
 
     matched: bool = false;
 }
@@ -46,7 +46,7 @@ match_group: @struct<noforward> <Iter> type =
 match_return: @struct<noforward> <Iter> type = 
 {
     matched: bool = false;
-    pos: Iter = ();
+    pos: Iter = [];
 }
 
 //  Modifiable state during matching.
@@ -56,7 +56,7 @@ match_context: <CharT, Iter, max_groups: int> type =
     public  begin : Iter;
     public  end   : Iter;
 
-    private groups: std::array<match_group<Iter>, max_groups> = ();
+    private groups: std::array<match_group<Iter>, max_groups> = [];
 
     operator=: (out this, begin_: Iter, end_: Iter) = {
         begin = begin_;
@@ -278,7 +278,7 @@ named_class_entry: <CharT, Name: string_util::fixed_string, Inner> type =
 
 negated_class_entry: <CharT, Inner> type = 
 {
-    this    : Inner      = ();
+    this    : Inner      = [];
     includes: (c: CharT) = !Inner::includes(c);
 }
 
@@ -520,7 +520,7 @@ group_ref_token_matcher: <CharT, group: int, case_insensitive: bool, reverse: bo
     while
         group_pos != group_end
         && cur != ctx.end
-    next (group_pos += group_inc, cur++)
+    next group_pos += group_inc
     {
         if constexpr case_insensitive {
             if string_util::safe_tolower(group_pos*) != string_util::safe_tolower(cur*) {
@@ -532,6 +532,7 @@ group_ref_token_matcher: <CharT, group: int, case_insensitive: bool, reverse: bo
                 return false;
             }
         }
+        cur++;
     }
 
     if group_pos == group_end {
@@ -751,7 +752,7 @@ range_token_matcher: <CharT, min_count: int, max_count: int, kind: int> type =
 //
 word_boundary_token_matcher: <CharT, negate: bool> (inout cur, inout ctx) -> bool = 
 {
-    words : word_class<CharT> = ();
+    words : word_class<CharT> = [];
     is_match := false;
     if cur == ctx.begin { // Iteration start
         if cur != ctx.end { // No empty string
@@ -800,7 +801,7 @@ regular_expression: <CharT, matcher> type =
 
         operator=:(out this, begin: Iter, end: Iter) = {
             matched = false;
-            ctx = (begin, end);
+            ctx = [begin, end];
             pos = 0;
         }
 
@@ -863,7 +864,7 @@ regular_expression: <CharT, matcher> type =
     match: (in this, str: bview<CharT>, start, length) = match(get_iter(str, start), get_iter(str, start + length));
     match: <Iter> (in this, start: Iter, end: Iter) -> search_return<Iter> = 
     {
-        ctx: context<Iter> = (start, end);
+        ctx: context<Iter> = [start, end];
 
         r := matcher::entry(start, ctx);
         return search_return<Iter>(r.matched && r.pos == end, ctx, r.pos);
@@ -874,7 +875,7 @@ regular_expression: <CharT, matcher> type =
     search: (in this, str: bview<CharT>, start, length) = search(get_iter(str, start), get_iter(str, start + length));
     search: <Iter> (in this, start: Iter, end: Iter) -> search_return<Iter> =
     {
-        ctx: context<Iter> = (start, end);
+        ctx: context<Iter> = [start, end];
         r := search_with_context(ctx, start);
         return search_return<Iter>(r.matched, ctx, r.pos);
     }

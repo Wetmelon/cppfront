@@ -1,0 +1,39 @@
+//  A list is written in brackets and lowers to a braced-init-list;
+//  parentheses only group (see pure2-bracket-lists-paren-error.cpp2)
+
+count: (v: std::vector<int>) -> int = unchecked_narrow<int>(v.ssize());
+
+point: @struct type = { x: int = 0; y: int = 0; }
+
+//  A return and a default argument
+origin_plus: (dx: int) -> point = [dx, 1];
+sum: (v: std::vector<int> = [1, 2, 3]) -> int = {
+    s := 0;
+    for v do (e) { s += e; }
+    return s;
+}
+
+main: () = {
+    //  One element and none: [x] is a list of one, [] an empty list,
+    //  (x) only a grouping
+    one: std::vector<int> = [7];
+    none: std::vector<int> = [];
+    std::cout << count(one) << count(none) << count([4]) << count([]) << (2 + 3) << "\n";
+
+    //  Constructor arguments and a list are different things in Cpp1, and
+    //  each has one spelling: a call T(a, b), or a list [a, b]
+    args := std::vector<int>(3, 1);
+    list: std::vector<int> = [3, 1];
+    std::cout << count(args) << count(list) << "\n";
+
+    //  Nested lists, with one-element rows and columns
+    column: std::vector<std::vector<int>> = [[0], [200]];
+    row: std::vector<std::vector<int>> = [[1, 0]];
+    std::cout << column.size() << column[1][0] << row.size() << row[0].size() << "\n";
+
+    //  An unnamed object, a range, a return and a default argument
+    p := :point = [3, 4];
+    std::cout << p.x + p.y << origin_plus(5).x << sum() << sum([10]) << "\n";
+    for [1, 2, 3] do (e) { std::cout << e; }
+    std::cout << "\n";
+}

@@ -86,11 +86,11 @@ requires ((std::is_convertible_v<CPP2_TYPEOF(xs), int> && ...))  { return { 0, (
     std::cout << design(a, {cpp2::move(q), 2.0}) << " " << design(a, {{{1.0, 0.0}, {0.0, 3.0}}, 0.5}) << "\n";
 
     //  A single (x) is a grouping; grouping parens around a list are looked
-    //  through; an empty () is a value-initialized argument; and a default
+    //  through; an empty [] is a value-initialized argument; and a default
     //  argument is braced too
     std::cout << size_of({1, 2, 3}) << size_of({4, 5}) << size_of({}) << twice(((3))) << size_of() << "\n";
 
-    //  Elements: an empty () is {}, and a list holding a fold is still a list
+    //  Elements: an empty [] is {}, and a list holding a fold is still a list
     std::vector<std::vector<int>> v {{}, {1, 2}}; 
     std::cout << CPP2_UFCS(size)(v) << CPP2_UFCS(size)(CPP2_ASSERT_IN_BOUNDS_LITERAL(v, 0)) << CPP2_UFCS(size)(CPP2_ASSERT_IN_BOUNDS_LITERAL(v, 1)) << CPP2_ASSERT_IN_BOUNDS_LITERAL(pairs(), 1).first << CPP2_ASSERT_IN_BOUNDS_LITERAL(with_fold(1, 2), 1) << "\n";
 

@@ -27,7 +27,7 @@ point: type = {
     operator=: (out this) == { }
     operator=: (implicit out this, v: int) == { x = v; y = v + 1; }
     sum: (this) -> int == x + y;
-    origin: point == ();
+    origin: point == [];
 
     inner: type = {
         twice: (v: int) -> int == 2 * v;
@@ -43,7 +43,7 @@ pair: @struct type = {
     a: int;
     b: int;
 }
-q: pair == (1, 2);
+q: pair == [1, 2];
 
 main: () = {
     static_assert(n::x == 2.0 && n::y == 42);

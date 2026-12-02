@@ -22,7 +22,7 @@ main: () = {
 
 test: <T> () = {
     //  should be default constructible
-    a: T = ();
+    a: T = [];
 
     //  widget should be comparable
     b: T = 2;

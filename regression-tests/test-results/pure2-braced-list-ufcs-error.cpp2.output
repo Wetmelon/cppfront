@@ -1,3 +1,3 @@
 pure2-braced-list-ufcs-error.cpp2...
-pure2-braced-list-ufcs-error.cpp2(3,17): error: a list argument is a braced-init-list, which the UFCS call to 'push_back' can't forward - use '..push_back' to call the member function, call 'push_back' with the object as its first argument, or give the list its type with ':T = (...)'
+pure2-braced-list-ufcs-error.cpp2(3,17): error: a list argument is a braced-init-list, which the UFCS call to 'push_back' can't forward - use '..push_back' to call the member function, call 'push_back' with the object as its first argument, or give the list its type with ':T = [...]'
 

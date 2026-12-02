@@ -20,7 +20,7 @@ A : type = {
 
 main : () = {
 
-    a : A  = ();
+    a : A  = [];
 
     t1 := a();
     std::cout << t1.x << " , " << t1.y << "\n";

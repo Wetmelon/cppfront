@@ -9,7 +9,7 @@ input_limits: @option<kind::input_limits> <T: type> type = {
 }
 main: () = {
     static_assert(std::is_same_v<input_limits<double>::option_kind, kind::input_limits>);
-    l: input_limits<double> == (-2.0, 2.0);
+    l: input_limits<double> == [-2.0, 2.0];
     static_assert(l.upper == 2.0);
     std::cout << l.lower << " " << l.upper << "\n";
 }

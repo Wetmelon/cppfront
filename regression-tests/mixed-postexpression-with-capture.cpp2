@@ -11,7 +11,7 @@ main: () -> int = {
     std::cout << make_strings().a + make_strings().b + "\n";
 }
 
-vec: std::vector<int> = ();
+vec: std::vector<int> = [];
 
 insert_at: (where: int, val: int)
     pre ( 0 <= where && where <= vec.ssize() )

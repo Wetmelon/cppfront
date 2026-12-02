@@ -23,7 +23,7 @@ myclass : type = {
 }
 
 main: () = {
-    x: myclass = ();
+    x: myclass = [];
     x.print();
 
     std::cout << "-----\n";

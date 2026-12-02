@@ -15,6 +15,6 @@ main: (args) = {
 
     _: std::chrono::duration<i32> = 0;
     (copy _: std::chrono::duration<i32> = 0) { }
-    _: std::in_place_t = ();
-    (copy _: std::in_place_t = ()) { }
+    _: std::in_place_t = [];
+    (copy _: std::in_place_t = []) { }
 }

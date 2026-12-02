@@ -10,6 +10,6 @@ mystruct: @struct @hashable type = {
 }
 
 main: () = {
-    x: mystruct = (2, "three", 4u);
+    x: mystruct = [2, "three", 4u];
     std::cout << x.hash();
 }

@@ -156,7 +156,7 @@ issue_847_2: (forward v) = {
 issue_847_3: (copy x: int) = { for (x) do (_) { } }
 
 issue_850: () = {
-    v: std::vector = ( 1, 2, 3, 4, 5 );
+    v: std::vector = [ 1, 2, 3, 4, 5 ];
 
     //  Definite last use of v => move-capture v into f's closure
     f := :() -> forward_ref _ = { return v$; };
@@ -368,7 +368,7 @@ issue_869_0: @value type = {
 issue_869_1: @union type = {
   i: issue_869_0;
 }
-issue_869_2: () -> (res: issue_869_1 = ()) = { res.set_i(new<int>(0)); }
+issue_869_2: () -> (res: issue_869_1 = []) = { res.set_i(new<int>(0)); }
 
 issue_884: () = {
   _ = :() = {
@@ -787,7 +787,7 @@ issue_962: (s: ::std::string) = {
 
 draw: () = {
   pos := 0;
-  vertex: std::move_only_function<(_:int)->int> = ();
+  vertex: std::move_only_function<(_:int)->int> = [];
   _ = (pos).vertex();
 }
 
@@ -848,22 +848,22 @@ my_string: @struct type = {
   size: std::size_t = string.size();
 }
 
-no_pessimizing_move: () -> (ret: std::unique_ptr<int> = ()) = { }
+no_pessimizing_move: () -> (ret: std::unique_ptr<int> = []) = { }
 
 deferred_non_copyable_0: () = {
   p: std::unique_ptr<int>;
-  p = ();
+  p = [];
   f_copy(move p);
 }
 
 deferred_non_copyable_1: () -> _ = {
   p: std::unique_ptr<int>;
-  p = ();
+  p = [];
   return (move p);
 }
 
 deferred_non_copyable_2: () -> (p: std::unique_ptr<int>) = {
-  p = ();
+  p = [];
 }
 
 loops: () = {

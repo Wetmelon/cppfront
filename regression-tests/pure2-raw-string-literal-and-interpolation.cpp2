@@ -1,6 +1,6 @@
 main: () -> int = {
     i := 42;
-    m : std::map<std::string, int> = ();
+    m : std::map<std::string, int> = [];
     m["one"] = 1;
     m["two"] = 2;
 

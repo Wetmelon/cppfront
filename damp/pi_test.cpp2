@@ -1,8 +1,8 @@
 #include "pi.h"
 
 // Design at compile time, deploy as float: Damp's ladder in Cpp2, and Damp's spelling of the deploy.
-kRes: _ == damp2::pi(:damp2::FOPDT<double> = (2.0, 1.0, 0.1), 0.01, 0.2, :damp2::Interval<double> = (-1.0, 1.0));
-law: damp::Law<kRes, float> = ();
+kRes: _ == damp2::pi(:damp2::FOPDT<double> = [2.0, 1.0, 0.1], 0.01, 0.2, :damp2::Interval<double> = [-1.0, 1.0]);
+law: damp::Law<kRes, float> = [];
 
 main: () -> int = {
     static_assert(kRes.success);
@@ -18,8 +18,8 @@ main: () -> int = {
 
     // Its gains in members, as constants of the type, or dense: the same ticks.
     static_assert(:() -> bool == {
-        a: damp::Law<kRes, float> = ();
-        b: damp::Law<kRes, float>::Constant = ();
+        a: damp::Law<kRes, float> = [];
+        b: damp::Law<kRes, float>::Constant = [];
         d: damp::Law<kRes, float>::Dense = kRes.as<float>();
         same := true;
         y: float = 0;
@@ -40,7 +40,7 @@ main: () -> int = {
         u := law.step(1.0f, y);
         y += 0.01f * (2.0f * u - y);
     }
-    std::printf("y after 2 s: %.3f, limits refused: %d\n", y as double, !law.set_limits(:damp2::Interval<float> = (1.0f, -1.0f)));
+    std::printf("y after 2 s: %.3f, limits refused: %d\n", y as double, !law.set_limits(:damp2::Interval<float> = [1.0f, -1.0f]));
     return 0;
 }
 

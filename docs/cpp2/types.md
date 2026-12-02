@@ -55,7 +55,7 @@ mytype: type = {
 
 ## <a id="this-inheritance"></a> `#!cpp this` — Inheritance
 
-Base types are written as members named `#!cpp this`. For example, just as a type could write a data member as `#!cpp data: string = "xyzzy";`, which is pronounced "`data` is a `string` defined as having the default value `#!cpp "xyzzy"`, a base type is written as `#!cpp this: Shape = (default, values);`, which is pronounced "`#!cpp this` is a `Shape` defined as having these default values."
+Base types are written as members named `#!cpp this`. For example, just as a type could write a data member as `#!cpp data: string = "xyzzy";`, which is pronounced "`data` is a `string` defined as having the default value `#!cpp "xyzzy"`, a base type is written as `#!cpp this: Shape = [default, values];`, which is pronounced "`#!cpp this` is a `Shape` defined as having these default values."
 
 > Cpp2 syntax has no separate base list or separate member initializer list.
 
@@ -247,8 +247,8 @@ For example:
 
 ``` cpp title="Writing the <=> operator" hl_lines="5-7 13"
 item: type = {
-    x: i32         = ();
-    y: std::string = ();
+    x: i32         = [];
+    y: std::string = [];
 
     operator<=>: (this, that) -> std::strong_ordering;
         //  memberwise by default: first compares x <=> that.x,

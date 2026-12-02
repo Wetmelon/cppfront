@@ -20,7 +20,7 @@ main: () -> int = {
     fun("std::string(\"text\")", std::string("text"));
     fun("\"text\"", "text");
     fun("std::string_view(\"text\")", std::string_view("text"));
-    fun(":std::vector = ('t','e','x','t','\\0')", :std::vector = ('t','e','x','t','\0'));
+    fun(":std::vector = ('t','e','x','t','\\0')", :std::vector = ['t','e','x','t','\0']);
 }
 
 WithOp : type = {

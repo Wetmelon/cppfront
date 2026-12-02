@@ -273,7 +273,7 @@ test: (v: std::vector<std::string>) =
 }
 
 main: () = {
-    vec: std::vector<std::string> = ("Beholder", "Grue", "Nonesuch", "Wumpus");
+    vec: std::vector<std::string> = ["Beholder", "Grue", "Nonesuch", "Wumpus"];
     test( vec );
 }
 //  Prints:
@@ -307,7 +307,7 @@ For example:
 ``` cpp title="Capture in an unnamed function expression (aka lambda)" hl_lines="7 8 13-18"
 main: () = {
     s := "-ish\n";
-    vec: std::vector = (1, 2, 3, 5, 8, 13 );
+    vec: std::vector = [1, 2, 3, 5, 8, 13 ];
 
     std::ranges::for_each(
         vec,

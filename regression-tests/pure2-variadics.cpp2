@@ -1,7 +1,7 @@
 
 //  Type pack expansion
 x: <Ts...: type> type = {
-    tup: std::tuple<Ts...> = ();
+    tup: std::tuple<Ts...> = [];
 
     func: () = {}
 }
@@ -42,7 +42,7 @@ make:     <T, Args...> (forward args...: Args) = :T = args...;
 
 main: ()
 = {
-    _: x<int, long, std::string> = ();
+    _: x<int, long, std::string> = [];
 
     std::cout << std::string("xyzzy", 3) << "\n";
     std::cout << make_string("plugh", :u8=3) << "\n";

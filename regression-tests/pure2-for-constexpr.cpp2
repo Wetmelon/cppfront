@@ -55,7 +55,7 @@ jumps: () -> int == {
         if constexpr i % 2 == 0 {
             continue outer;
         }
-        for (4, 5) do (x) {
+        for [4, 5] do (x) {
             if x == i {
                 break outer;
             }
@@ -69,7 +69,7 @@ jumps: () -> int == {
 sizes: () -> std::size_t == {
     total: std::size_t = 0;
     for constexpr 1 ..< N do (i) {
-        arr: std::array<int, i> = ();
+        arr: std::array<int, i> = [];
         total += arr.size();
     }
     return total;
@@ -122,23 +122,23 @@ doubled: (copy a: std::array<int, 3>) -> std::array<int, 3> == {
 }
 
 main: () = {
-    static_assert( dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)) == 10.0 );
-    static_assert( triangle((1.0, 2.0, 3.0, 4.0)) == 47.0 );
+    static_assert( dot([1.0, 2.0, 3.0, 4.0], [1.0, 1.0, 1.0, 1.0]) == 10.0 );
+    static_assert( triangle([1.0, 2.0, 3.0, 4.0]) == 47.0 );
     static_assert( bounds() == 13 );
     static_assert( jumps() == 404 );
     static_assert( sizes() == 6 );
     static_assert( count_integers(1, 2.5, 'x', 4u) == 3 );
     static_assert( first_negative(1, 2.0, -3, 4) == 2 );
     static_assert( first_negative() == 0 );
-    static_assert( std::get<2>(doubled((1, 2, 3))) == 6 );
+    static_assert( std::get<2>(doubled([1, 2, 3])) == 6 );
 
-    std::cout << "dot:      (dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)))$\n";
-    std::cout << "triangle: (triangle((1.0, 2.0, 3.0, 4.0)))$\n";
+    std::cout << "dot:      (dot([1.0, 2.0, 3.0, 4.0], [1.0, 1.0, 1.0, 1.0]))$\n";
+    std::cout << "triangle: (triangle([1.0, 2.0, 3.0, 4.0]))$\n";
     std::cout << "bounds:   (bounds())$\n";
     std::cout << "jumps:    (jumps())$\n";
     std::cout << "sizes:    (sizes())$\n";
 
-    c: counter = ();
+    c: counter = [];
     c.add();
     std::cout << "counter:  (c.get())$\n";
 
@@ -147,9 +147,9 @@ main: () = {
     std::cout << "\n";
 
     std::cout << "tuple:   ";
-    describe((1, 2.5, "three"));
+    describe([1, 2.5, "three"]);
     std::cout << "\n";
 
     std::cout << "pack:     (count_integers(1, 2.5, 'x', 4u))$ (first_negative(1, 2.0, -3, 4))$\n";
-    std::cout << "array:    (std::get<1>(doubled((1, 2, 3))))$\n";
+    std::cout << "array:    (std::get<1>(doubled([1, 2, 3])))$\n";
 }

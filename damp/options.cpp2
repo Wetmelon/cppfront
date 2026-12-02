@@ -30,7 +30,7 @@ RateLimit: @option<damp::design::kind::InputRateLimits> <T: type> type = {
 }
 
 main: () -> int = {
-    lim: damp::design::InputLimits<1, double> = ();
+    lim: damp::design::InputLimits<1, double> = [];
     static_assert(option_count<damp::design::kind::InputLimits, decltype(lim), int> == 1);
     static_assert(count_of_kind<damp::design::kind::InputLimits>(lim, 3) == 1);
     static_assert(damp::design::OptionOf<RateLimit<double>, damp::design::kind::InputRateLimits>);

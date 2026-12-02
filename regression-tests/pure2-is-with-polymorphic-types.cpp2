@@ -28,7 +28,7 @@ fun: (v, name) = {
 
 main: () = {
 
-    vc : VC = ();
+    vc : VC = [];
     p0 : *VA<0> = vc&;
     p1 : *VA<1> = vc&;
 

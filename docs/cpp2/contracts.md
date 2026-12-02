@@ -62,10 +62,10 @@ You can create new contract groups just by creating new objects that have a `.re
 For example, here are some ways to use contract groups of type [`cpp2::contract_group`](#violation-handlers), which is a convenient group type:
 
 ``` cpp title="Using contract groups" hl_lines="1 4 6 10-12"
-group_a: cpp2::contract_group = ();          // a global group
+group_a: cpp2::contract_group = [];          // a global group
 
 func: () = {
-    group_b: cpp2::contract_group = ();      // a local group
+    group_b: cpp2::contract_group = [];      // a local group
 
     group_c := new<cpp2::contract_group>();  // a dynamically allocated group
 

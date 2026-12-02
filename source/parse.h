@@ -785,6 +785,7 @@ struct expression_list_node
     token const* close_paren = {};
     bool inside_initializer  = false;
     bool default_initializer = false;
+    bool is_list             = false;   // written [a, b]: a braced-init-list
 
     struct term {
         passing_style                    pass = {};
@@ -820,6 +821,10 @@ struct expression_list_node
         }
         return ret;
     }
+
+    //  A fold over Cpp1's comma, ( f(x), ... )
+    auto is_comma_fold() const
+        -> bool;
 
     auto get_expressions() const
         -> std::vector<term> const&
@@ -999,6 +1004,19 @@ auto expression_node::is_empty_expression_list() const
         expr_list
         && expr_list->is_empty()
         ;
+}
+
+
+auto expression_list_node::is_comma_fold() const
+    -> bool
+{
+    return
+        std::ssize(expressions) > 1
+        && std::any_of(
+            expressions.begin(),
+            expressions.end(),
+            [](auto const& x) { return x.expr->is_id_expression() && x.expr->is_fold_expression(); }
+        );
 }
 
 
@@ -6954,8 +6972,14 @@ private:
     //G     id-expression
     //G     literal
     //G     '(' expression-list ','? ')'
+    //G     '[' expression-list? ','? ']'
     //G     unnamed-declaration
     //G
+    //  A list is written in brackets, [a, b], [a] or [], and lowers to a
+    //  braced-init-list. Parentheses only group one expression, or hold a
+    //  fold-expression: a parenthesized list or an empty () is an error that
+    //  says to write the brackets, so each has one spelling.
+    //
     auto primary_expression()
         -> std::unique_ptr<primary_expression_node>
     {
@@ -6977,9 +7001,9 @@ private:
             return n;
         }
 
-        if (curr().type() == lexeme::LeftParen
-            //  If in the future (not now) we decide to allow braced-expressions
-            //      || curr().type() == lexeme::LeftBrace
+        if (
+            curr().type() == lexeme::LeftParen
+            || curr().type() == lexeme::LeftBracket
             )
         {
             //  Remember current position, because we may need to backtrack
@@ -6990,24 +7014,43 @@ private:
             );
             auto open_paren = &curr();
             auto close = close_paren_type(open_paren->type());
-            auto close_text = [&] () -> std::string { if (close == lexeme::RightParen) { return ")"; } return "}"; }();
             next();
 
-            auto expr_list = expression_list(open_paren, lexeme::RightParen, inside_initializer);
+            auto expr_list = expression_list(open_paren, close, inside_initializer);
             if (!expr_list) {
                 //error("unexpected text - ( is not followed by an expression-list");
                 pos = start_pos;    // backtrack
                 return {};
             }
 
-            if (curr().type() != close_paren_type(open_paren->type())) {
-                //error("unexpected text - expression-list is not terminated by " + close_text);
+            if (curr().type() != close) {
                 pos = start_pos;    // backtrack
                 return {};
             }
 
             expr_list->close_paren = &curr();
             next();
+
+            expr_list->is_list = open_paren->type() == lexeme::LeftBracket;
+            if (
+                !expr_list->is_list
+                && !expr_list->is_comma_fold()
+                && std::ssize(expr_list->expressions) != 1
+                )
+            {
+                auto msg = expr_list->is_empty()
+                    ? "an empty list is written [] - parentheses only group an expression"
+                    : "a list is written in brackets, [a, b] - parentheses only group one expression";
+                //  Once, though a backtracking parse may read this list again
+                if (std::none_of(
+                    errors.begin(),
+                    errors.end(),
+                    [&](auto const& e) { return e.where == open_paren->position() && e.msg == msg; }
+                    ))
+                {
+                    error(msg, false, open_paren->position());
+                }
+            }
 
             if (
                    curr().type() != lexeme::Semicolon

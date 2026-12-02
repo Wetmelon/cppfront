@@ -138,7 +138,7 @@ n: namespace
         //  points is an object of type std::vector<point_type>,
         //  defined as having an empty default value
         //  (type-scope objects are private by default)
-        points: std::vector<point_type> = ();
+        points: std::vector<point_type> = [];
 
         //  draw is a function taking 'this' and 'canvas' parameters
         //  and returning bool, defined as the following body
@@ -230,8 +230,8 @@ imap : <T> type == std::map<i32, T>;
 
 main: () = {
     //  The next two lines declare two objects with identical type
-    map1: std::map<i32, std::string> = ();
-    map2: imap<std::string> = ();
+    map1: std::map<i32, std::string> = [];
+    map2: imap<std::string> = [];
 
     //  Assertion they are the same type, using the same_as concept
     static_assert( std::same_as< decltype(map1), decltype(map2) > );
@@ -249,7 +249,7 @@ square: (i: i32) -> _ == i * i;
 
 main: () = {
     //  It can be used at compile time, with compile time values
-    ints: std::array<i32, square(4)> = ();
+    ints: std::array<i32, square(4)> = [];
 
     //  Assertion that the size is the square of 4
     static_assert( ints.size() == 16 );
@@ -275,7 +275,7 @@ An object alias is written the same way as an [object](objects.md), but using `=
 BufferSize: i32 == 1'000'000;
 
 main: () = {
-    buf: std::array<std::byte, BufferSize> = ();
+    buf: std::array<std::byte, BufferSize> = [];
     static_assert( buf.size() == BufferSize );
 }
 ```

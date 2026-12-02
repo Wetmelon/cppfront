@@ -96,7 +96,7 @@ main: () -> int = {
     split(42, out tens, out ones);
     check(failures, tens == 4 && ones == 2, "out parameters");
 
-    c: counter = ();
+    c: counter = [];
     c.bump(2);
     c.bump(3);
     p: *int = c.n&;

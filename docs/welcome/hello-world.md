@@ -19,7 +19,7 @@ But let's add a little more, just to show a few things:
 
 ``` cpp title="hello.cpp2 — slightly more interesting"
 main: () = {
-    words: std::vector = ( "Alice", "Bob" );
+    words: std::vector = [ "Alice", "Bob" ];
     hello( words[0] );
     hello( words[1] );
 }

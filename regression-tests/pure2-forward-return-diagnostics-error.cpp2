@@ -56,5 +56,5 @@ t: type = {
     public x : int = 42;
 }
 
-g: t = ();
+g: t = [];
 ptr_g: *t = g&;

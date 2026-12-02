@@ -6,7 +6,7 @@ A: type = {
 }
 
 B: type = {
-  this: A = ();
+  this: A = [];
   public d: double = 0.0;
 }
 
@@ -16,7 +16,7 @@ func_const: (a: A) -> void  = { std::cout << "Call A const: (a.i)$" << std::endl
 func_const: (b: B) -> void  = { std::cout << "Call B const: (b.d)$" << std::endl; }
 
 test_const_foo: () = {
-	s: A =();
+	s: A =[];
   sC: *const A = s&;
   s.const_foo();
   sC*.const_foo();
@@ -27,14 +27,14 @@ test_const_foo: () = {
 }
 
 test_mut_foo: () = {
-	s: A =();
+	s: A =[];
   s.mut_foo();
 	(s as A).mut_foo();
   _ = s;
 }
 
 test_up: () = {
-  b: B = ();
+  b: B = [];
   bC: *const B = b&;
 
   func_const(b);
@@ -53,7 +53,7 @@ test_up: () = {
 }
 
 test_down: () = {
-  b: B = ();
+  b: B = [];
   bC: *const B = b&;
   a: *A = (b as A)&;
   aC: *const  A = (b as A)&;

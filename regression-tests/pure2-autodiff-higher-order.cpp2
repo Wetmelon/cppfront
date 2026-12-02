@@ -117,7 +117,7 @@ ad_test: @autodiff<"order=6"> @print type = {
     }
 
     intermediate_passive_var: (x: double, y: double) -> (r: double) = {
-      i: int = (); // TODO: Handle as passive when type information on call side is available.
+      i: int = []; // TODO: Handle as passive when type information on call side is available.
       r = x + y;
       i = 2;
 
@@ -132,7 +132,7 @@ ad_test: @autodiff<"order=6"> @print type = {
     }
 
     intermediate_default_init: (x: double, y: double) -> (r: double) = {
-      t: double = ();
+      t: double = [];
       t = x + y;
 
       r = t;
@@ -166,7 +166,7 @@ ad_test: @autodiff<"order=6"> @print type = {
     }
 
     for_loop: (x: double, y: double) -> (r: double) = {
-      v: std::vector<double> = ();
+      v: std::vector<double> = [];
 
       v.push_back(x);
       v.push_back(y);
@@ -180,14 +180,14 @@ ad_test: @autodiff<"order=6"> @print type = {
     }
 
     type_outer_use: (x: double, y: double) -> (r: double) = {
-      t : type_outer = ();
+      t : type_outer = [];
       t.a = x;
 
       r = t.a + y;
     }
 
     type_outer_call: (x: double, y: double) -> (r: double) = {
-      t : type_outer = ();
+      t : type_outer = [];
       t.a = x;
 
       r = t.add(y);

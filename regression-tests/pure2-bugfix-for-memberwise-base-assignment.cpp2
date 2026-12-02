@@ -5,7 +5,7 @@ Base: type = {
 }
 
 Derived: type = {
-  this: Base            = ();
+  this: Base            = [];
   operator=: (out this) = { }
   operator=: (out this, that)   = { }
   operator=: (inout this, move that) = { }

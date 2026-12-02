@@ -8,14 +8,14 @@ expand: namespace = {
 // A gain known at compile time, with exact zeros
 rows: std::size_t == 2;
 cols: std::size_t == 4;
-K: damp::Matrix<rows, cols, double> == (
-    (1.5, 0.0, -2.0, 0.0),
-    (0.0, 0.25, 0.0, 3.0)
-);
+K: damp::Matrix<rows, cols, double> == [
+    [1.5, 0.0, -2.0, 0.0],
+    [0.0, 0.25, 0.0, 3.0]
+];
 
 // K x as masked_row_times does: one term per nonzero entry of K, and no code for a zero
 masked_times: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double> == {
-    y: damp::ColVec<rows, double> = ();
+    y: damp::ColVec<rows, double> = [];
     for constexpr 0 ..< rows do (r) {
         for constexpr 0 ..< cols do (c) {
             if constexpr K(r, c) != 0.0 {
@@ -27,7 +27,7 @@ masked_times: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double> == {
 }
 
 masked_times_loops: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double> == {
-    y: damp::ColVec<rows, double> = ();
+    y: damp::ColVec<rows, double> = [];
     for 0 ..< rows do (r) {
         for 0 ..< cols do (c) {
             y(r) += K(r, c) * x(c);
@@ -41,7 +41,7 @@ masked_times_loops: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double
 // inner loop's bounds depend on the outer loop's value.
 times_factor_in_place: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inout S: damp::Matrix<N, N, T>) == {
     for constexpr 0 ..< N do (j) {
-        column: damp::ColVec<N, T> = ();
+        column: damp::ColVec<N, T> = [];
         for constexpr 0 ..< N do (i) {
             for constexpr j ..< N do (k) {
                 column(i) += A(i, k) * S(k, j);
@@ -55,7 +55,7 @@ times_factor_in_place: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inou
 
 times_factor_loops: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inout S: damp::Matrix<N, N, T>) == {
     for 0 ..< N do (j) {
-        column: damp::ColVec<N, T> = ();
+        column: damp::ColVec<N, T> = [];
         for 0 ..< N do (i) {
             for j ..< N do (k) {
                 column(i) += A(i, k) * S(k, j);
@@ -67,11 +67,11 @@ times_factor_loops: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inout S
     }
 }
 
-A: damp::Matrix<3, 3, double> == (
-    (1.0, 0.5, 0.0),
-    (-0.25, 1.0, 0.125),
-    (0.0, 2.0, 1.0)
-);
+A: damp::Matrix<3, 3, double> == [
+    [1.0, 0.5, 0.0],
+    [-0.25, 1.0, 0.125],
+    [0.0, 2.0, 1.0]
+];
 
 times_factor: (S0: damp::Matrix<3, 3, double>, expanded: bool) -> damp::Matrix<3, 3, double> == {
     S := S0;
@@ -84,13 +84,13 @@ times_factor: (S0: damp::Matrix<3, 3, double>, expanded: bool) -> damp::Matrix<3
     return S;
 }
 
-S0: damp::Matrix<3, 3, double> == (
-    (2.0, 0.0, 0.0),
-    (0.5, 1.5, 0.0),
-    (-1.0, 0.25, 0.75)
-);
+S0: damp::Matrix<3, 3, double> == [
+    [2.0, 0.0, 0.0],
+    [0.5, 1.5, 0.0],
+    [-1.0, 0.25, 0.75]
+];
 
-x0: damp::ColVec<cols, double> == (1.0, -2.0, 0.5, 4.0);
+x0: damp::ColVec<cols, double> == [1.0, -2.0, 0.5, 4.0];
 
 }
 

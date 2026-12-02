@@ -1,7 +1,7 @@
 
 main: () -> int
 = {
-    words: std::vector<std::string> = ( "decorated", "hello", "world" );
+    words: std::vector<std::string> = [ "decorated", "hello", "world" ];
 
     first: *std::string = words.front()&;
     last : *std::string = words.back()&;
