@@ -83,12 +83,54 @@ counter: type = {
     get: (this) -> int = count;
 }
 
+//  Over a tuple-like value or a function parameter pack, the parameter
+//  is each element in turn, of that element's own type
+describe: (t: std::tuple<int, double, std::string>) = {
+    for constexpr t do (e) {
+        if constexpr std::is_same_v<std::remove_cvref_t<decltype(e)>, std::string> {
+            std::cout << " \"" << e << "\"";
+        }
+        else {
+            std::cout << " " << e;
+        }
+    }
+}
+
+count_integers: (args...: _) -> int == {
+    n := 0;
+    for constexpr args do (a) {
+        if constexpr std::is_integral_v<std::remove_cvref_t<decltype(a)>> {
+            n++;
+        }
+    }
+    return n;
+}
+
+first_negative: (args...: _) -> int == {
+    i := 0;
+    for constexpr args next i++ do (a) {
+        if a < 0 {
+            break;
+        }
+    }
+    return i;
+}
+
+doubled: (copy a: std::array<int, 3>) -> std::array<int, 3> == {
+    for constexpr a do (inout e) e *= 2;
+    return a;
+}
+
 main: () = {
     static_assert( dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)) == 10.0 );
     static_assert( triangle((1.0, 2.0, 3.0, 4.0)) == 47.0 );
     static_assert( bounds() == 13 );
     static_assert( jumps() == 404 );
     static_assert( sizes() == 6 );
+    static_assert( count_integers(1, 2.5, 'x', 4u) == 3 );
+    static_assert( first_negative(1, 2.0, -3, 4) == 2 );
+    static_assert( first_negative() == 0 );
+    static_assert( std::get<2>(doubled((1, 2, 3))) == 6 );
 
     std::cout << "dot:      (dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)))$\n";
     std::cout << "triangle: (triangle((1.0, 2.0, 3.0, 4.0)))$\n";
@@ -103,4 +145,11 @@ main: () = {
     std::cout << "values:  ";
     for constexpr 0 ..< 5 do (i) std::cout << " " << i;
     std::cout << "\n";
+
+    std::cout << "tuple:   ";
+    describe((1, 2.5, "three"));
+    std::cout << "\n";
+
+    std::cout << "pack:     (count_integers(1, 2.5, 'x', 4u))$ (first_negative(1, 2.0, -3, 4))$\n";
+    std::cout << "array:    (std::get<1>(doubled((1, 2, 3))))$\n";
 }

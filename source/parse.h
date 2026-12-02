@@ -2425,6 +2425,27 @@ struct iteration_statement_node
         return is_for() && is_constexpr;
     }
 
+    //  A 'for constexpr' over 'first ..< last' or 'first ..= last', the range's
+    //  postfix-expression, which is then returned -- else over the elements
+    //  of a tuple-like value or a function parameter pack
+    auto get_for_constexpr_integer_range() const
+        -> postfix_expression_node*
+    {
+        if (!is_for_constexpr() || !range) {
+            return {};
+        }
+        auto r = range->expr->get_if_only_a_postfix_expression_node();
+        if (
+            r
+            && !r->ops.empty()
+            && r->ops.back().last_expr
+            )
+        {
+            return r;
+        }
+        return {};
+    }
+
     auto get_for_range() const
         -> expression_node*
     {
@@ -8324,7 +8345,7 @@ private:
     //G     label? 'while' logical-or-expression next-clause? compound-statement
     //G     label? 'do' compound-statement next-clause? 'while' logical-or-expression ';'
     //G     label? 'for' expression next-clause? 'do' unnamed-declaration
-    //G     label? 'for' 'constexpr' postfix-expression next-clause? 'do' unnamed-declaration
+    //G     label? 'for' 'constexpr' expression next-clause? 'do' unnamed-declaration
     //G
     //G label:
     //G     identifier ':'
@@ -8467,21 +8488,6 @@ private:
                 return {};
             }
 
-            //  A 'for constexpr' range is 'first ..< last' or 'first ..= last'
-            //  (the bounds are checked to be constant expressions by Cpp1)
-            if (n->is_constexpr) {
-                auto range = n->range->expr->get_if_only_a_postfix_expression_node();
-                if (
-                    !range
-                    || range->ops.empty()
-                    || !range->ops.back().last_expr
-                    )
-                {
-                    error("a 'for constexpr' range must be 'first ..< last' or 'first ..= last', with constant bounds", false, n->range->position());
-                    return {};
-                }
-            }
-
             if (!handle_optional_next_clause()) { return {}; }
 
             if (
@@ -8512,18 +8518,26 @@ private:
                 return {};
             }
 
-            //  A 'for constexpr' parameter is each value in turn, as a constant
-            if (
-                n->is_constexpr
-                && (
-                    n->parameter->pass != passing_style::in
+            //  A 'for constexpr' parameter is each value in turn: over a
+            //  'first ..< last' or 'first ..= last' range, a constant
+            if (n->is_constexpr) {
+                if (
+                    n->parameter->pass == passing_style::out
                     || n->parameter->declaration->is_variadic
                     || n->parameter->declaration->initializer
                     )
-                )
-            {
-                error("a 'for constexpr' parameter is a constant - it can only be passed 'in' (the default), with no initializer", false, n->parameter->position());
-                return {};
+                {
+                    error("a 'for constexpr' parameter is each value or element in turn - it cannot be 'out', variadic, or initialized", false, n->parameter->position());
+                    return {};
+                }
+                if (
+                    n->get_for_constexpr_integer_range()
+                    && n->parameter->pass != passing_style::in
+                    )
+                {
+                    error("a 'for constexpr' parameter over 'first ..< last' or 'first ..= last' is a constant - it can only be passed 'in' (the default)", false, n->parameter->position());
+                    return {};
+                }
             }
             next();     // eat ')'
 

@@ -2461,6 +2461,7 @@ public:
 
     //-----------------------------------------------------------------------
     //  for constexpr first ..< last do (i) statement
+    //  for constexpr tuple_or_pack do (e) statement
     //
     //  The statement is instantiated once per value in the range, with that
     //  value as a constant: the way such an expansion is written by hand in
@@ -2468,6 +2469,11 @@ public:
     //  integer sequence that calls the body, a lambda with the value as its
     //  template parameter, once per value through a fold. Every lambda is
     //  forced inline, so the expansion is straight-line code.
+    //
+    //  Over the elements of a tuple-like value or of a function parameter
+    //  pack, the body is a generic lambda called once per element, and the
+    //  loop parameter is its ordinary parameter: each element in turn, of
+    //  that element's own type.
     //
     //  A 'break' or 'continue' of this loop returns from the body's lambda,
     //  false to stop or true to go on with the next value, and the fold is
@@ -2487,32 +2493,6 @@ public:
             && n.body
         );
 
-        //  The bounds: 'first' is the range's postfix-expression without
-        //  its final '..<' or '..=' term, which we take off to print it
-        auto range = n.range->expr->get_if_only_a_postfix_expression_node();
-        assert(
-            range
-            && !range->ops.empty()
-            && range->ops.back().last_expr
-        );
-        auto inclusive = range->ops.back().op->type() == lexeme::EllipsisEqual;
-        auto last      = print_to_string(*range->ops.back().last_expr);
-        auto range_op  = std::move(range->ops.back());
-        range->ops.pop_back();
-        auto first     = print_to_string(*range);
-        range->ops.push_back(std::move(range_op));
-
-        //  Parenthesize a bound unless it's a single name or literal
-        auto operand = [](std::string const& s) -> std::string {
-            auto simple = std::all_of(s.begin(), s.end(), [](char c) {
-                return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == ':' || c == '.';
-            });
-            if (simple) {
-                return s;
-            }
-            return "(" + s + ")";
-        };
-
         //  Nested expansions need distinct template parameter names
         auto depth = std::count_if(
             iteration_statements.begin(),
@@ -2520,43 +2500,117 @@ public:
             [](auto const& s) { return s.stmt->is_for_constexpr(); }
         );
         auto suffix   = depth > 0 ? "_" + std::to_string(depth) : std::string{};
-        auto type     = "cpp2_T"    + suffix;
-        auto index    = "cpp2_I"    + suffix;
-        auto body     = "cpp2_body" + suffix;
+        auto type     = "cpp2_T"     + suffix;
+        auto index    = "cpp2_I"     + suffix;
+        auto body     = "cpp2_body"  + suffix;
+        auto elements = "cpp2_range" + suffix;
         auto inlining = std::string{" CPP2_FORCE_INLINE_LAMBDA_CLANG CPP2_FORCE_INLINE_LAMBDA"};
 
-        //  The loop parameter is the body's template parameter, of the
-        //  bounds' common type unless it says otherwise
-        auto const& type_id = *std::get<declaration_node::an_object>(n.parameter->declaration->type);
-        auto param = type_id.is_wildcard() ? type : print_to_string(type_id);
-        if (!n.parameter->declaration->has_name("_")) {
-            auto name = print_to_string(*n.parameter->declaration->identifier);
-            param += " " + name;
+        //  Each kind of range has its own opening, body lambda introducer,
+        //  call of the body per value, and closing
+        auto open        = std::string{};
+        auto lambda      = std::string{};
+        auto before_fold = std::string{};
+        auto call        = std::string{};
+        auto close       = std::string{};
 
-            //  A template parameter's name can't be reused in a nested template
-            for (auto i = iteration_statements.begin(); i != iteration_statements.end() - 1; ++i) {
-                if (
-                    i->stmt->is_for_constexpr()
-                    && i->stmt->parameter->declaration->has_name(name)
-                    )
-                {
-                    errors.emplace_back(
-                        n.parameter->position(),
-                        "a 'for constexpr' parameter cannot have the same name as an enclosing 'for constexpr' loop's parameter ('" + name + "')"
-                    );
-                    return;
+        auto names = current_names.size();
+        auto guard = finally([&]{ current_names.resize(names); });
+
+        if (auto range = n.get_for_constexpr_integer_range())
+        {
+            //  The bounds: 'first' is the range's postfix-expression without
+            //  its final '..<' or '..=' term, which we take off to print it
+            auto inclusive = range->ops.back().op->type() == lexeme::EllipsisEqual;
+            auto last      = print_to_string(*range->ops.back().last_expr);
+            auto range_op  = std::move(range->ops.back());
+            range->ops.pop_back();
+            auto first     = print_to_string(*range);
+            range->ops.push_back(std::move(range_op));
+
+            //  Parenthesize a bound unless it's a single name or literal
+            auto operand = [](std::string const& s) -> std::string {
+                auto simple = std::all_of(s.begin(), s.end(), [](char c) {
+                    return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == ':' || c == '.';
+                });
+                if (simple) {
+                    return s;
+                }
+                return "(" + s + ")";
+            };
+
+            //  The loop parameter is the body's template parameter, of the
+            //  bounds' common type unless it says otherwise
+            auto const& type_id = *std::get<declaration_node::an_object>(n.parameter->declaration->type);
+            auto param = type_id.is_wildcard() ? type : print_to_string(type_id);
+            if (!n.parameter->declaration->has_name("_")) {
+                auto name = print_to_string(*n.parameter->declaration->identifier);
+                param += " " + name;
+
+                //  A template parameter's name can't be reused in a nested template
+                for (auto i = iteration_statements.begin(); i != iteration_statements.end() - 1; ++i) {
+                    if (
+                        i->stmt->is_for_constexpr()
+                        && i->stmt->parameter->declaration->has_name(name)
+                        )
+                    {
+                        errors.emplace_back(
+                            n.parameter->position(),
+                            "a 'for constexpr' parameter cannot have the same name as an enclosing 'for constexpr' loop's parameter ('" + name + "')"
+                        );
+                        return;
+                    }
                 }
             }
+            current_names.push_back(&*n.parameter->declaration);
+
+            auto value = first == "0" ? index : operand(first) + " + " + index;
+            auto count = first == "0" ? operand(last) : operand(last) + " - " + operand(first);
+            if (inclusive) {
+                count += " + 1";
+            }
+
+            open   = "[&]<typename " + type + ", " + type + "... " + index + ">"
+                   + "(std::integer_sequence<" + type + ", " + index + "...>)" + inlining + " { ";
+            lambda = "[&]<" + param + ">()";
+            call   = body + ".template operator()<" + value + ">()";
+            close  = "}(std::make_integer_sequence<std::common_type_t<decltype(" + first + "), decltype(" + last + ")>, " + count + ">{});";
         }
-        current_names.push_back(&*n.parameter->declaration);
-        auto guard = finally([&]{ current_names.pop_back(); });
+        else
+        {
+            //  The loop parameter is the body's parameter, as for any 'for'
+            auto range_text = print_to_string(*n.range);
+            lambda = "[&](" + print_to_string(*n.parameter) + ")";
+
+            auto pack = n.range->get_identifier();
+            auto decl = pack ? sema.get_declaration_of(*pack) : nullptr;
+            if (
+                decl
+                && decl->declaration
+                && decl->declaration->is_variadic
+                )
+            {
+                //  A function parameter pack, which the fold expands
+                open  = "{ ";
+                call  = body + "(" + range_text + ")";
+                close = "}";
+            }
+            else
+            {
+                //  A tuple-like value, bound once and read by get<I>, which
+                //  finds std::get for the standard ones and others by ADL
+                open        = "[&]<std::size_t... " + index + ">(std::index_sequence<" + index + "...>)" + inlining + " { "
+                            + "[[maybe_unused]] auto&& " + elements + " = " + range_text + "; ";
+                before_fold = "using std::get; ";
+                call        = body + "(get<" + index + ">(" + elements + "))";
+                close       = "}(std::make_index_sequence<std::tuple_size_v<std::remove_cvref_t<decltype(" + range_text + ")>>>{});";
+            }
+        }
 
         auto jumps = has_jump_to_loop::in(n);
 
         printer.print_cpp2(
-            "[&]<typename " + type + ", " + type + "... " + index + ">"
-                + "(std::integer_sequence<" + type + ", " + index + "...>)" + inlining + " { "
-                + "[[maybe_unused]] auto const " + body + " = [&]<" + param + ">()" + inlining
+            open + "[[maybe_unused]] auto const " + body + " = " + lambda + inlining
                 + (jumps ? " -> bool " : " -> void "),
             n.position()
         );
@@ -2579,34 +2633,24 @@ public:
             printer.print_cpp2(" }", n.body->position());
         }
 
-        //  The fold, which calls it once per value
-        auto value = first == "0" ? index : operand(first) + " + " + index;
-        auto call  = body + ".template operator()<" + value + ">()";
-        auto fold  = std::string{};
+        //  The fold, which calls it once per value (an && over no values is
+        //  'true', which is cast to void so that it isn't an unused value)
+        auto fold = std::string{};
         if (!n.next_expression) {
             fold = jumps
-                ? "(... && " + call + ")"
+                ? "static_cast<void>((... && " + call + "))"
                 : "(" + call + ", ...)"
                 ;
         }
         else {
             auto next = "static_cast<void>(" + print_to_string(*n.next_expression) + ")";
             fold = jumps
-                ? "(... && (" + call + " && (" + next + ", true)))"
+                ? "static_cast<void>((... && (" + call + " && (" + next + ", true))))"
                 : "((" + call + ", " + next + "), ...)"
                 ;
         }
 
-        auto count = first == "0" ? operand(last) : operand(last) + " - " + operand(first);
-        if (inclusive) {
-            count += " + 1";
-        }
-
-        printer.print_cpp2(
-            "; " + fold + "; }"
-                + "(std::make_integer_sequence<std::common_type_t<decltype(" + first + "), decltype(" + last + ")>, " + count + ">{});",
-            n.position()
-        );
+        printer.print_cpp2("; " + before_fold + fold + "; " + close, n.position());
     }
 
 

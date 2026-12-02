@@ -412,6 +412,21 @@ lower_times: (s: std::array<std::array<double, 3>, 3>, x: std::array<double, 3>)
 
 Each value's statement is lowered to a Cpp1 lambda that has the value as a template parameter and is forced inline, so the loop compiles to straight-line code, the same as the hand-written expansion. The body can read and write the enclosing function's local variables.
 
+**`#!cpp for constexpr elements do (e)`** ***statement***, where `elements` is a tuple-like value (such as a `std::tuple`, `std::pair` or `std::array`: anything with `std::tuple_size` and a `get<I>`) or a function parameter pack, performs the statement once per element, with `e` that element. The elements can be of different types, and each one's statement is compiled for its own type, so `e` isn't a constant but its type is: the statement can test it with `#!cpp if constexpr`. As for any `#!cpp for`, the parameter can be passed using any [parameter kind](#parameters) but `out`. For example:
+
+``` cpp title="Using for constexpr over a pack" hl_lines="3"
+count_integers: (args...: _) -> int == {
+    n := 0;
+    for constexpr args do (a) {     // for each argument, of its own type
+        if constexpr std::is_integral_v<std::remove_cvref_t<decltype(a)>> {
+            n++;
+        }
+    }
+    return n;
+}
+//  count_integers(1, 2.5, 'x', 4u) is 3
+```
+
 `#!cpp break`, `#!cpp continue` and `next` work as for any loop, including by the loop's name: `#!cpp continue` goes on with the next value, `#!cpp break` stops the loop, and `next` runs after each value's statement unless it was stopped by `#!cpp break`. Because each value's statement is its own function in the lowered code, a `#!cpp return` from inside the loop, or a `#!cpp break` or `#!cpp continue` that names a loop outside the `#!cpp for constexpr`, is an error; instead, `#!cpp break` the `#!cpp for constexpr` and do that after it.
 
 

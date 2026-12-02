@@ -13,10 +13,12 @@ OptionOf: <O, Kind> concept = std::is_same_v<damp::design::detail::option_kind_t
 
 option_count: <Kind, Opts...: type> std::size_t == (std::size_t(0) + ... + (OptionOf<Opts, Kind> as std::size_t));
 
-// Damp's the<Kind>: a comma fold over a lambda that captures by reference.
-count_of_kind: <Kind, Opts...: type> (_...: Opts) -> std::size_t == {
+// Damp's the<Kind>: a loop over the pack, expanded at compile time.
+count_of_kind: <Kind, Opts...: type> (opts...: Opts) -> std::size_t == {
     n: std::size_t = 0;
-    (:() = { if constexpr OptionOf<Opts, Kind> { n&$*++; } }(), ...);
+    for constexpr opts do (o) {
+        if constexpr OptionOf<decltype(o), Kind> { n++; }
+    }
     return n;
 }
 
