@@ -50,9 +50,50 @@
     #define CPP2_USE_SOURCE_LOCATION Yes
 #endif
 
+//  If the user requested a freestanding implementation (-freestanding), use
+//  only freestanding headers: the ones this header needs, plus with import
+//  or include of std (incl. via -pure-cpp2) every header that is freestanding
+//  in full. The features that need hosted headers (string interpolation,
+//  'new', 'post', 'main: (args)', 'is'/'as' on std::variant/optional/any/
+//  expected, ...) are then unavailable, and using one is a compile error that
+//  says so. Contract violations go to a handler the program supplies, see
+//  'contract_group' below.
+#if defined(CPP2_FREESTANDING)
+    #if defined(CPP2_IMPORT_STD) || defined(CPP2_INCLUDE_STD)
+        #include <atomic>
+        #include <bit>
+        #include <cfloat>
+        #include <climits>
+        #ifdef __cpp_lib_coroutine
+            #include <coroutine>
+        #endif
+        #include <cstdarg>
+        #include <ratio>
+        #include <tuple>
+    #endif
+    #include <compare>
+    #include <concepts>
+    #include <cstddef>
+    #include <cstdint>
+    #ifndef CPP2_NO_EXCEPTIONS
+        #include <exception>
+    #endif
+    #include <initializer_list>
+    #include <iterator>
+    #include <limits>
+    #include <new>
+    #if defined(CPP2_USE_SOURCE_LOCATION)
+        #include <source_location>
+    #endif
+    #include <type_traits>
+    #ifndef CPP2_NO_RTTI
+        #include <typeinfo>
+    #endif
+    #include <utility>
+
 //  If the user requested making the entire C++ standard library available
 //  via module import (incl. via -pure-cpp2) or header include, do that
-#if defined(CPP2_IMPORT_STD) || defined(CPP2_INCLUDE_STD)
+#elif defined(CPP2_IMPORT_STD) || defined(CPP2_INCLUDE_STD)
 
     //  If C++23 'import std;' was requested but isn't available, fall back
     //  to the 'include std' path
@@ -537,7 +578,9 @@ constexpr auto unchecked_cast( X&& x ) noexcept
 #define CPP2_CONTRACT_MSG   cpp2::message_to_cstr_adapter
 
 inline auto message_to_cstr_adapter( CPP2_MESSAGE_PARAM msg ) -> CPP2_MESSAGE_PARAM { return msg ? msg : ""; }
+#ifndef CPP2_FREESTANDING
 inline auto message_to_cstr_adapter( std::string const& msg ) -> CPP2_MESSAGE_PARAM { return msg.c_str(); }
+#endif
 
 class contract_group {
 public:
@@ -547,14 +590,24 @@ public:
     constexpr auto set_handler(handler h = {}) { reporter = h; }
     constexpr auto is_active  () const -> bool    { return reporter != handler{}; }
 
-    constexpr auto enforce(bool b, CPP2_MESSAGE_PARAM msg = "" CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT)
+    constexpr auto enforce(bool b, CPP2_MESSAGE_PARAM msg = "" CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) const
                                           -> void { if (!b) report_violation(msg CPP2_SOURCE_LOCATION_ARG); }
-    constexpr auto report_violation(CPP2_MESSAGE_PARAM msg = "" CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT)
+    constexpr auto report_violation(CPP2_MESSAGE_PARAM msg = "" CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) const
                                           -> void { if (reporter) reporter(msg CPP2_SOURCE_LOCATION_ARG); }
+
+#ifdef CPP2_FREESTANDING
+    //  The predefined groups are constants in a freestanding program, see below
+    template <typename Group = contract_group>
+    constexpr auto set_handler(handler = {}) const -> void {
+        static_assert(sizeof(Group) == 0, "a predefined contract group's handler cannot be set in a freestanding build (CPP2_FREESTANDING) - the groups are constants that report to the one cpp2::handle_contract_violation the program defines");
+    }
+#endif
+
 private:
     handler reporter;
 };
 
+#ifndef CPP2_FREESTANDING
 [[noreturn]] inline auto report_and_terminate(std::string_view group, CPP2_MESSAGE_PARAM msg = "" CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) noexcept -> void {
     std::cerr
 #ifdef CPP2_USE_SOURCE_LOCATION
@@ -596,12 +649,59 @@ auto inline testing = contract_group(
     }
 );
 
+#else
+//  A freestanding program has no stream to report to, no default way to stop
+//  that suits every target, and no global state to install a handler in at
+//  run time. So here the predefined groups are constants, and each reports to
+//  the one violation handler that the program defines, the way C++26 lets a
+//  program replace ::handle_contract_violation at link time:
+//
+//      auto cpp2::handle_contract_violation(
+//          char const* group, char const* msg CPP2_SOURCE_LOCATION_PARAM
+//      ) -> void { /* log, enter a safe state, reset, ... */ }
+//
+//  There is no default: a program that can violate a check but defines no
+//  handler does not link. The handler decides what a violation does. If it
+//  returns, the program continues after the check; each check below says what
+//  it then does. During constant evaluation the handler is never called: a
+//  violation is a compile error, and a check that holds costs nothing.
+//
+auto handle_contract_violation(char const* group, CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) -> void;
+
+auto inline CPP2_CONSTEXPR cpp2_default = contract_group(
+    [](CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) {
+        handle_contract_violation("Contract",      msg CPP2_SOURCE_LOCATION_ARG);
+    }
+);
+auto inline CPP2_CONSTEXPR bounds_safety = contract_group(
+    [](CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) {
+        handle_contract_violation("Bounds safety", msg CPP2_SOURCE_LOCATION_ARG);
+    }
+);
+auto inline CPP2_CONSTEXPR null_safety = contract_group(
+    [](CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) {
+        handle_contract_violation("Null safety",   msg CPP2_SOURCE_LOCATION_ARG);
+    }
+);
+auto inline CPP2_CONSTEXPR type_safety = contract_group(
+    [](CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) {
+        handle_contract_violation("Type safety",   msg CPP2_SOURCE_LOCATION_ARG);
+    }
+);
+auto inline CPP2_CONSTEXPR testing = contract_group(
+    [](CPP2_MESSAGE_PARAM msg CPP2_SOURCE_LOCATION_PARAM) {
+        handle_contract_violation("Testing",       msg CPP2_SOURCE_LOCATION_ARG);
+    }
+);
+#endif
+
 
 //-----------------------------------------------------------------------
 //
 //  String utilities
 //
 
+#ifndef CPP2_FREESTANDING
 namespace string_util {
 
 //  Break a string_view into a vector of views of simple qidentifier
@@ -802,6 +902,7 @@ inline std::string join(List const& list) {
 }
 
 } // namespace string_util
+#endif
 
 
 //-----------------------------------------------------------------------
@@ -973,9 +1074,17 @@ constexpr auto move(T&& t) -> decltype(auto) {
     return std::move(t);
 }
 
+#ifndef CPP2_FREESTANDING
 constexpr auto max(auto... values) {
     return std::max( { values... } );
 }
+#else
+//  As above, without <algorithm> which is not a freestanding header
+constexpr auto max(auto value, auto... values) {
+    ((value = value < values ? values : value), ...);
+    return value;
+}
+#endif
 
 template <class T, class... Ts>
 constexpr auto is_any = std::disjunction_v<std::is_same<T, Ts>...>;
@@ -1003,6 +1112,7 @@ inline auto hash_combine(size_t& seed, size_t v) -> void
 }
 
 
+#ifndef CPP2_FREESTANDING
 //-----------------------------------------------------------------------
 //
 //  A type_find_if for iterating over types in parameter packs
@@ -1061,6 +1171,7 @@ constexpr auto variant_contains_type(std::variant<Ts...>)
         return std::false_type{};
     }
 }
+#endif
 
 template <typename C, typename X>
 using constness_like_t =
@@ -1113,6 +1224,11 @@ template <class T> struct dependent_false : std::false_type {};
 //  Note: For naming simplicity we consider all the above cases to be "null" states so that
 //        we can write: `*assert_not_null(object)`.
 //
+//  Note: In a freestanding build only null pointers are checked (the other types are
+//        in hosted headers). There is no object to dereference instead of null, so a
+//        violation handler that returns here continues into the null dereference.
+//
+#ifndef CPP2_FREESTANDING
 template<typename T>
 concept UniquePtr = std::is_same_v<T, std::unique_ptr<typename T::element_type, typename T::deleter_type>>;
 
@@ -1128,6 +1244,7 @@ template<typename T>
 concept Expected = std::is_same_v<T, std::expected<typename T::value_type, typename T::error_type>>;
 
 #endif
+#endif
 
 constexpr auto assert_not_null(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) -> decltype(auto)
 {
@@ -1139,6 +1256,7 @@ constexpr auto assert_not_null(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
             null_safety.report_violation("dynamic null dereference attempt detected" CPP2_SOURCE_LOCATION_ARG);
         };
     }
+#ifndef CPP2_FREESTANDING
     else if constexpr (UniquePtr<CPP2_TYPEOF(arg)>) {
         if (!arg) {
             null_safety.report_violation("std::unique_ptr is empty" CPP2_SOURCE_LOCATION_ARG);
@@ -1161,6 +1279,7 @@ constexpr auto assert_not_null(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
         }
     }
 #endif
+#endif
 
     return CPP2_FORWARD(arg);
 }
@@ -1176,6 +1295,7 @@ constexpr auto assert_not_null(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
 //      Both must be integral to enable the check
 //
 
+#ifndef CPP2_FREESTANDING
 #define CPP2_ASSERT_NOT_ZERO_IMPL \
     requires (std::is_integral_v<CPP2_TYPEOF(arg)> && \
               std::is_integral_v<NumType>) \
@@ -1185,6 +1305,21 @@ constexpr auto assert_not_null(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
     } \
     return arg; \
 }
+#else
+//  In a freestanding build, if the violation handler returns, divide by 1
+//  instead of 0: the quotient is the numerator and the remainder 0, rather
+//  than undefined behavior
+#define CPP2_ASSERT_NOT_ZERO_IMPL \
+    requires (std::is_integral_v<CPP2_TYPEOF(arg)> && \
+              std::is_integral_v<NumType>) \
+{ \
+    if (0 == arg) { \
+        type_safety.report_violation("integer division by zero attempt detected - divided by 1 instead"  CPP2_SOURCE_LOCATION_ARG); \
+        return CPP2_TYPEOF(arg){1}; \
+    } \
+    return arg; \
+}
+#endif
 
 template<typename NumType, auto arg>
 constexpr auto assert_not_zero([[maybe_unused]] char _ CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) -> auto
@@ -1216,6 +1351,7 @@ constexpr auto assert_not_zero(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
 // 
 //  Subscript bounds checking - cases that would result in UB.
 //
+#ifndef CPP2_FREESTANDING
 #define CPP2_ASSERT_IN_BOUNDS_IMPL \
     requires (std::is_integral_v<CPP2_TYPEOF(arg)> && \
               requires { std::size(x); std::ssize(x); x[arg]; std::begin(x) + 2; }) \
@@ -1236,6 +1372,30 @@ constexpr auto assert_not_zero(auto&& arg CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAUL
     } \
     return CPP2_FORWARD(x) [ arg ]; \
 }
+#else
+//  In a freestanding build there is no std::string to format the index into,
+//  and nothing is built unless the check fails. If the violation handler
+//  returns, read the nearest element instead: the first below the range, the
+//  last above it. An empty container has no element to read instead, so a
+//  handler that returns from that violation continues into the access.
+#define CPP2_ASSERT_IN_BOUNDS_IMPL \
+    requires (std::is_integral_v<CPP2_TYPEOF(arg)> && \
+              requires { std::size(x); std::ssize(x); x[arg]; std::begin(x) + 2; }) \
+{ \
+    auto max = [&]() -> auto { \
+        if constexpr (std::is_signed_v<CPP2_TYPEOF(arg)>) { return std::ssize(x); } \
+        else { return std::size(x); } \
+    }; \
+    if (!(0 <= arg && arg < max())) { \
+        if (max() > 0) { \
+            bounds_safety.report_violation("out of bounds access attempt detected - read the nearest element instead"  CPP2_SOURCE_LOCATION_ARG); \
+            return CPP2_FORWARD(x) [ arg < max() ? CPP2_TYPEOF(arg){} : static_cast<CPP2_TYPEOF(arg)>(max() - 1) ]; \
+        } \
+        bounds_safety.report_violation("out of bounds access attempt detected - but container is empty"  CPP2_SOURCE_LOCATION_ARG); \
+    } \
+    return CPP2_FORWARD(x) [ arg ]; \
+}
+#endif
 
 template<auto arg>
 constexpr auto assert_in_bounds(auto&& x CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT) -> decltype(auto)
@@ -1258,7 +1418,7 @@ constexpr auto assert_in_bounds(auto&& x, auto&& arg CPP2_SOURCE_LOCATION_PARAM_
 #define CPP2_ASSERT_IN_BOUNDS(x,arg)         (cpp2::impl::assert_in_bounds((x),(arg)))
 #define CPP2_ASSERT_IN_BOUNDS_LITERAL(x,arg) (cpp2::impl::assert_in_bounds<(arg)>(x))
 
-#ifdef CPP2_NO_RTTI
+#if defined(CPP2_NO_RTTI) && !defined(CPP2_FREESTANDING)
 // Compile-Time type name deduction for -fno-rtti builds
 //
 constexpr auto process_type_name(std::string_view name) -> std::string_view {
@@ -1320,6 +1480,7 @@ constexpr auto type_name() -> std::string_view {
 //-----------------------------------------------------------------------
 //
 
+#ifndef CPP2_FREESTANDING
 [[noreturn]] auto Throw(auto&& x, [[maybe_unused]] char const* msg) -> void {
 #ifdef CPP2_NO_EXCEPTIONS
     auto err = std::string{"exceptions are disabled with -fno-exceptions - attempted to throw exception with type \""};
@@ -1339,6 +1500,7 @@ constexpr auto type_name() -> std::string_view {
     throw CPP2_FORWARD(x);
 #endif
 }
+#endif
 
 inline auto Uncaught_exceptions() -> int {
 #ifdef CPP2_NO_EXCEPTIONS
@@ -1387,6 +1549,7 @@ constexpr auto Typeid( [[maybe_unused]] auto&& x ) -> decltype(auto) {
 //
 //-----------------------------------------------------------------------
 //
+#ifndef CPP2_FREESTANDING
 struct {
     template<typename T>
     [[nodiscard]] auto cpp2_new(auto&& ...args) const -> std::unique_ptr<T> {
@@ -1436,6 +1599,21 @@ template<typename T>
     return unique.cpp2_new<T>(CPP2_FORWARD(args)...);
 }
 
+#else
+//  A freestanding build has no heap and no <memory>
+[[maybe_unused]] struct {
+    template<typename T>
+    auto cpp2_new(auto&& ...) const -> auto {
+        static_assert(impl::dependent_false<T>::value, "'new', 'unique.new' and 'shared.new' allocate on the heap through <memory>, which a freestanding build (CPP2_FREESTANDING) does not have");
+    }
+} inline constexpr unique{}, shared{};
+
+template<typename T>
+auto cpp2_new(auto&& ...) -> auto {
+    static_assert(impl::dependent_false<T>::value, "'new', 'unique.new' and 'shared.new' allocate on the heap through <memory>, which a freestanding build (CPP2_FREESTANDING) does not have");
+}
+#endif
+
 
 
 namespace impl {
@@ -1480,7 +1658,7 @@ class deferred_init {
     alignas(T) std::byte data[sizeof(T)];
     bool init = false;
 
-    auto t() -> T& { return *std::launder(reinterpret_cast<T*>(&data)); }
+    auto t() -> T& { return *std::launder(static_cast<T*>(static_cast<void*>(&data))); }
 
     template<typename U>
     friend class out;
@@ -1591,6 +1769,7 @@ struct nonesuch_ {
 };
 constexpr inline nonesuch_ nonesuch;
 
+#ifndef CPP2_FREESTANDING
 //  Suppress spurious MSVC warnings about unreachable code
 #ifdef _MSC_VER
 #pragma warning( push )
@@ -1718,6 +1897,14 @@ inline auto to_string(auto&& value, std::string_view) -> std::string
 }
 #endif
 
+#else
+//  A freestanding build has no <string> to build the text in
+template<typename T>
+auto to_string(T const&, auto const&...) -> auto {
+    static_assert(impl::dependent_false<T>::value, "string interpolation and cpp2::to_string build a std::string, which a freestanding build (CPP2_FREESTANDING) does not have");
+}
+#endif
+
 
 namespace impl {
 
@@ -1797,6 +1984,17 @@ constexpr auto is( X const& x ) -> auto {
         }
         return false;
     }
+#ifdef CPP2_FREESTANDING
+    //  Rather than a silent 'false' for a type whose 'is' needs a hosted header
+    else if constexpr (
+        requires { x.has_value(); }
+        || requires { x.valueless_by_exception(); }
+    )
+    {
+        static_assert(dependent_false<X>::value, "'is' a type on a std::optional, std::expected, std::variant or std::any is not available in a freestanding build (CPP2_FREESTANDING) - test 'has_value()' or 'index()' directly");
+        return std::false_type{};
+    }
+#endif
     else {
         return std::false_type{};
     }
@@ -1820,7 +2018,16 @@ constexpr auto is( auto const& x, auto&& value ) -> bool
     //  Value equality case: C/C++ arrays or individual values
     else if constexpr (std::is_array_v<CPP2_TYPEOF(x)> && std::is_array_v<CPP2_TYPEOF(value)>) {
         if (std::ssize(x) == std::ssize(value)) {
+#ifndef CPP2_FREESTANDING
             return std::equal( std::begin(x), std::end(x), std::begin(value));
+#else
+            //  As std::equal, which is in <algorithm>, not a freestanding header
+            auto v = std::begin(value);
+            for (auto const& e : x) {
+                if (!(e == *v++)) { return false; }
+            }
+            return true;
+#endif
         }
         return false;
     }
@@ -1888,12 +2095,14 @@ constexpr auto as() -> auto
     }
 }
 
+#ifndef CPP2_FREESTANDING
 template< typename C, auto x >
     requires (std::is_same_v<C, std::string> && std::is_integral_v<CPP2_TYPEOF(x)>)
 constexpr auto as() -> auto
 {
     return cpp2::to_string(CPP2_FORWARD(x));
 }
+#endif
 
 //  Work around MSVC modules bugs: source_location doesn't work correctly if imported via a module
 #if defined(_MSC_VER) && defined(CPP2_IMPORT_STD)
@@ -1942,9 +2151,11 @@ constexpr auto as(auto&& x CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT_AS) -> declty
         );
         return CPP2_COPY(c);
     }
+#ifndef CPP2_FREESTANDING
     else if constexpr (std::is_same_v<C, std::string> && std::is_integral_v<CPP2_TYPEOF(x)>) {
         return cpp2::to_string(CPP2_FORWARD(x));
     }
+#endif
     else if constexpr (std::is_same_v<C, CPP2_TYPEOF(x)>) {
         return CPP2_FORWARD(x);
     }
@@ -1993,6 +2204,7 @@ constexpr auto as(auto&& x CPP2_SOURCE_LOCATION_PARAM_WITH_DEFAULT_AS) -> declty
 }
 
 
+#ifndef CPP2_FREESTANDING
 //-------------------------------------------------------------------------------------------------------------
 //  std::variant is and as
 //
@@ -2231,6 +2443,7 @@ constexpr auto as(X const& x) -> decltype(auto)
     return std::unexpected<typename X::error_type>(x.error());
 }
 #endif
+#endif
 
 } // impl
 
@@ -2261,7 +2474,7 @@ public:
 
     constexpr ~finally_success() noexcept
     {
-        if (invoke && ecount == std::uncaught_exceptions()) {
+        if (invoke && ecount == impl::Uncaught_exceptions()) {
             f();
         }
     }
@@ -2276,7 +2489,7 @@ public:
 
 private:
     F f;
-    int  ecount = std::uncaught_exceptions();
+    int  ecount = impl::Uncaught_exceptions();
     bool invoke = true;
 };
 
@@ -2304,6 +2517,7 @@ private:
 };
 
 
+#ifndef CPP2_FREESTANDING
 class finally_presuccess
 {
 public:
@@ -2336,6 +2550,19 @@ private:
     bool invoke = true;
 };
 
+#else
+//  A freestanding build has no std::vector or std::function to hold the
+//  postconditions in
+class finally_presuccess
+{
+public:
+    auto add(const auto& f) -> void {
+        static_assert(impl::dependent_false<decltype(f)>::value, "'post' conditions are kept in a std::vector of std::function, which a freestanding build (CPP2_FREESTANDING) does not have - use 'assert' before each return instead");
+    }
+    auto run() -> void { }
+};
+#endif
+
 
 //-----------------------------------------------------------------------
 //
@@ -2349,6 +2576,7 @@ private:
 //
 //-----------------------------------------------------------------------
 //
+#ifndef CPP2_FREESTANDING
 struct args
 {
     constexpr args(int c, char** v) : argc{c}, argv{v} {}
@@ -2400,6 +2628,14 @@ constexpr auto make_args(int argc, char** argv) -> args
 {
     return args{argc, argv};
 }
+
+#else
+//  A freestanding program has no host command line, and no <string_view>
+constexpr auto make_args(auto argc, auto) -> auto
+{
+    static_assert(impl::dependent_false<decltype(argc)>::value, "'main: (args)' views the host's command line through std::string_view, which a freestanding build (CPP2_FREESTANDING) does not have");
+}
+#endif
 
 
 //-----------------------------------------------------------------------
@@ -2453,9 +2689,16 @@ public:
         if (include_last) { 
             if constexpr (std::integral<TT>) {
                 if (last == std::numeric_limits<TT>::max()) {
+#ifndef CPP2_FREESTANDING
                     impl::Throw( std::runtime_error(
                         "range with last == numeric_limits<T>::max() will overflow"
                     ), "range with last == numeric_limits<T>::max() will overflow");
+#else
+                    //  If the violation handler returns, leave 'last' out
+                    //  rather than overflow
+                    type_safety.report_violation("range with last == numeric_limits<T>::max() would overflow - left 'last' out instead");
+                    return;
+#endif
                 }
             }
             ++last; 
@@ -2634,7 +2877,16 @@ template<typename T>
 constexpr auto sum(range<T> const& r)
     -> T 
 { 
+#ifndef CPP2_FREESTANDING
     return std::accumulate(r.begin(), r.end(), T{});
+#else
+    //  As std::accumulate, which is in <numeric>, not a freestanding header
+    auto ret = T{};
+    for (auto const& t : r) {
+        ret += t;
+    }
+    return ret;
+#endif
 }
 
 
@@ -2699,6 +2951,7 @@ public:
     auto operator=(c_raii const&) = delete;
 };
 
+#ifndef CPP2_FREESTANDING
 inline auto fopen( const char* filename, const char* mode ) {
 
     //  Suppress annoying deprecation warning about fopen
@@ -2718,6 +2971,7 @@ inline auto fopen( const char* filename, const char* mode ) {
     }
     return c_raii( x, &std::fclose );
 }
+#endif
 
 //  Caveat: There's little else in the C stdlib that allocates a resource...
 //
@@ -2939,6 +3193,22 @@ constexpr auto as_( auto&& x ) -> decltype(auto)
             "'as' does not allow unsafe pointer conversions - if you're sure you want this, use `unchecked_cast<T>()` to explicitly force the cast"
             );
     }
+#ifdef CPP2_FREESTANDING
+    //  Rather than no 'as' at all for a type whose 'as' needs a hosted header
+    else if constexpr (
+        !requires { as<C>(CPP2_FORWARD(x)); }
+        && (
+            requires { x.has_value(); }
+            || requires { x.valueless_by_exception(); }
+        )
+    )
+    {
+        static_assert(
+            program_violates_type_safety_guarantee<C, CPP2_TYPEOF(x)>,
+            "'as' on a std::optional, std::expected, std::variant or std::any is not available in a freestanding build (CPP2_FREESTANDING) - use 'value()' or the alternative directly"
+        );
+    }
+#endif
     else if constexpr( std::is_same_v< CPP2_TYPEOF(as<C>(CPP2_FORWARD(x))), nonesuch_ > ) {
         static_assert(
             program_violates_type_safety_guarantee<C, CPP2_TYPEOF(x)>,

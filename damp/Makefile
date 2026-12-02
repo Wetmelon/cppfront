@@ -2,12 +2,14 @@
 #
 #   make                  build cppfront, refresh source/reflect.h, build and run every experiment,
 #                         then check the regression lowering  (the final check)
-#   make build            tup only: cppfront, then the experiments (lowered, compiled, run)
+#   make build            tup only: cppfront, then the experiments (lowered, compiled, run) and the
+#                         freestanding checks of cpp2util.h (Tupfile.lua)
 #   make lowering         lower regression-tests/ and diff against test-results/; what changed must compile
 #   make lowering-update  take the changed lowerings as expected, once the diff shows only what you meant
 #   make compiledb        compile_commands.json at the repo root, for clangd
 #
-# The experiments are damp/*.cpp2 and damp/*.h2; their lowering is in damp/build/.
+# The experiments are damp/*.cpp2 and damp/*.h2, and damp/freestanding/*.cpp2, which only the
+# freestanding checks build; their lowering is in damp/build/.
 # On Windows run make from PowerShell or cmd, not Git Bash (as in Damp's AGENTS.md).
 
 .PHONY: all build reflect lowering lowering-update compiledb

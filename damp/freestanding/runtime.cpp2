@@ -1,0 +1,117 @@
+// The Cpp2 runtime (cpp2util.h) in freestanding mode, lowered with -freestanding and run on the
+// host: a check that holds costs nothing in constant evaluation, and a violated check reports to
+// the program's handler and then goes on in a defined way. The printing is this program's own:
+// cpp2util.h includes no hosted header. Returns nonzero when a result leaves what it claims.
+#include <cstdio>
+
+// Cpp2 declares no C arrays: three to index and compare.
+constexpr int table[] = { 10, 20, 30, 40 };
+constexpr int abc[]   = { 1, 2, 3 };
+constexpr int abc2[]  = { 1, 2, 3 };
+
+// The program's violation handler, the one the predefined groups report to. Firmware would log,
+// enter a safe state or reset; this one prints and returns, to show what each check does next.
+// 'copy' where: the declaration takes the source_location by value.
+cpp2: namespace = {
+handle_contract_violation: (group: * const char, msg: * const char, copy where: std::source_location) = {
+    _ = std::printf("  %s violation (line %lu): %s\n", group, where.line() as cpp2::ulong, msg);
+}
+}
+
+// The same checks as the run-time ones below, in constant evaluation.
+lookup: (i: int) -> int == {
+    assert(i < 4, "index past the table");
+    return table[i];
+}
+ratio: (a: int, b: int) -> int == a / b;
+
+element: (i: int) -> int = table[i];
+positive: (x: int) -> int pre(x > 0, "x must be positive") = x;
+
+// Out parameters, deferred initialization, UFCS.
+counter: @value type = {
+    public n: int = 0;
+    bump: (inout this, by: int) = { n += by; }
+}
+split: (value: int, out tens: int, out ones: int) = {
+    tens = value / 10;
+    ones = value % 10;
+}
+classify: (x: _) -> int = {
+    return inspect x -> int {
+        is int    = 1;
+        is double = 2;
+        is _      = 0;
+    };
+}
+
+// A group of the program's own, with its own handler: state the program owns, not the library.
+local_violations: int = 0;
+on_local: (msg: * const char, copy where: std::source_location) = {
+    _ = msg;
+    _ = where;
+    local_violations++;
+}
+
+check: (inout failures: int, ok: bool, what: * const char) = {
+    if !ok {
+        _ = std::printf("FAIL: %s\n", what);
+        failures++;
+    }
+}
+
+main: () -> int = {
+    static_assert(lookup(2) == 30);
+    static_assert(ratio(7, 2) == 3);
+
+    failures: int = 0;
+
+    _ = std::printf("bounds: table[5], table[-1]\n");
+    check(failures, element(5) == 40, "table[5] reads the last element");
+    check(failures, element(-1) == 10, "table[-1] reads the first element");
+
+    _ = std::printf("division: 7 / 0\n");
+    zero: int = 0;
+    check(failures, ratio(7, zero) == 7, "7 / 0 divides by 1");
+
+    _ = std::printf("contract: positive(-3)\n");
+    check(failures, positive(-3) == -3, "a violated 'pre' goes on");
+
+    _ = std::printf("as: -1 as u32\n");
+    minus_one: int = -1;
+    check(failures, minus_one as u32 == 4294967295u, "a lossy 'as' goes on with the cast value");
+
+    _ = std::printf("range: (max - 2) ..= max\n");
+    top := std::numeric_limits<std::ptrdiff_t>::max();
+    check(failures, ((top - 2) ..= top).ssize() == 2, "'last' is left out rather than overflow");
+
+    check(failures, (1 ..= 4).sum() == 10, "sum");
+    check(failures, cpp2::max(3, 7, 5) == 7, "max");
+    check(failures, abc is (abc2), "'is' on arrays");
+    check(failures, classify(1) == 1 && classify(1.0) == 2 && classify('c') == 0, "inspect");
+    check(failures, unchecked_div(7, 2) == 3, "unchecked_div");
+
+    tens: int;
+    ones: int;
+    split(42, out tens, out ones);
+    check(failures, tens == 4 && ones == 2, "out parameters");
+
+    c: counter = ();
+    c.bump(2);
+    c.bump(3);
+    p: *int = c.n&;
+    check(failures, p* == 5, "a dereference that holds");
+    check(failures, c.n == 5, "UFCS");
+
+    local: cpp2::contract_group = (on_local&);
+    assert<local>(1 == 2);
+    check(failures, local_violations == 1, "a local group reports to its own handler");
+
+    ran: bool = false;
+    {
+        _ = finally(:() = ran&$* = true;);
+    }
+    check(failures, ran, "finally");
+
+    return failures;
+}

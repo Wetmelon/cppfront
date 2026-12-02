@@ -184,6 +184,14 @@ static cmdline_processor::register_flag cmd_no_rtti(
     []{ flag_no_rtti = true; }
 );
 
+static auto flag_freestanding = false;
+static cmdline_processor::register_flag cmd_freestanding(
+    4,
+    "freestanding",
+    "Freestanding C++ - use only freestanding headers, report violations to a handler you define",
+    []{ flag_freestanding = true; }
+);
+
 struct text_with_pos{
     std::string     text;
     source_position pos;
@@ -1503,6 +1511,10 @@ public:
 
             if (flag_no_rtti) {
                 printer.print_extra( "#define CPP2_NO_RTTI             Yes\n" );
+            }
+
+            if (flag_freestanding) {
+                printer.print_extra( "#define CPP2_FREESTANDING        Yes\n" );
             }
 
             for (auto const& h: includes) {
