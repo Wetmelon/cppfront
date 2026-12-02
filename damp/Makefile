@@ -12,7 +12,7 @@
 # freestanding checks build; their lowering is in damp/build/.
 # On Windows run make from PowerShell or cmd, not Git Bash (as in Damp's AGENTS.md).
 
-.PHONY: all build reflect lowering lowering-update compiledb
+.PHONY: all build damp-rev reflect lowering lowering-update compiledb
 
 TUP := tup --quiet --no-environ-check
 CPPFRONT := build/cppfront.exe
@@ -25,11 +25,19 @@ endif
 
 -include ../tup.config
 GXX := $(if $(CONFIG_COMPILER_PATH),$(CONFIG_COMPILER_PATH)/g++,g++)
+DAMP_INC := $(if $(CONFIG_DAMP_INC),$(CONFIG_DAMP_INC),../../damp/inc)
 
 all: reflect compiledb lowering
 
-build:
+build: damp-rev
 	@$(TUP) .
+
+# tup tracks nothing outside this tree, Damp's headers included. damp.rev names the Damp the
+# experiments build against, its commit and a hash of any uncommitted change under inc/, and every
+# rule that reads Damp takes it as an input, so a new Damp rebuilds them. Rewritten only on a change.
+damp-rev:
+	@{ git -C $(DAMP_INC)/.. rev-parse HEAD && git -C $(DAMP_INC)/.. diff HEAD -- inc | git hash-object --stdin; } > damp.rev.new 2> /dev/null || echo unknown > damp.rev.new
+	@if cmp -s damp.rev.new damp.rev; then rm damp.rev.new; else mv damp.rev.new damp.rev && echo "[make] Damp changed: $$(head -c 12 damp.rev)"; fi
 
 # cppfront is built from source/reflect.h, which is cppfront's own lowering of reflect.h2: a cycle
 # tup can't hold. Lower it here, and rebuild only when the lowering changed.

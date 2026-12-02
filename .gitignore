@@ -51,4 +51,5 @@ cppfront/x64/Debug/microsoft/STL/std.ixx.ifc.dt.module.json.command
 .tup/
 tup.config
 damp/build/
+damp/damp.rev
 compile_commands.json

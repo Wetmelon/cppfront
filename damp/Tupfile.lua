@@ -15,7 +15,10 @@ local sources = tup.foreach_rule(
     '^o CPPFRONT %f^ sh -c "./' .. CPPFRONT .. ' ' .. CPPFRONT_FLAGS .. ' %f -o %o"',
     'build/cpp/%B.cpp'
 )
-sources.extra_inputs = headers
+-- damp.rev (written by make) names the Damp these build against: a new one rebuilds them
+local damp_inputs = { 'damp.rev' }
+for _, h in ipairs(headers) do damp_inputs[#damp_inputs + 1] = h end
+sources.extra_inputs = damp_inputs
 
 local exes = tup.foreach_rule(
     sources,
@@ -43,7 +46,7 @@ local fs_sources = tup.foreach_rule({ 'freestanding/*.cpp2', extra_inputs = { CP
 
 -- The lowerings given, as inputs of a check
 local function checked(...)
-    local inputs = { extra_inputs = { 'tools/freestanding-check.sh', fs_cart_pole_h[1] } }
+    local inputs = { extra_inputs = { 'tools/freestanding-check.sh', fs_cart_pole_h[1], 'damp.rev' } }
     for _, files in ipairs({ ... }) do
         for _, f in ipairs(files) do inputs[#inputs + 1] = f end
     end
