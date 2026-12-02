@@ -134,9 +134,14 @@ static_assert(std::is_same_v<Default::Dense, law_demo::Feedback<float>>);
 template<typename L> concept assignable_from_design = requires(L l) { l = law_demo::kRes.as<float>(); };
 static_assert(assignable_from_design<Default::Dense>);
 
+// A design made at start-up has no structure to fold: its Law is ::Dense, and its ::Constant
+// does not compile (LAW_REFUSAL=4)
+inline const law_demo::FeedbackResult<double> kStartUp = law_demo::feedback(5.0);
+static_assert(std::is_base_of_v<Default::Dense, damp::Law<kStartUp, float>> && retunable<damp::Law<kStartUp, float>>);
+
 // Assigning to the default Law or to its ::Constant does not compile, and says what to do instead,
 // and neither does the Law of a failed design, which names its status: build with -DLAW_REFUSAL=1,
-// 2 or 3 to see the message.
+// 2, 3 or 4 to see the message.
 #if defined(LAW_REFUSAL) && LAW_REFUSAL == 1
 static_assert([] { Default a{}; a = law_demo::kRes.as<float>(); return true; }());
 #elif defined(LAW_REFUSAL) && LAW_REFUSAL == 2
@@ -149,4 +154,6 @@ inline constexpr auto kFailed = [] {
     return r;
 }();
 damp::Law<kFailed, float> failed{};
+#elif defined(LAW_REFUSAL) && LAW_REFUSAL == 4
+damp::Law<kStartUp, float>::Constant start_up{};
 #endif

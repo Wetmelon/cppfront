@@ -78,7 +78,7 @@ PIController: @law<kp, ki_ts> <T: type> type = {
         lim = r.limits;
         xi = 0;
         last_u = 0;
-        valid_ = r.success && r.limits.valid();
+        valid_ = r.success && r.limits..valid();   // .. : a member call, which clang takes in a member initializer
         if !r.success && std::is_constant_evaluated() {
             damp::detail::refuse_failed_design(r.status);
         }
