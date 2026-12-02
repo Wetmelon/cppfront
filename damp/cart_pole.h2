@@ -1,0 +1,49 @@
+// Cart-pole LQR, examples/control/cart_pole in Cpp2: the design the firmware deploys (Damp, Cpp1,
+// used from Cpp2). cart_pole.cpp2 is the sketch that runs it; cart_pole_sil.cpp2 closes the loop.
+#include "damp/control.hpp"
+
+cart_pole: namespace = {
+
+// Nameplate
+M:      double == 1.0;   // cart mass [kg]
+m_pole: double == 0.1;   // pole mass [kg]
+L:      double == 0.5;   // pole half-length [m]
+g:      double == 9.81;  // gravity [m/s²]
+b_fric: double == 0.1;   // cart viscous friction [N·s/m]
+Ts:     double == 0.01;  // 100 Hz control
+
+// Linearize at upright (θ = 0).
+linearize_upright: () -> _ == {
+    a22 := -b_fric / M;
+    a23 := -(m_pole * g) / M;
+    a42 := -a22 / L;
+    a43 := ((M + m_pole) * g) / (M * L);
+    b2  := 1.0 / M;
+    b4  := -b2 / L;
+
+    A: damp::Matrix = [
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, a22, a23, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, a42, a43, 0.0]
+    ];
+    B: damp::ColVec = [0.0, b2, 0.0, b4];
+    C: damp::Matrix = [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0]
+    ];
+    // No designated initializers: StateSpace{.A, .B, .C} becomes positional.
+    return :damp::StateSpace = [A, B, C];
+}
+
+sys: _ == linearize_upright();
+
+Q:   _ == damp::diag(10.0, 0.1, 100.0, 10.0);  // x, ẋ, θ, θ̇
+R:   double == 1.0;
+
+lqr_d: _ == damp::design::state_feedback(sys, Ts, [Q, R]);
+
+control_period: <T: type> (inout law: damp::Law<lqr_d, T>, x: damp::ColVec<4, T>) -> damp::ColVec<1, T>
+    = law.step(x);
+
+}

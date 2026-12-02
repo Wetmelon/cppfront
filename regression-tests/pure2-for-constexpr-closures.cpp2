@@ -1,0 +1,33 @@
+//  Lists of closures: a tuple or a pack of them, each of its own type, called in order by
+//  for constexpr (unrolled, no heap); std::function for one element type in a run-time loop; and
+//  a next-clause list of calls. A capturing closure is mutable, so it is called through inout or
+//  forward, not the default in (a const&).
+
+call_all: (forward fs...: _) = {
+    for constexpr fs do (forward f) { f(); }
+}
+
+main: () = {
+    i := 0;
+    j := 10;
+
+    //  A tuple of closures, each of its own type, called in order (unrolled at compile time)
+    steps: std::tuple = [:() = i&$*++, :() = j&$*--];
+    for constexpr steps do (inout s) { s(); }
+    std::cout << i << ":" << j << "\n";
+
+    //  The same through a pack
+    call_all(:() = i&$*++, :() = j&$*--);
+    std::cout << i << ":" << j << "\n";
+
+    //  Type-erased: one element type, a run-time loop
+    table: std::array<std::function<int(int)>, 2> = [:(x: int) -> int = x + 1, :(x: int) -> int = x * 2];
+    for table do (f) { std::cout << f(10) << " "; }
+    std::cout << "\n";
+
+    //  A while loop's next as a list of calls
+    k := 0;
+    bump := :() = k&$*++;
+    while k < 3 next [bump(), bump()] { }
+    std::cout << k << "\n";
+}

@@ -1,0 +1,80 @@
+// A DC motor's LQG in Cpp2, next to the C++ it was written from (namespace reference, unchanged):
+// the design, its deploy and its tick read as the C++ does, brace for brace. The check closes the
+// loop around the motor with both laws, from a 0.5 rad offset: every command must be the same
+// value, and the motor must settle. Returns nonzero, with FAIL: and the claim, when it does not.
+#include <cstdio>
+#include "damp/control.hpp"
+
+namespace reference {
+using namespace damp;
+
+// A DC motor's position: θ' = ω, ω' = (K·u − ω)/τ, K = 10, τ = 50 ms; θ is measured.
+constexpr StateSpace kMotor{{{0.0, 1.0}, {0.0, -20.0}}, {{0.0}, {200.0}}, {{1.0, 0.0}}};
+
+constexpr double kTs = 0.001; // 1 kHz
+constexpr auto kLqg = design::state_feedback(
+    kMotor, kTs,
+    {.Q = Matrix{{100.0, 0.0}, {0.0, 0.1}}, .R = 1.0},
+    design::KalmanNoise{.process = Matrix{{1e-6, 0.0}, {0.0, 1.0}}, .measurement = 1e-6},
+    design::InputLimits{.lower = {-1.0}, .upper = {1.0}}
+).as<float>();
+
+static constinit Law<kLqg, float> law;
+
+float lqg_tick(float y) { return law.step(ColVec{y})(0); }
+}
+
+using namespace damp;
+
+// A DC motor's position: θ' = ω, ω' = (K·u − ω)/τ, K = 10, τ = 50 ms; θ is measured.
+kMotor: StateSpace == [[[0.0, 1.0], [0.0, -20.0]], [[0.0], [200.0]], [[1.0, 0.0]]];
+
+kTs: double == 0.001; // 1 kHz
+kLqg: _ == design::state_feedback(
+    kMotor, kTs,
+    [[[100.0, 0.0], [0.0, 0.1]], 1.0],
+    :design::KalmanNoise = [:Matrix = [[1e-6, 0.0], [0.0, 1.0]], 1e-6],
+    :design::InputLimits = [[-1.0], [1.0]]
+).as<float>();
+
+law: Law<kLqg, float> = [];
+
+lqg_tick: (y: float) -> float = law.step(:ColVec = [y])(0);
+
+//  The motor's θ and ω, one RK4 step of h under the command u held
+motor_step: (s: ColVec<2, double>, u: double, h: double) -> ColVec<2, double> = {
+    rates := :(x: ColVec<2, double>) -> ColVec<2, double> = [x(1), 200.0 * u$ - 20.0 * x(1)];
+    k1 := rates(s);
+    k2 := rates(s + (h / 2.0) * k1);
+    k3 := rates(s + (h / 2.0) * k2);
+    k4 := rates(s + h * k3);
+    return s + (h / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+}
+
+main: () -> int = {
+    s: ColVec<2, double> = [0.5, 0.0];
+    differ := 0;
+    (copy k := 0) while k < 1000 next k++ {                 // 1 s of 1 kHz ticks
+        y := unchecked_narrow<float>(s(0));
+        u := lqg_tick(y);
+        if u != reference::lqg_tick(y) { differ++; }
+        (copy j := 0) while j < 10 next j++ {              // the motor at 10 kHz, u held
+            s = motor_step(s, u as double, kTs / 10.0);
+        }
+    }
+
+    std::printf("motor LQG: after 1 s theta = %.5f rad, omega = %.4f rad/s; commands that differ from the C++: %d of 1000\n",
+        s(0), s(1), differ);
+
+    ok := true;
+    if differ != 0 {
+        std::printf("FAIL: the Cpp2 law's command differs from the C++ law's\n");
+        ok = false;
+    }
+    if damp::abs(s(0)) > 1e-3 {
+        std::printf("FAIL: the motor has not settled after 1 s (|theta| > 1e-3 rad)\n");
+        ok = false;
+    }
+    if ok { return 0; }
+    return 1;
+}

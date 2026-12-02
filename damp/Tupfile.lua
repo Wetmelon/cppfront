@@ -32,6 +32,10 @@ local CHECK = 'sh tools/freestanding-check.sh'
 local LOWER_FREESTANDING = '^o CPPFRONT -freestanding %f^ sh -c "./' .. CPPFRONT .. ' ' ..
     CPPFRONT_FLAGS .. ' -freestanding %f -o %o"'
 
+-- cart_pole.cpp2 includes cart_pole.h, its deploy header, lowered in the same mode beside it (its
+-- leading #include lands before the .cpp's own CPP2_FREESTANDING)
+local fs_cart_pole_h = tup.rule({ 'cart_pole.h2', extra_inputs = { CPPFRONT } }, LOWER_FREESTANDING,
+    'build/freestanding/%B.h')
 local fs_cart_pole = tup.rule({ 'cart_pole.cpp2', extra_inputs = { CPPFRONT } }, LOWER_FREESTANDING,
     'build/freestanding/%B.cpp')
 local fs_sources = tup.foreach_rule({ 'freestanding/*.cpp2', extra_inputs = { CPPFRONT } },
@@ -39,7 +43,7 @@ local fs_sources = tup.foreach_rule({ 'freestanding/*.cpp2', extra_inputs = { CP
 
 -- The lowerings given, as inputs of a check
 local function checked(...)
-    local inputs = { extra_inputs = { 'tools/freestanding-check.sh' } }
+    local inputs = { extra_inputs = { 'tools/freestanding-check.sh', fs_cart_pole_h[1] } }
     for _, files in ipairs({ ... }) do
         for _, f in ipairs(files) do inputs[#inputs + 1] = f end
     end

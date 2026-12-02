@@ -1,0 +1,68 @@
+// Cart-pole LQR in Cpp2, the host SIL: the nonlinear cart-pole, integrated with RK4 at 1 kHz, under
+// the flashable tick (cart_pole::control_period, in float at 100 Hz, the command held between
+// ticks). From a 0.2 rad tilt the pole must come upright and the cart back to the origin. Returns
+// nonzero, with FAIL: and the claim, when a result leaves its band.
+#include <cstdio>
+#include "cart_pole.h"
+
+sil: namespace = {
+
+using cart_pole::_ ;
+
+//  ẋ, ẍ, θ̇, θ̈ of the point-mass pole at L on the cart, θ from upright, under force u: the model
+//  cart_pole.h2 linearizes (at θ = 0 its Jacobian is A and B there)
+rates: (s: damp::ColVec<4, double>, u: double) -> damp::ColVec<4, double> = {
+    v      := s(1);
+    th     := s(2);
+    w      := s(3);
+    sn     := damp::sin(th);
+    cs     := damp::cos(th);
+    drive  := u - b_fric * v + m_pole * L * w * w * sn;
+    shared := M + m_pole * sn * sn;
+    return [v, (drive - m_pole * g * sn * cs) / shared, w, ((M + m_pole) * g * sn - cs * drive) / (L * shared)];
+}
+
+rk4: (s: damp::ColVec<4, double>, u: double, h: double) -> damp::ColVec<4, double> = {
+    k1 := rates(s, u);
+    k2 := rates(s + (h / 2.0) * k1, u);
+    k3 := rates(s + (h / 2.0) * k2, u);
+    k4 := rates(s + h * k3, u);
+    return s + (h / 6.0) * (k1 + 2.0 * k2 + 2.0 * k3 + k4);
+}
+
+}
+
+main: () -> int = {
+    law: damp::Law<cart_pole::lqr_d, float> = [];
+    s: damp::ColVec<4, double> = [0.0, 0.0, 0.2, 0.0];
+    tilt_max := 0.0;
+    force_max := 0.0;
+
+    (copy k := 0) while k < 500 next k++ {                   // 5 s of 100 Hz ticks
+        u := cart_pole::control_period(law, s.as<float>())(0);
+        (copy j := 0) while j < 10 next j++ {               // the plant at 1 kHz, u held
+            s = sil::rk4(s, u, cart_pole::Ts / 10.0);
+        }
+        tilt_max = std::max(tilt_max, damp::abs(s(2)));
+        force_max = std::max(force_max, damp::abs(u as double));
+    }
+
+    std::printf("cart_pole SIL: after 5 s x = %.4f m, theta = %.5f rad; max |theta| = %.3f rad, max |u| = %.2f N\n",
+        s(0), s(2), tilt_max, force_max);
+
+    ok := true;
+    if damp::abs(s(2)) > 1e-3 {
+        std::printf("FAIL: the pole is not upright after 5 s (|theta| > 1e-3 rad)\n");
+        ok = false;
+    }
+    if damp::abs(s(0)) > 2e-2 {
+        std::printf("FAIL: the cart is not back at the origin after 5 s (|x| > 2 cm)\n");
+        ok = false;
+    }
+    if tilt_max > 0.2 + 1e-9 {
+        std::printf("FAIL: the pole tilted further than it started (max |theta| > 0.2 rad)\n");
+        ok = false;
+    }
+    if ok { return 0; }
+    return 1;
+}
