@@ -1620,6 +1620,30 @@ public:
             return false;
         }
 
+        //  A list has no type, so it can't be the initializer of an object of
+        //  deduced type (Cpp1 would make x := [1] an int)
+        if (
+            n.is_object()
+            && n.has_wildcard_type()
+            && n.initializer
+            )
+        {
+            auto expr = n.initializer->get_if<expression_statement_node>();
+            if (
+                expr
+                && expr->expr
+                && expr->expr->get_expression_list()
+                && expr->expr->get_expression_list()->is_list
+                )
+            {
+                handle_error(
+                    n.position(),
+                    "a list has no type - name the object's type, as in 'x: std::vector<int> = [1, 2]'"
+                );
+                return false;
+            }
+        }
+
         //  A namespace must be initialized with a compound expression
         if (
             n.is_namespace()

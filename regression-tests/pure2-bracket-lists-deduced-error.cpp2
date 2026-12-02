@@ -1,0 +1,6 @@
+//  A list has no type: x := [1] would be an int in Cpp1, so an object of
+//  deduced type can't be initialized with one
+main: () = {
+    x := [1];
+    _ = x;
+}

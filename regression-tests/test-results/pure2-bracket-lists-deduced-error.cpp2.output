@@ -1,0 +1,3 @@
+pure2-bracket-lists-deduced-error.cpp2...
+pure2-bracket-lists-deduced-error.cpp2(4,5): error: a list has no type - name the object's type, as in 'x: std::vector<int> = [1, 2]'
+
