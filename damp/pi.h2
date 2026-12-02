@@ -25,7 +25,7 @@ PIGains: @result <T: type> type = {
     Ki: T = 0;
 }
 
-PIResult: @result <T: type> type = {
+PIResult: @result<PIController> <T: type> type = {
     gains: PIGains<T> = ();
     Ts: T = 0;
     limits: Interval<T> = ();
@@ -56,9 +56,12 @@ pi: <T: type> (model: FOPDT<T>, Ts: T, tau_c: T, limits: Interval<T>) -> PIResul
 }
 
 // @result: an aggregate with a generated memberwise as<U>(); no hand-written conversions above.
+// @result<PIController> names the runtime it deploys as: damp::Law<kRes, T>.
 
 // The runtime: u = Kp e + ξ, ξ integrated with conditional integration against the clamp.
-PIController: @copyable <T: type> type = {
+// @law<kp, ki_ts>: its gains, in Damp's three stores (members, constants of the type, dense), and
+// set_gains; @law makes it @copyable too.
+PIController: @law<kp, ki_ts> <T: type> type = {
     kp: T = 0;
     ki_ts: T = 0;
     lim: Interval<T> = ();
@@ -75,7 +78,7 @@ PIController: @copyable <T: type> type = {
         lim = r.limits;
         xi = 0;
         last_u = 0;
-        valid_ = r.success && r.limits.valid();
+        valid_ = r.success && r.limits..valid();   // .. : a member call, which clang takes in a member initializer
         if !r.success && std::is_constant_evaluated() {
             damp::detail::refuse_failed_design(r.status);
         }

@@ -3597,6 +3597,7 @@ struct declaration_node
     //  not directly in the base language grammar
     bool member_function_generation = true;
     bool ref_qualifier_generation   = true;
+    bool no_unique_address          = false;
 
     //  Cache some context
     bool is_a_template_parameter  = false;
@@ -3696,6 +3697,21 @@ struct declaration_node
         -> void
     {
         ref_qualifier_generation = false;
+    }
+
+    //  [[no_unique_address]]: an empty member takes no storage
+    auto make_object_no_unique_address()
+        -> bool
+    {
+        if (
+            !is_object()
+            || !parent_is_type()
+            )
+        {
+            return false;
+        }
+        no_unique_address = true;
+        return true;
     }
 
     auto object_type() const
@@ -4139,6 +4155,56 @@ public:
 
         //  Adopt it as our initializer statement
         initializer = std::move( statement );
+        return true;
+    }
+
+
+    //  The statement is a generated type declaration: adopt its last template
+    //  parameter as our last one, making this type a template if it wasn't
+    auto add_type_template_parameter( std::unique_ptr<statement_node>&& statement )
+        -> bool
+    {
+        auto decl = statement->get_if<declaration_node>();
+        if (
+            !is_type()
+            || !decl
+            || !decl->template_parameters
+            || decl->template_parameters->parameters.empty()
+            )
+        {
+            return false;
+        }
+
+        if (!template_parameters) {
+            template_parameters = std::make_unique<parameter_declaration_list_node>(false, true);
+            template_parameters->open_paren  = decl->template_parameters->open_paren;
+            template_parameters->close_paren = decl->template_parameters->close_paren;
+        }
+
+        auto param = std::move(decl->template_parameters->parameters.back());
+        param->my_list = template_parameters.get();
+        param->ordinal = static_cast<int>(std::ssize(template_parameters->parameters)) + 1;
+        param->declaration->parent_declaration = this;
+        template_parameters->parameters.push_back( std::move(param) );
+        return true;
+    }
+
+
+    //  The statement is a generated object declaration: adopt its type as ours
+    auto replace_object_type( std::unique_ptr<statement_node>&& statement )
+        -> bool
+    {
+        auto decl = statement->get_if<declaration_node>();
+        if (
+            !is_object()
+            || !decl
+            || !decl->is_object()
+            )
+        {
+            return false;
+        }
+
+        type = std::move(decl->type);
         return true;
     }
 

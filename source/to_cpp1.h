@@ -7724,6 +7724,11 @@ public:
 
             emit_requires_clause();
 
+            if (n.no_unique_address)
+            {
+                printer.print_cpp2( "[[no_unique_address]] ", n.position() );
+            }
+
             if (n.is_static)
             {
                 printer.print_cpp2( "static ", n.position() );

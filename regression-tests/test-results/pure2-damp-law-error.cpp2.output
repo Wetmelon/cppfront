@@ -1,0 +1,5 @@
+pure2-damp-law-error.cpp2...
+pure2-damp-law-error.cpp2(2,1): error: while applying @law - @law takes the names of the gains: @law<K>, @law<kp, ki>
+pure2-damp-law-error.cpp2(5,1): error: while applying @law - @law<L>: L is not a member object of this type
+pure2-damp-law-error.cpp2(8,1): error: while applying @result - @result takes at most the runtime it deploys as: @result<Feedback>
+

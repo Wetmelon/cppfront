@@ -4,20 +4,30 @@ interval: @result <T: type> type = {
     lower: T = -1;
     upper: T = 1;
 }
-gains: @result <T: type> type = {
+// A member whose type names T among other template arguments converts with as<U>() too
+pair: @aggregate <N: int, T: type> type = {
+    first: T = 0;
+    second: T = 0;
+    as: <U: type> (this) -> pair<N, U> == (unchecked_narrow<U>(first), unchecked_narrow<U>(second));
+}
+// @result<runtime>: the result names the runtime it deploys as, a template on the scalar and a store
+runtime: <U: type, Store: type> type = { }
+gains: @result<runtime> <T: type> type = {
     kp: T = 0;
     span: interval<T> = ();
+    band: pair<2, T> = ();
     ok: bool = true;
 }
 plant: @aggregate <T: type> type = {
     k: T = 1;
     tau: T = 1;
 }
-design: (p: plant<double>) -> gains<double> == (1.0 / p.k, (-p.tau, p.tau), true);
+design: (p: plant<double>) -> gains<double> == (1.0 / p.k, (-p.tau, p.tau), (0.25, 0.5), true);
 k: gains<double> == design(:plant<double> = (2.0, 3.0));
 main: () = {
     static_assert(k.kp == 0.5 && k.span.upper == 3.0);
     f: gains<float> == k.as<float>();
-    static_assert(f.kp == 0.5f && f.span.lower == -3.0f && f.ok);
+    static_assert(f.kp == 0.5f && f.span.lower == -3.0f && f.band.second == 0.5f && f.ok);
+    static_assert(std::is_same_v<gains<double>::_law<float, int>, runtime<float, int>>);
     std::cout << f.kp << " " << f.span.upper << "\n";
 }
