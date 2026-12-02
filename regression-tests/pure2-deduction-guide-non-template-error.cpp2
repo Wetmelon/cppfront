@@ -1,0 +1,4 @@
+//  A constructor without a body is a deduction guide, only for a template type
+Plain: type = {
+    operator=: (out this, x: int);
+}

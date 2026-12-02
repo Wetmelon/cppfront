@@ -1,0 +1,2 @@
+//  A list type is a parameter's only
+x: [3] int = [1, 2, 3];

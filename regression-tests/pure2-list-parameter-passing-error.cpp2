@@ -1,0 +1,2 @@
+//  A list parameter is in or inout
+f: <N: size_t> (move xs: [N] int) -> int = N;

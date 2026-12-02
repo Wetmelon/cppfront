@@ -1,0 +1,59 @@
+//  List parameters, [N] T: a reference to a Cpp1 array, whose bounds a list
+//  argument deduces. A constructor without a body is a deduction guide. With
+//  both, a type's literal deduces its sizes from the lists' shapes.
+
+total: <N: size_t> (xs: [N] int) -> int = {
+    s := 0;
+    for xs do (x) { s += x; }
+    return s;
+}
+
+trace: <N: size_t> (m: [N][N] double) -> double = {
+    t := 0.0;
+    (copy i: size_t = 0) while i < N next i++ { t += m[i][i]; }
+    return t;
+}
+
+count_rows: <Ns...: size_t> (rows...: [Ns] double) -> size_t = sizeof...(rows);
+
+//  A matrix written by rows: a constructor from the rows, and a guide that
+//  deduces its rows, columns and scalar from them
+Matrix: <R: size_t, C: size_t, T: type> type = {
+    public e: std::array<std::array<T, C>, R> = [];
+    operator=: (out this) == { }
+    operator=: <Ns...: size_t> (out this, rows...: [Ns] T) == {
+        r: size_t = 0;
+        for constexpr rows do (row) {
+            (copy j: size_t = 0) while j < C next j++ { e[r][j] = row[j]; }
+            r++;
+        }
+    }
+    operator=: <N: size_t, Ns...: size_t> (out this, first: [N] T, rest...: [Ns] T) -> Matrix<1 + sizeof...(Ns), N, T>;
+}
+
+//  An aggregate whose guide deduces every size from [A, B, C]
+StateSpace: @aggregate <NX: size_t, NU: size_t, NY: size_t, T: type> type = {
+    public A: Matrix<NX, NX, T> = [];
+    public B: Matrix<NX, NU, T> = [];
+    public C: Matrix<NY, NX, T> = [];
+    operator=: (out this, A: [NX][NX] T, B: [NX][NU] T, C: [NY][NX] T);
+}
+
+//  A guide on the type's own parameters, from a constructor's argument
+Box: <T: type> type = {
+    public v: T = [];
+    operator=: (out this, x: T) == { v = x; }
+    operator=: (out this, x: T);
+}
+
+plant: StateSpace == [[[0.0, 1.0], [0.0, -20.0]], [[0.0], [200.0]], [[1.0, 0.0]]];
+
+main: () = {
+    static_assert(plant.A.e[1][1] == -20.0 && plant.B.e[1][0] == 200.0 && plant.C.e.size() == 1);
+
+    m: Matrix = [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]];
+    b: Box = 7;
+    std::cout << total([1, 2, 3]) << " " << trace([[1.0, 2.0], [3.0, 4.0]]) << " " << count_rows([1.0], [2.0, 3.0]) << "\n";
+    std::cout << m.e.size() << "x" << m.e[0].size() << " " << m.e[1][2] << " " << b.v << "\n";
+    std::cout << plant.A.e.size() << plant.B.e[0].size() << plant.C.e.size() << " " << plant.B.e[1][0] << "\n";
+}

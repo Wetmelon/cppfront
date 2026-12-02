@@ -1,0 +1,6 @@
+//  A guide must deduce every template parameter it doesn't name a type for
+Pair: <T: type, U: type> type = {
+    public a: T = [];
+    public b: U = [];
+    operator=: (out this, a: T);
+}

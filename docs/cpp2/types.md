@@ -124,6 +124,32 @@ An assignment operator always returns the same type as `#!cpp this` and automati
 
 > Note: Writing `=` always invokes an `#!cpp operator=` (in fact for a Cpp2-authored type, and semantically for a Cpp1-authored type). This avoids the Cpp1 inconsistency that "writing `=` calls `#!cpp operator=`, except when it doesn't" (such as in a Cpp1 variable initialization). Conversely, `#!cpp operator=` is always invoked by `=` in Cpp2.
 
+- **A constructor without a body** in a template type is a **deduction guide**: it tells class template argument deduction (CTAD) which arguments an initializer like `#!cpp x: Type = [...]` gives the type. It deduces the type's own template parameters that its parameter types mention, so they aren't repeated; it may add its own (`#!cpp operator=: <Ns...: size_t> (out this, /*...*/);`); and when they aren't simply the type's, `#!cpp -> Type<...>` names the type it deduces. Its parameters are only read for their types. With [list parameters](functions.md#parameters), a type's literal can deduce its sizes from the lists' shapes:
+
+``` cpp title="Deduction guides" hl_lines="10 17"
+Matrix: <R: size_t, C: size_t, T: type> type = {
+    public e: std::array<std::array<T, C>, R> = [];
+    operator=: (out this) == { }
+    operator=: <Ns...: size_t> (out this, rows...: [Ns] T) == {
+        // ... copy each row into e ...
+    }
+
+    //  A literal by rows: R from their count, C from the first, T from the values
+    operator=: <N: size_t, Ns...: size_t> (out this, first: [N] T, rest...: [Ns] T)
+        -> Matrix<1 + sizeof...(Ns), N, T>;
+}
+
+StateSpace: @aggregate <NX: size_t, NU: size_t, NY: size_t, T: type> type = {
+    public A: Matrix<NX, NX, T> = [];
+    public B: Matrix<NX, NU, T> = [];
+    public C: Matrix<NY, NX, T> = [];
+    operator=: (out this, A: [NX][NX] T, B: [NX][NU] T, C: [NY][NX] T);
+}
+
+m: Matrix == [[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]];                             // Matrix<2, 3, double>
+plant: StateSpace == [[[0.0, 1.0], [0.0, -20.0]], [[0.0], [200.0]], [[1.0, 0.0]]];  // StateSpace<2, 1, 1, double>
+```
+
 
 ### <a id="that-parameter"></a> `that` — A source parameter
 

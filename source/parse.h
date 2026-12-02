@@ -1576,6 +1576,10 @@ struct type_id_node
     source_position pos;
 
     std::vector<token const*> pc_qualifiers;
+    //  A list parameter's shape, [N] T or [R][C] T: its extents, outermost
+    //  first, lowered to a reference to a Cpp1 array, whose bounds a list
+    //  argument deduces and which never decays (parameters only)
+    std::vector<std::unique_ptr<expression_node>> extents;
     token const*              address_of                = {};
     token const*              dereference_of            = {};
     int                       dereference_cnt           = {};
@@ -3417,6 +3421,11 @@ auto type_id_node::to_string() const
 {
     auto ret = std::string{};
 
+    for (auto& e : extents) {
+        assert(e);
+        ret += "[" + e->to_string() + "] ";
+    }
+
     for (auto& qual : pc_qualifiers) {
         assert(qual);
         ret += qual->as_string_view();
@@ -4409,6 +4418,17 @@ public:
         }
         //  else
         return false;
+    }
+
+    //  A constructor with no body is a deduction guide: how CTAD deduces a
+    //  template type's arguments from an initializer
+    auto is_deduction_guide() const
+        -> bool
+    {
+        return
+            is_constructor()
+            && !initializer
+            ;
     }
 
     auto is_default_constructor() const
@@ -5901,6 +5921,11 @@ auto pretty_print_visualize(type_id_node const& n, int indent)
     -> std::string
 {
     auto ret = std::string{};
+
+    for (auto& e : n.extents) {
+        assert(e);
+        ret += "[" + pretty_print_visualize(*e, indent) + "] ";
+    }
 
     for (auto& qual : n.pc_qualifiers) {
         assert(qual);
@@ -7814,10 +7839,14 @@ private:
     //G     'const'
     //G     '*'
     //G
+    //G list-extent:                       (a parameter's type only)
+    //G     '[' expression ']'
+    //G
     auto type_id(
         bool allow_omitting_type_name = false,
         bool allow_constraint         = false,
-        bool allow_function_type      = false
+        bool allow_function_type      = false,
+        bool allow_list_extents       = false
     )
         -> std::unique_ptr<type_id_node>
     {
@@ -7825,6 +7854,30 @@ private:
 
         //  Remember current position, because we need to look ahead
         auto start_pos = pos;
+
+        //  A list parameter, [N] T: a list of N T, [R][C] T a list of R
+        //  lists of C T
+        while (
+            allow_list_extents
+            && curr().type() == lexeme::LeftBracket
+            )
+        {
+            next();
+            auto extent = expression();
+            if (!extent) {
+                error("a list type's extent is an expression, as in 'x: [N] T'");
+                return {};
+            }
+            if (curr().type() != lexeme::RightBracket) {
+                error("a list type's extent ends with ']', as in 'x: [N] T'");
+                return {};
+            }
+            next();
+            n->extents.push_back(std::move(extent));
+        }
+        if (!n->extents.empty()) {
+            allow_omitting_type_name = false;
+        }
 
         while (
             (curr().type() == lexeme::Keyword && curr() == "const")
@@ -10058,7 +10111,7 @@ private:
         }
 
         //  Or just a (possibly empty == deduced) type-id
-        else if (auto t = type_id(true, !is_template_parameter, true))
+        else if (auto t = type_id(true, !is_template_parameter, true, is_parameter && !is_template_parameter))
         {
             if (
                 t->get_token()
@@ -10089,7 +10142,12 @@ private:
             }
 
             if (curr().type() == lexeme::LeftBracket) {
-                error("C-style array types are not allowed, use std::array instead");
+                if (n->has_wildcard_type()) {
+                    error("a list type, [N] T, is only a parameter's type - for an object, use std::array");
+                }
+                else {
+                    error("C-style array types are not allowed, use std::array instead");
+                }
                 return {};
             }
         }

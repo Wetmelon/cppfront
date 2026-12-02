@@ -1674,12 +1674,39 @@ public:
             return false;
         }
 
+        //  A constructor with no body is a deduction guide, of a template type
+        //  at namespace scope, whose parameters are only read
+        if (n.is_deduction_guide())
+        {
+            auto type = n.get_parent();
+            if (
+                !type
+                || !type->is_type()
+                || !type->template_parameters
+                )
+            {
+                handle_error(
+                    n.position(),
+                    "a constructor without a body is a deduction guide, which only a template type has - give the constructor a body"
+                );
+                return false;
+            }
+            if (!type->parent_is_namespace()) {
+                handle_error(
+                    n.position(),
+                    "(temporary alpha limitation) a deduction guide is only supported on a type at namespace scope"
+                );
+                return false;
+            }
+        }
+
         //  A nonvirtual and nondefaultable function must have an initializer
         if (
             n.is_function()
             && !n.is_virtual_function()
             && !n.is_defaultable_function()
             && !n.has_initializer()
+            && !n.is_deduction_guide()
             )
         {
             handle_error(
@@ -1975,7 +2002,11 @@ public:
             }
             auto& func = std::get<declaration_node::a_function>(n.type);
 
-            if (func->has_declared_return_type())
+            //  ... except a deduction guide, whose return type is the type it deduces
+            if (
+                func->has_declared_return_type()
+                && !n.is_deduction_guide()
+                )
             {
                 handle_error(
                     func->parameters->parameters[0]->position(),

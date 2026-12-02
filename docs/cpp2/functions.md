@@ -90,6 +90,23 @@ wrap_f: (
 }
 ```
 
+A parameter can take a [list](common.md#lists) whose bounds it deduces: `#!cpp xs: [N] T` is a list of `N` values of type `T`, `#!cpp m: [R][C] T` a list of `R` lists of `C`, and `#!cpp rows...: [Ns] T` a pack of lists. Such a parameter is passed `in` (the default) or `inout`, as a reference to a Cpp1 array, so it keeps its bounds and never decays, and indexing it is bounds-checked. A list type is a parameter's only: an object or a member that holds values uses `std::array`.
+
+``` cpp title="List parameters" hl_lines="1 7"
+total: <N: size_t> (xs: [N] int) -> int = {
+    s := 0;
+    for xs do (x) { s += x; }
+    return s;
+}
+
+trace: <N: size_t> (m: [N][N] double) -> double = { /* ... */ }
+
+main: () = {
+    std::cout << total([1, 2, 3]);                     // N is 3
+    std::cout << trace([[1.0, 2.0], [3.0, 4.0]]);      // N is 2
+}
+```
+
 
 ### <a id="return-values"></a> Return values
 

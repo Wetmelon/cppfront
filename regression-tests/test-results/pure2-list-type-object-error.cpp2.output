@@ -1,0 +1,3 @@
+pure2-list-type-object-error.cpp2...
+pure2-list-type-object-error.cpp2(2,4): error: a list type, [N] T, is only a parameter's type - for an object, use std::array (at '[')
+

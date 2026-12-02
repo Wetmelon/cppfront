@@ -5087,6 +5087,173 @@ public:
 
 
     //-----------------------------------------------------------------------
+    //  A list parameter's Cpp1 declarator, T const (&name)[N][M], or a pack's
+    //  T const (&... name)[N]; unnamed when name is empty
+    //
+    auto list_parameter(
+        type_id_node const& type,
+        passing_style       pass,
+        bool                is_variadic,
+        std::string const&  name
+    )
+        -> std::string
+    {
+        auto ret = print_to_string(type);
+        if (pass != passing_style::inout) {
+            ret += " const";
+        }
+        ret += " (&";
+        if (is_variadic) {
+            ret += "...";
+            if (!name.empty()) {
+                ret += " ";
+            }
+        }
+        ret += name + ")";
+        for (auto const& e : type.extents) {
+            assert(e);
+            ret += "[" + print_to_string(*e) + "]";
+        }
+        return ret;
+    }
+
+
+    //-----------------------------------------------------------------------
+    //  A deduction guide, a constructor without a body in a template type:
+    //  emitted after the type as
+    //
+    //      template<P...> Type(params) -> Type<P...>;
+    //
+    //  P... are the type's template parameters that the guide's parameters
+    //  mention, then the guide's own; the deduced type is the one the guide
+    //  names (-> Type<...>), or the type on those of its parameters, which
+    //  must then be a leading run (the rest defaulted). The parameters are
+    //  read only for deduction: by value, a list as a reference to an array.
+    //
+    auto emit_deduction_guide(
+        declaration_node const& type,
+        declaration_node const& guide
+    )
+        -> void
+    {
+        auto const& func = std::get<declaration_node::a_function>(guide.type);
+        assert(func && func->parameters && type.template_parameters);
+
+        auto mentions = [](std::string const& text, std::string const& name) -> bool {
+            auto is_id = [](char c) { return std::isalnum(static_cast<unsigned char>(c)) || c == '_'; };
+            for (auto pos = text.find(name); pos != text.npos; pos = text.find(name, pos + 1)) {
+                auto end = pos + name.size();
+                if (
+                    (pos == 0 || !is_id(text[pos - 1]))
+                    && (end == text.size() || !is_id(text[end]))
+                    )
+                {
+                    return true;
+                }
+            }
+            return false;
+        };
+
+        auto template_parameter = [&](parameter_declaration_node const& p) -> std::string {
+            auto name = p.declaration->name()->to_string();
+            auto dots = std::string{p.declaration->is_variadic ? "..." : ""};
+            if (p.declaration->is_type()) {
+                return "typename" + dots + " " + name;
+            }
+            return print_to_string(*std::get<declaration_node::an_object>(p.declaration->type)) + dots + " " + name;
+        };
+
+        //  The parameters, and their types alone (what the template parameters
+        //  are looked up in)
+        auto params = std::string{};
+        auto types  = std::string{};
+        for (auto const& p : func->parameters->parameters) {
+            assert(p && p->declaration);
+            if (p->has_name("this")) {
+                continue;
+            }
+            if (p->pass != passing_style::in) {
+                errors.emplace_back( p->position(), "a deduction guide's parameters are 'in' (the default): it only reads their types" );
+                return;
+            }
+            auto const& t = *std::get<declaration_node::an_object>(p->declaration->type);
+            if (t.is_wildcard()) {
+                errors.emplace_back( p->position(), "a deduction guide's parameter needs a type: it is what the guide deduces from" );
+                return;
+            }
+            if (!params.empty()) {
+                params += ", ";
+            }
+            auto pname = p->declaration->name()->to_string();
+            if (pname == "_") {
+                pname = "unnamed_param_" + std::to_string(p->ordinal);
+            }
+            if (!t.extents.empty()) {
+                params += list_parameter(t, passing_style::in, p->declaration->is_variadic, pname);
+                types += list_parameter(t, passing_style::in, p->declaration->is_variadic, "") + " ";
+            }
+            else {
+                params += print_to_string(t) + (p->declaration->is_variadic ? "... " : " ") + pname;
+                types += print_to_string(t) + " ";
+            }
+        }
+
+        //  Its template parameters: the type's it mentions, then its own
+        auto tparams = std::string{};
+        auto deduced = std::vector<parameter_declaration_node const*>{};
+        for (auto const& p : type.template_parameters->parameters) {
+            if (mentions(types, p->declaration->name()->to_string())) {
+                deduced.push_back(p.get());
+                tparams += (tparams.empty() ? "" : ", ") + template_parameter(*p);
+            }
+        }
+        if (guide.template_parameters) {
+            for (auto const& p : guide.template_parameters->parameters) {
+                tparams += (tparams.empty() ? "" : ", ") + template_parameter(*p);
+            }
+        }
+
+        //  The type it deduces
+        auto name = print_to_string(*type.identifier);
+        auto result = std::string{};
+        if (auto r = std::get_if<function_type_node::id>(&func->returns)) {
+            result = print_to_string(*r->type);
+        }
+        else {
+            auto args = std::string{};
+            auto in_run = true;
+            for (auto const& p : type.template_parameters->parameters) {
+                auto is_deduced = std::find(deduced.begin(), deduced.end(), p.get()) != deduced.end();
+                if (
+                    (!in_run && is_deduced)
+                    || (!is_deduced && !p->declaration->initializer)
+                    )
+                {
+                    errors.emplace_back(
+                        guide.position(),
+                        "this deduction guide doesn't deduce '" + p->declaration->name()->to_string()
+                            + "' - name the type it deduces, as in '-> " + name + "<...>'"
+                    );
+                    return;
+                }
+                if (is_deduced) {
+                    args += (args.empty() ? "" : ", ") + p->declaration->name()->to_string() + (p->declaration->is_variadic ? "..." : "");
+                }
+                else {
+                    in_run = false;
+                }
+            }
+            result = name + "<" + args + ">";
+        }
+
+        printer.print_cpp2(
+            "template<" + tparams + "> " + name + "(" + params + ") -> " + result + ";\n",
+            guide.position()
+        );
+    }
+
+
+    //-----------------------------------------------------------------------
     //
     auto emit(
         parameter_declaration_node const& n,
@@ -5285,6 +5452,34 @@ public:
 
             emit_template_name();
             emit_initializer();
+            return;
+        }
+
+        //-----------------------------------------------------------------------
+        //  A list parameter, x: [N] T: a reference to a Cpp1 array, whose
+        //  bounds a list argument deduces and which never decays
+
+        if (!type_id.extents.empty())
+        {
+            if (
+                n.pass != passing_style::in
+                && n.pass != passing_style::inout
+                )
+            {
+                errors.emplace_back(
+                    n.position(),
+                    "a list parameter is passed 'in' (the default) or 'inout'"
+                );
+                return;
+            }
+            if (n.declaration->initializer) {
+                errors.emplace_back(
+                    n.position(),
+                    "a list parameter can't have a default argument"
+                );
+                return;
+            }
+            printer.print_cpp2( list_parameter(type_id, n.pass, n.declaration->is_variadic, identifier == "_" ? "" : identifier), n.position() );
             return;
         }
 
@@ -7030,6 +7225,7 @@ public:
             auto saved_for_body         = std::vector<std::pair<std::string, source_position>>{};
             auto found_constructor      = false;
             auto found_that_constructor = false;
+            auto guides                 = std::vector<declaration_node const*>{};
             assert(compound_stmt);
 
             auto start_body = [&]{
@@ -7072,6 +7268,15 @@ public:
 
                 auto& decl = std::get<statement_node::declaration>(stmt->statement);
                 assert(decl);
+
+                //  A deduction guide isn't a member: it follows the type
+                if (decl->is_deduction_guide()) {
+                    if (!sema.check(*decl)) {
+                        return;
+                    }
+                    guides.push_back(decl.get());
+                    continue;
+                }
 
                 if (
                     decl->is_alias()
@@ -7181,6 +7386,10 @@ public:
                 }
 
                 printer.print_cpp2("};\n", compound_stmt->close_brace);
+
+                for (auto guide : guides) {
+                    emit_deduction_guide(n, *guide);
+                }
             }
         }
 

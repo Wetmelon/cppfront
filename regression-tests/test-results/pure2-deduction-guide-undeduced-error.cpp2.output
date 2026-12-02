@@ -1,0 +1,3 @@
+pure2-deduction-guide-undeduced-error.cpp2...
+pure2-deduction-guide-undeduced-error.cpp2(5,5): error: this deduction guide doesn't deduce 'U' - name the type it deduces, as in '-> Pair<...>'
+
