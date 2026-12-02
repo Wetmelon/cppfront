@@ -2655,6 +2655,7 @@ public:
                 ;
         }
         else {
+            check_next_has_effect(n);
             auto next = std::string{};
             if (auto list = next_list(n)) {
                 for (auto const& x : list->expressions) {
@@ -4692,10 +4693,56 @@ public:
         return list && list->is_list ? list : nullptr;
     }
 
+    //  A next-clause, or an element of its list, that is only a name, a
+    //  literal or a function expression does nothing: next [bump, bump]
+    //  never calls bump. Cpp1 would warn about the single one, and the list's
+    //  void casts would silence it, so cppfront says so for both.
+    //
+    auto check_next_has_effect(iteration_statement_node const& n)
+        -> void
+    {
+        auto check = [&](auto const& expr) {
+            auto p = expr.get_if_only_a_postfix_expression_node();
+            if (
+                !p
+                || !p->ops.empty()
+                || !p->expr
+                )
+            {
+                return;
+            }
+            auto decl = p->expr->get_declaration();
+            if (
+                p->expr->is_id_expression()
+                || p->expr->is_literal()
+                || (decl && decl->is_function_expression())
+                )
+            {
+                errors.emplace_back(
+                    p->position(),
+                    "'next " + p->to_string() + "' does nothing"
+                        + (p->expr->is_literal() ? "" : " - to call it, add '()'")
+                );
+            }
+        };
+        if (!n.next_expression) {
+            return;
+        }
+        if (auto list = next_list(n)) {
+            for (auto const& x : list->expressions) {
+                check(*x.expr->expr);
+            }
+        }
+        else {
+            check(*n.next_expression);
+        }
+    }
+
     auto emit_next(iteration_statement_node const& n)
         -> void
     {
         assert(n.next_expression);
+        check_next_has_effect(n);
         auto list = next_list(n);
         if (!list) {
             emit(*n.next_expression);

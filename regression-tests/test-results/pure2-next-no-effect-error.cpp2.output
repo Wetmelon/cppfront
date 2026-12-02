@@ -1,0 +1,7 @@
+pure2-next-no-effect-error.cpp2...
+pure2-next-no-effect-error.cpp2(6,23): error: 'next bump' does nothing - to call it, add '()'
+pure2-next-no-effect-error.cpp2(6,29): error: 'next bump' does nothing - to call it, add '()'
+pure2-next-no-effect-error.cpp2(7,22): error: 'next bump' does nothing - to call it, add '()'
+pure2-next-no-effect-error.cpp2(8,28): error: 'next 1' does nothing
+pure2-next-no-effect-error.cpp2(9,33): error: 'next :() -> forward _ = k&$*++' does nothing - to call it, add '()'
+

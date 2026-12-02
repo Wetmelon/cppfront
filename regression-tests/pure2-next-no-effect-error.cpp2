@@ -1,0 +1,10 @@
+//  A next-clause, or an element of its list, that is only a name, a literal
+//  or a function expression does nothing: it is never called
+main: () = {
+    k := 0;
+    bump := :() = k&$*++;
+    while k < 3 next [bump, bump] { bump(); }
+    while k < 6 next bump { bump(); }
+    while k < 9 next [k++, 1] { }
+    for constexpr 0 ..< 2 next [:() = k&$*++] do (i) { _ = i; }
+}
