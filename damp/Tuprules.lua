@@ -3,6 +3,8 @@
 -- Optional keys in tup.config at the repo root:
 --   CONFIG_COMPILER_PATH=...  directory holding g++ (default: g++ on PATH)
 --   CONFIG_DAMP_INC=...       Damp's include directory (default: the damp clone next to this one)
+--   CONFIG_ARM_CXX=...        arm-none-eabi-g++ for the freestanding checks (default: the one in
+--                             C:/Tools; where it is missing those checks are skipped and pass)
 
 local function with_slash(path)
     if path ~= "" and path:sub(-1) ~= "/" and path:sub(-1) ~= "\\" then
@@ -36,3 +38,11 @@ LDFLAGS = "-Wl,--gc-sections -static"
 
 CPPFRONT = "build/cppfront.exe"
 CPPFRONT_FLAGS = "-q -fno-exceptions -fno-rtti"
+
+-- The freestanding checks: Cortex-M4F, and the ETL beside Damp's include directory.
+ARM_CXX = tup.getconfig("ARM_CXX")
+if ARM_CXX == "" then
+    ARM_CXX = "C:/Tools/arm-none-eabi-gcc-14.2.1/bin/arm-none-eabi-g++.exe"
+end
+ARM_FLAGS = "-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16"
+ETL_INC = DAMP_INC .. "/../libs/etl/include"
