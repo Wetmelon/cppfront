@@ -1,0 +1,41 @@
+//  A next-clause that is a list evaluates each element in order after every
+//  iteration, as evaluating any list does, including after a continue
+
+main: () = {
+    //  while: two steps, and a continue that still runs both
+    i := 0;
+    j := 10;
+    while i < 4
+    next [i++, j--]
+    {
+        if i == 1 { continue; }
+        std::cout << i << ":" << j << " ";
+    }
+    std::cout << "| " << i << ":" << j << "\n";
+
+    //  do-while and a range for
+    k := 0;
+    n := 0;
+    do {
+        n += k;
+    }
+    next [k++, n *= 2]
+    while k < 3;
+    count := 0;
+    for [10, 20, 30] next [count++, n++] do (e) {
+        if e == 20 { continue; }
+        n += e;
+    }
+    std::cout << k << " " << n << " " << count << "\n";
+
+    //  for constexpr, and an empty list
+    sum := 0;
+    steps := 0;
+    for constexpr 0 ..< 3 next [steps++, sum += 100] do (v) {
+        sum += v;
+    }
+    while steps < 5 next [] {
+        steps++;
+    }
+    std::cout << sum << " " << steps << "\n";
+}

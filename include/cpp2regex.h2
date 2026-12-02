@@ -520,7 +520,7 @@ group_ref_token_matcher: <CharT, group: int, case_insensitive: bool, reverse: bo
     while
         group_pos != group_end
         && cur != ctx.end
-    next group_pos += group_inc
+    next [group_pos += group_inc, cur++]
     {
         if constexpr case_insensitive {
             if string_util::safe_tolower(group_pos*) != string_util::safe_tolower(cur*) {
@@ -532,7 +532,6 @@ group_ref_token_matcher: <CharT, group: int, case_insensitive: bool, reverse: bo
                 return false;
             }
         }
-        cur++;
     }
 
     if group_pos == group_end {

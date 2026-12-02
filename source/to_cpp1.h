@@ -2655,7 +2655,18 @@ public:
                 ;
         }
         else {
-            auto next = "static_cast<void>(" + print_to_string(*n.next_expression) + ")";
+            auto next = std::string{};
+            if (auto list = next_list(n)) {
+                for (auto const& x : list->expressions) {
+                    next += (next.empty() ? "" : ", ") + std::string{"static_cast<void>("} + print_to_string(*x.expr) + ")";
+                }
+                if (next.empty()) {
+                    next = "static_cast<void>(0)";
+                }
+            }
+            else {
+                next = "static_cast<void>(" + print_to_string(*n.next_expression) + ")";
+            }
             fold = jumps
                 ? "static_cast<void>((... && (" + call + " && (" + next + ", true))))"
                 : "((" + call + ", " + next + "), ...)"
@@ -2699,7 +2710,7 @@ public:
                 emit(*n.condition);
                 printer.print_cpp2("; ", n.position());
                 printer.add_pad_in_this_line(-10);
-                emit(*n.next_expression);
+                emit_next(n);
             }
             printer.print_cpp2(" ) ", n.position());
             if (!labelname.empty()) {
@@ -2734,7 +2745,7 @@ public:
                 //  Gotta say, this feels kind of nifty... short-circuit eval
                 //  and smuggling work into a condition via a lambda, O my...
                 printer.print_cpp2("[&]{ ", n.position());
-                emit(*n.next_expression);
+                emit_next(n);
                 printer.print_cpp2(" ; return true; }() && ", n.position());
             }
             emit(*n.condition);
@@ -2799,7 +2810,7 @@ public:
 
             if (n.next_expression) {
                 printer.print_cpp2(" while (false); ", n.position());
-                emit(*n.next_expression);
+                emit_next(n);
                 printer.print_cpp2("; }", n.position());
             }
 
@@ -4666,6 +4677,40 @@ public:
         -> bool
     {
         return n.is_list;
+    }
+
+    //  A next-clause that is a list, next [a, b], evaluates the list and
+    //  discards it: each element in order, as a braced-init-list's are. It
+    //  is emitted as static_cast<void>(a), static_cast<void>(b), whose comma
+    //  between void operands is Cpp1's built-in one, which no type overloads.
+    //  Returns the list, or null for any other next-clause.
+    //
+    auto next_list(iteration_statement_node const& n)
+        -> expression_list_node const*
+    {
+        auto list = n.next_expression ? n.next_expression->get_expression_list() : nullptr;
+        return list && list->is_list ? list : nullptr;
+    }
+
+    auto emit_next(iteration_statement_node const& n)
+        -> void
+    {
+        assert(n.next_expression);
+        auto list = next_list(n);
+        if (!list) {
+            emit(*n.next_expression);
+            return;
+        }
+        auto first = true;
+        for (auto const& x : list->expressions) {
+            if (!first) {
+                printer.print_cpp2(", ", list->position());
+            }
+            first = false;
+            printer.print_cpp2("static_cast<void>(", list->position());
+            emit(*x.expr);
+            printer.print_cpp2(")", list->position());
+        }
     }
 
     //  An argument or list element that is a list is emitted as a
