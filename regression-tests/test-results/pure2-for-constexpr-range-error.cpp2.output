@@ -1,0 +1,3 @@
+pure2-for-constexpr-range-error.cpp2...
+pure2-for-constexpr-range-error.cpp2(6,19): error: a 'for constexpr' range must be 'first ..< last' or 'first ..= last', with constant bounds
+

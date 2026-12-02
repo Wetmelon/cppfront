@@ -1,0 +1,8 @@
+
+//  A 'for constexpr' parameter is each value in turn, a constant
+
+main: () = {
+    for constexpr 0 ..< 3 do (inout i) {
+        std::cout << i;
+    }
+}

@@ -382,6 +382,39 @@ outer: while i<M next i++ {      // loop named "outer"
 ```
 
 
+#### <a id="for-constexpr"></a> `#!cpp for constexpr` — Loops expanded at compile time
+
+**`#!cpp for constexpr first ..< last do (i)`** ***statement*** says "for each value from `first` up to `last`, call it `i` and perform the statement, with `i` a constant." The statement is expanded at compile time, once per value, so `i` is a constant expression that can be used wherever one is required, such as a template argument or an `#!cpp if constexpr` condition. Use `..=` to include `last`, the same as for [ranges](expressions.md#ranges). The bounds must be constant expressions of integer type, and `i` has their common type unless the parameter declares a type, as in `(i: int)`; the parameter is always a read-only `in` parameter. An empty range performs nothing. This is C++26's expansion statement (`template for`) for a range of integers, which Cpp1 code otherwise writes by hand as a lambda over a `std::integer_sequence`.
+
+For example:
+
+``` cpp title="Using for constexpr" hl_lines="3 13 14"
+dot: (a: std::array<double, 4>, x: std::array<double, 4>) -> double == {
+    s := 0.0;
+    for constexpr 0 ..< 4 do (i) {  // for each i in 0, 1, 2, 3, as a constant
+        s += std::get<i>(a) * std::get<i>(x);
+    }
+    return s;
+}
+
+//  The product of a lower-triangular s by x, where an inner loop's
+//  bounds can use an outer loop's value
+lower_times: (s: std::array<std::array<double, 3>, 3>, x: std::array<double, 3>) -> std::array<double, 3> == {
+    y: std::array<double, 3> = ();
+    for constexpr 0 ..< 3 do (r) {
+        for constexpr 0 ..= r do (c) {
+            std::get<r>(y) += std::get<c>(std::get<r>(s)) * std::get<c>(x);
+        }
+    }
+    return y;
+}
+```
+
+Each value's statement is lowered to a Cpp1 lambda that has the value as a template parameter and is forced inline, so the loop compiles to straight-line code, the same as the hand-written expansion. The body can read and write the enclosing function's local variables.
+
+`#!cpp break`, `#!cpp continue` and `next` work as for any loop, including by the loop's name: `#!cpp continue` goes on with the next value, `#!cpp break` stops the loop, and `next` runs after each value's statement unless it was stopped by `#!cpp break`. Because each value's statement is its own function in the lowered code, a `#!cpp return` from inside the loop, or a `#!cpp break` or `#!cpp continue` that names a loop outside the `#!cpp for constexpr`, is an error; instead, `#!cpp break` the `#!cpp for constexpr` and do that after it.
+
+
 ### <a id="catch"></a> `#!cpp throw`, `#!cpp try`, `#!cpp catch` — Exceptions
 
 **`#!cpp throw`**, **`#!cpp try`** and **`#!cpp catch`** are like always in C++, except:

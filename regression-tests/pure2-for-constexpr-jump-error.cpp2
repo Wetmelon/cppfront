@@ -1,0 +1,31 @@
+
+//  A 'for constexpr' body is a function per value: a 'return' can't leave it,
+//  and no 'break' or 'continue' can jump out of it to an enclosing loop
+
+f: (v: std::vector<int>) -> int = {
+    outer: for v do (x) {
+        for constexpr 0 ..< 3 do (i) {
+            if x == i {
+                break outer;
+            }
+            if x == 2 * i {
+                return i;
+            }
+        }
+    }
+    return 0;
+}
+
+g: () = {
+    a: for constexpr 0 ..< 3 do (i) {
+        for constexpr 0 ..< 3 do (j) {
+            if i == j {
+                continue a;
+            }
+        }
+        h := :() = { break; };
+        h();
+    }
+}
+
+main: () = { }

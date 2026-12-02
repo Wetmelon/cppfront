@@ -1,0 +1,114 @@
+// Compile-time loops: `for constexpr` over Damp's types. Each is an expansion Damp writes by hand
+// as a lambda over an index sequence (masked_gains.hpp, sqrt_covariance.hpp), and each is checked
+// against the same product with run-time loops, at compile time and at run time.
+#include "damp/control.hpp"
+
+expand: namespace = {
+
+// A gain known at compile time, with exact zeros
+rows: std::size_t == 2;
+cols: std::size_t == 4;
+K: damp::Matrix<rows, cols, double> == (
+    (1.5, 0.0, -2.0, 0.0),
+    (0.0, 0.25, 0.0, 3.0)
+);
+
+// K x as masked_row_times does: one term per nonzero entry of K, and no code for a zero
+masked_times: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double> == {
+    y: damp::ColVec<rows, double> = ();
+    for constexpr 0 ..< rows do (r) {
+        for constexpr 0 ..< cols do (c) {
+            if constexpr K(r, c) != 0.0 {
+                y(r) += K(r, c) * x(c);
+            }
+        }
+    }
+    return y;
+}
+
+masked_times_loops: (x: damp::ColVec<cols, double>) -> damp::ColVec<rows, double> == {
+    y: damp::ColVec<rows, double> = ();
+    for 0 ..< rows do (r) {
+        for 0 ..< cols do (c) {
+            y(r) += K(r, c) * x(c);
+        }
+    }
+    return y;
+}
+
+// S ← A S in place for a lower-triangular S, as times_factor_in_place does: column j of the
+// product reads rows j.. of column j of S only, so one column of scratch is all it takes. The
+// inner loop's bounds depend on the outer loop's value.
+times_factor_in_place: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inout S: damp::Matrix<N, N, T>) == {
+    for constexpr 0 ..< N do (j) {
+        column: damp::ColVec<N, T> = ();
+        for constexpr 0 ..< N do (i) {
+            for constexpr j ..< N do (k) {
+                column(i) += A(i, k) * S(k, j);
+            }
+        }
+        for constexpr 0 ..< N do (i) {
+            S(i, j) = column(i);
+        }
+    }
+}
+
+times_factor_loops: <N: std::size_t, T: type> (A: damp::Matrix<N, N, T>, inout S: damp::Matrix<N, N, T>) == {
+    for 0 ..< N do (j) {
+        column: damp::ColVec<N, T> = ();
+        for 0 ..< N do (i) {
+            for j ..< N do (k) {
+                column(i) += A(i, k) * S(k, j);
+            }
+        }
+        for 0 ..< N do (i) {
+            S(i, j) = column(i);
+        }
+    }
+}
+
+A: damp::Matrix<3, 3, double> == (
+    (1.0, 0.5, 0.0),
+    (-0.25, 1.0, 0.125),
+    (0.0, 2.0, 1.0)
+);
+
+times_factor: (S0: damp::Matrix<3, 3, double>, expanded: bool) -> damp::Matrix<3, 3, double> == {
+    S := S0;
+    if expanded {
+        times_factor_in_place(A, S);
+    }
+    else {
+        times_factor_loops(A, S);
+    }
+    return S;
+}
+
+S0: damp::Matrix<3, 3, double> == (
+    (2.0, 0.0, 0.0),
+    (0.5, 1.5, 0.0),
+    (-1.0, 0.25, 0.75)
+);
+
+x0: damp::ColVec<cols, double> == (1.0, -2.0, 0.5, 4.0);
+
+}
+
+main: (args) -> int = {
+    static_assert(expand::times_factor(expand::S0, true) == expand::times_factor(expand::S0, false));
+    static_assert(expand::masked_times(expand::x0) == expand::masked_times_loops(expand::x0));
+
+    // At run time, on data the compiler can't fold
+    S := expand::S0;
+    S(2, 2) = 0.5 * args.argc;
+    x := expand::x0;
+    x(3) = 0.5 * args.argc;
+    AS := expand::times_factor(S, true);
+    Kx := expand::masked_times(x);
+    if AS != expand::times_factor(S, false) || Kx != expand::masked_times_loops(x) {
+        std::cout << "expand: FAIL: the expansions differ from the loops\n";
+        return 1;
+    }
+    std::cout << "expand: A S and K x by for constexpr match the loops: (A S)(2, 2) = (AS(2, 2))$, K x = [(Kx(0))$, (Kx(1))$]\n";
+    return 0;
+}

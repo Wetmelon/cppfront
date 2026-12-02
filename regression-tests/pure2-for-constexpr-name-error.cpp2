@@ -1,0 +1,11 @@
+
+//  Nested 'for constexpr' loops need distinct parameter names: each
+//  parameter is a template parameter of its loop's body
+
+main: () = {
+    for constexpr 0 ..< 2 do (i) {
+        for constexpr 0 ..< 2 do (i) {
+            std::cout << i;
+        }
+    }
+}

@@ -2357,8 +2357,9 @@ struct parameter_declaration_node;
 
 struct iteration_statement_node
 {
-    token const*                                label      = {};
-    token const*                                identifier = {};
+    token const*                                label        = {};
+    token const*                                identifier   = {};
+    bool                                        is_constexpr = false;   // used for "for constexpr"
     std::unique_ptr<assignment_expression_node> next_expression;    // if used, else null
     std::unique_ptr<logical_or_expression_node> condition;          // used for "do" and "while", else null
     std::unique_ptr<compound_statement_node>    statements;         // used for "do" and "while", else null
@@ -2416,6 +2417,12 @@ struct iteration_statement_node
         -> bool
     {
         return *identifier == "for";
+    }
+
+    auto is_for_constexpr() const
+        -> bool
+    {
+        return is_for() && is_constexpr;
     }
 
     auto get_for_range() const
@@ -5960,8 +5967,11 @@ auto pretty_print_visualize(iteration_statement_node const& n, int indent)
     }
     else {
         assert (n.range && n.parameter && n.body);
-        ret += "for "
-            + pretty_print_visualize(*n.range, indent)
+        ret += "for ";
+        if (n.is_constexpr) {
+            ret += "constexpr ";
+        }
+        ret += pretty_print_visualize(*n.range, indent)
             + next_expr
             + "\n" + pre(indent) + "do (" + pretty_print_visualize(*n.parameter, indent + 1) + ")"
             + pretty_print_visualize(*n.body, indent+1);
@@ -8314,6 +8324,7 @@ private:
     //G     label? 'while' logical-or-expression next-clause? compound-statement
     //G     label? 'do' compound-statement next-clause? 'while' logical-or-expression ';'
     //G     label? 'for' expression next-clause? 'do' unnamed-declaration
+    //G     label? 'for' 'constexpr' postfix-expression next-clause? 'do' unnamed-declaration
     //G
     //G label:
     //G     identifier ':'
@@ -8353,6 +8364,20 @@ private:
 
         n->identifier = &curr();
         next();
+
+        //  'for constexpr' expands its body at compile time, once per value
+        if (
+            curr().type() == lexeme::Keyword
+            && curr() == "constexpr"
+            )
+        {
+            if (*n->identifier != "for") {
+                error("a '" + n->identifier->to_string() + "' loop cannot be 'constexpr' - only a 'for constexpr' loop over a range of constant values is supported");
+                return {};
+            }
+            n->is_constexpr = true;
+            next();
+        }
 
         //-----------------------------------------------------------------
         //  We'll do these same things in different orders,
@@ -8442,6 +8467,21 @@ private:
                 return {};
             }
 
+            //  A 'for constexpr' range is 'first ..< last' or 'first ..= last'
+            //  (the bounds are checked to be constant expressions by Cpp1)
+            if (n->is_constexpr) {
+                auto range = n->range->expr->get_if_only_a_postfix_expression_node();
+                if (
+                    !range
+                    || range->ops.empty()
+                    || !range->ops.back().last_expr
+                    )
+                {
+                    error("a 'for constexpr' range must be 'first ..< last' or 'first ..= last', with constant bounds", false, n->range->position());
+                    return {};
+                }
+            }
+
             if (!handle_optional_next_clause()) { return {}; }
 
             if (
@@ -8469,6 +8509,20 @@ private:
 
             if (curr().type() != lexeme::RightParen) {
                 error("expected ')' after 'for' parameter");
+                return {};
+            }
+
+            //  A 'for constexpr' parameter is each value in turn, as a constant
+            if (
+                n->is_constexpr
+                && (
+                    n->parameter->pass != passing_style::in
+                    || n->parameter->declaration->is_variadic
+                    || n->parameter->declaration->initializer
+                    )
+                )
+            {
+                error("a 'for constexpr' parameter is a constant - it can only be passed 'in' (the default), with no initializer", false, n->parameter->position());
                 return {};
             }
             next();     // eat ')'
@@ -10824,6 +10878,9 @@ public:
         o << pre(indent) << "iteration-statement\n";
         assert(n.identifier);
         o << pre(indent+1) << "identifier: " << std::string_view(*n.identifier) << "\n";
+        if (n.is_constexpr) {
+            o << pre(indent+1) << "is_constexpr: true\n";
+        }
     }
 
     auto start(contract_node const& n, int indent) -> void

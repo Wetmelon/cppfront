@@ -1,0 +1,106 @@
+
+//  for constexpr: the body is instantiated once per value of the range,
+//  with the loop parameter a constant expression
+
+N: std::size_t == 4;
+
+//  The value is usable as a template argument
+dot: (a: std::array<double, N>, x: std::array<double, N>) -> double == {
+    s := 0.0;
+    for constexpr 0 ..< N do (i) {
+        s += std::get<i>(a) * std::get<i>(x);
+    }
+    return s;
+}
+
+//  Nested, with the inner bounds from the outer value, and 'if constexpr'
+triangle: (x: std::array<double, N>) -> double == {
+    s := 0.0;
+    for constexpr 0 ..< N do (j) {
+        for constexpr j ..< N do (k) {
+            if constexpr k != 2 {
+                s += std::get<k>(x) * (j + 1);
+            }
+        }
+    }
+    return s;
+}
+
+//  The parameter has the bounds' common type; '..=' includes the last value,
+//  and an empty range is no code
+bounds: () -> int == {
+    lo: short == -2;
+    hi: short == 2;
+    s := 0;
+    for constexpr lo ..= hi do (v) {
+        static_assert( std::is_same_v<decltype(v), short> );
+        s += v * v;
+    }
+    for constexpr 0 ..< 0 do (_) {
+        s += 1000;
+    }
+    for constexpr 0 ..< 3u do (u: int) {
+        static_assert( std::is_same_v<decltype(u), int> );
+        s += u;
+    }
+    return s;
+}
+
+//  'continue' goes on with the next value, 'break' stops,
+//  and 'next' runs after each value's body unless it broke
+jumps: () -> int == {
+    n := 0;
+    m := 0;
+    outer: for constexpr 1 ..= 5 next n++ do (i) {
+        if constexpr i % 2 == 0 {
+            continue outer;
+        }
+        for (4, 5) do (x) {
+            if x == i {
+                break outer;
+            }
+        }
+        m += i;
+    }
+    return n * 100 + m;
+}
+
+//  An array whose size is the loop parameter
+sizes: () -> std::size_t == {
+    total: std::size_t = 0;
+    for constexpr 1 ..< N do (i) {
+        arr: std::array<int, i> = ();
+        total += arr.size();
+    }
+    return total;
+}
+
+counter: type = {
+    count: int = 0;
+    add: (inout this) = {
+        for constexpr 0 ..< 3 do (i) count += i;
+    }
+    get: (this) -> int = count;
+}
+
+main: () = {
+    static_assert( dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)) == 10.0 );
+    static_assert( triangle((1.0, 2.0, 3.0, 4.0)) == 47.0 );
+    static_assert( bounds() == 13 );
+    static_assert( jumps() == 404 );
+    static_assert( sizes() == 6 );
+
+    std::cout << "dot:      (dot((1.0, 2.0, 3.0, 4.0), (1.0, 1.0, 1.0, 1.0)))$\n";
+    std::cout << "triangle: (triangle((1.0, 2.0, 3.0, 4.0)))$\n";
+    std::cout << "bounds:   (bounds())$\n";
+    std::cout << "jumps:    (jumps())$\n";
+    std::cout << "sizes:    (sizes())$\n";
+
+    c: counter = ();
+    c.add();
+    std::cout << "counter:  (c.get())$\n";
+
+    std::cout << "values:  ";
+    for constexpr 0 ..< 5 do (i) std::cout << " " << i;
+    std::cout << "\n";
+}

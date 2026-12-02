@@ -1,0 +1,6 @@
+pure2-for-constexpr-jump-error.cpp2...
+pure2-for-constexpr-jump-error.cpp2(9,17): error: a 'break' cannot jump out of a 'for constexpr' body, which is expanded as a function per value, to an enclosing loop
+pure2-for-constexpr-jump-error.cpp2(12,17): error: a 'return' cannot leave a 'for constexpr' body, which is expanded as a function per value - use 'break' to stop the loop, then return after it
+pure2-for-constexpr-jump-error.cpp2(23,17): error: a 'continue' cannot jump out of a 'for constexpr' body, which is expanded as a function per value, to an enclosing loop
+pure2-for-constexpr-jump-error.cpp2(26,22): error: a 'break' in a function expression cannot jump out of a 'for constexpr' loop outside that function
+

@@ -1,0 +1,9 @@
+
+//  A 'for constexpr' range is 'first ..< last' or 'first ..= last'
+
+main: () = {
+    v: std::vector<int> = (1, 2, 3);
+    for constexpr v do (x) {
+        std::cout << x;
+    }
+}

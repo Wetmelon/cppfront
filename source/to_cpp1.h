@@ -1080,6 +1080,57 @@ public:
 
 //-----------------------------------------------------------------------
 //
+//  has_jump_to_loop: whether a loop's body has a 'break' or 'continue'
+//  of that loop -- not of a loop nested in the body, and not in a
+//  function expression in the body
+//
+//-----------------------------------------------------------------------
+//
+struct has_jump_to_loop
+{
+    iteration_statement_node const*              loop;
+    std::vector<iteration_statement_node const*> nested_loops     = {};
+    int                                          nested_functions = 0;
+    bool                                         found            = false;
+
+    auto start(iteration_statement_node const& n, int) -> void { nested_loops.push_back(&n); }
+    auto end  (iteration_statement_node const&,   int) -> void { nested_loops.pop_back(); }
+
+    auto start(declaration_node const& n, int) -> void { if (n.is_function()) { ++nested_functions; } }
+    auto end  (declaration_node const& n, int) -> void { if (n.is_function()) { --nested_functions; } }
+
+    auto start(jump_statement_node const& n, int) -> void
+    {
+        if (nested_functions > 0) {
+            return;
+        }
+        if (n.label) {
+            found |=
+                loop->label
+                && std::string_view{*n.label} == std::string_view{*loop->label}
+                ;
+        }
+        else {
+            found |= nested_loops.empty();
+        }
+    }
+
+    auto start(auto const&, int) -> void { }
+    auto end  (auto const&, int) -> void { }
+
+    static auto in(iteration_statement_node const& loop)
+        -> bool
+    {
+        assert(loop.body);
+        auto v = has_jump_to_loop{&loop};
+        loop.body->visit(v, 0);
+        return v.found;
+    }
+};
+
+
+//-----------------------------------------------------------------------
+//
 //  cppfront: a compiler instance
 //
 //-----------------------------------------------------------------------
@@ -1237,6 +1288,7 @@ class cppfront
     struct iter_info {
         iteration_statement_node const* stmt;
         bool used = false;
+        declaration_node const* function = {};  // the function whose body has the loop
     };
     std::vector<iter_info> iteration_statements;
 
@@ -2408,13 +2460,164 @@ public:
 
 
     //-----------------------------------------------------------------------
+    //  for constexpr first ..< last do (i) statement
+    //
+    //  The statement is instantiated once per value in the range, with that
+    //  value as a constant: the way such an expansion is written by hand in
+    //  Cpp1 (C++26 'template for'), as an immediately invoked lambda over an
+    //  integer sequence that calls the body, a lambda with the value as its
+    //  template parameter, once per value through a fold. Every lambda is
+    //  forced inline, so the expansion is straight-line code.
+    //
+    //  A 'break' or 'continue' of this loop returns from the body's lambda,
+    //  false to stop or true to go on with the next value, and the fold is
+    //  then an && that stops at the first false. A 'next' runs after each
+    //  value's body (outside the loop parameter's scope, as for every loop).
+    //
+    auto emit_for_constexpr(iteration_statement_node const& n)
+        -> void
+    {   STACKINSTR
+        assert(
+            n.is_for_constexpr()
+            && !n.condition
+            && !n.statements
+            && n.range
+            && n.parameter
+            && n.parameter->declaration
+            && n.body
+        );
+
+        //  The bounds: 'first' is the range's postfix-expression without
+        //  its final '..<' or '..=' term, which we take off to print it
+        auto range = n.range->expr->get_if_only_a_postfix_expression_node();
+        assert(
+            range
+            && !range->ops.empty()
+            && range->ops.back().last_expr
+        );
+        auto inclusive = range->ops.back().op->type() == lexeme::EllipsisEqual;
+        auto last      = print_to_string(*range->ops.back().last_expr);
+        auto range_op  = std::move(range->ops.back());
+        range->ops.pop_back();
+        auto first     = print_to_string(*range);
+        range->ops.push_back(std::move(range_op));
+
+        //  Parenthesize a bound unless it's a single name or literal
+        auto operand = [](std::string const& s) -> std::string {
+            auto simple = std::all_of(s.begin(), s.end(), [](char c) {
+                return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == ':' || c == '.';
+            });
+            if (simple) {
+                return s;
+            }
+            return "(" + s + ")";
+        };
+
+        //  Nested expansions need distinct template parameter names
+        auto depth = std::count_if(
+            iteration_statements.begin(),
+            iteration_statements.end() - 1,     // not this loop
+            [](auto const& s) { return s.stmt->is_for_constexpr(); }
+        );
+        auto suffix   = depth > 0 ? "_" + std::to_string(depth) : std::string{};
+        auto type     = "cpp2_T"    + suffix;
+        auto index    = "cpp2_I"    + suffix;
+        auto body     = "cpp2_body" + suffix;
+        auto inlining = std::string{" CPP2_FORCE_INLINE_LAMBDA_CLANG CPP2_FORCE_INLINE_LAMBDA"};
+
+        //  The loop parameter is the body's template parameter, of the
+        //  bounds' common type unless it says otherwise
+        auto const& type_id = *std::get<declaration_node::an_object>(n.parameter->declaration->type);
+        auto param = type_id.is_wildcard() ? type : print_to_string(type_id);
+        if (!n.parameter->declaration->has_name("_")) {
+            auto name = print_to_string(*n.parameter->declaration->identifier);
+            param += " " + name;
+
+            //  A template parameter's name can't be reused in a nested template
+            for (auto i = iteration_statements.begin(); i != iteration_statements.end() - 1; ++i) {
+                if (
+                    i->stmt->is_for_constexpr()
+                    && i->stmt->parameter->declaration->has_name(name)
+                    )
+                {
+                    errors.emplace_back(
+                        n.parameter->position(),
+                        "a 'for constexpr' parameter cannot have the same name as an enclosing 'for constexpr' loop's parameter ('" + name + "')"
+                    );
+                    return;
+                }
+            }
+        }
+        current_names.push_back(&*n.parameter->declaration);
+        auto guard = finally([&]{ current_names.pop_back(); });
+
+        auto jumps = has_jump_to_loop::in(n);
+
+        printer.print_cpp2(
+            "[&]<typename " + type + ", " + type + "... " + index + ">"
+                + "(std::integer_sequence<" + type + ", " + index + "...>)" + inlining + " { "
+                + "[[maybe_unused]] auto const " + body + " = [&]<" + param + ">()" + inlining
+                + (jumps ? " -> bool " : " -> void "),
+            n.position()
+        );
+
+        //  The body, which returns true after the last statement if a jump
+        //  can return false
+        auto epilog = std::vector<std::string>{};
+        if (jumps) {
+            epilog.push_back("return true;");
+        }
+        if (n.body->is_compound()) {
+            emit(*n.body, true, {}, false, {}, epilog);
+        }
+        else {
+            printer.print_cpp2("{ ", n.body->position());
+            emit(*n.body);
+            for (auto const& s : epilog) {
+                printer.print_cpp2(" " + s, n.body->position());
+            }
+            printer.print_cpp2(" }", n.body->position());
+        }
+
+        //  The fold, which calls it once per value
+        auto value = first == "0" ? index : operand(first) + " + " + index;
+        auto call  = body + ".template operator()<" + value + ">()";
+        auto fold  = std::string{};
+        if (!n.next_expression) {
+            fold = jumps
+                ? "(... && " + call + ")"
+                : "(" + call + ", ...)"
+                ;
+        }
+        else {
+            auto next = "static_cast<void>(" + print_to_string(*n.next_expression) + ")";
+            fold = jumps
+                ? "(... && (" + call + " && (" + next + ", true)))"
+                : "((" + call + ", " + next + "), ...)"
+                ;
+        }
+
+        auto count = first == "0" ? operand(last) : operand(last) + " - " + operand(first);
+        if (inclusive) {
+            count += " + 1";
+        }
+
+        printer.print_cpp2(
+            "; " + fold + "; }"
+                + "(std::make_integer_sequence<std::common_type_t<decltype(" + first + "), decltype(" + last + ")>, " + count + ">{});",
+            n.position()
+        );
+    }
+
+
+    //-----------------------------------------------------------------------
     //
     auto emit(iteration_statement_node const& n)
         -> void
     {   STACKINSTR
         assert(n.identifier);
 
-        iteration_statements.push_back({ &n, false});
+        iteration_statements.push_back({ &n, false, current_functions.back().decl });
         auto labelname = std::string{};
         if (n.label) {
             labelname = n.label->to_string();
@@ -2480,6 +2683,12 @@ public:
             }
             emit(*n.condition);
             printer.print_cpp2(");", n.position());
+        }
+
+        //  Handle for constexpr
+        //
+        else if (n.is_for_constexpr()) {
+            emit_for_constexpr(n);
         }
 
         //  Handle for
@@ -2646,6 +2855,28 @@ public:
         -> void
     {   STACKINSTR
         assert (!current_functions.empty());
+
+        //  A 'for constexpr' body is a function per value, which a return can't leave
+        if (
+            std::any_of(
+                iteration_statements.begin(),
+                iteration_statements.end(),
+                [&](auto const& s) {
+                    return
+                        s.stmt->is_for_constexpr()
+                        && s.function == current_functions.back().decl
+                        ;
+                }
+            )
+            )
+        {
+            errors.emplace_back(
+                n.position(),
+                "a 'return' cannot leave a 'for constexpr' body, which is expanded as a function per value - use 'break' to stop the loop, then return after it"
+            );
+            return;
+        }
+
         if (current_functions.back().func->has_postconditions()) {
             printer.print_cpp2( "cpp2_finally_presuccess.run(); ", n.position() );
         }
@@ -2776,8 +3007,10 @@ public:
     {   STACKINSTR
         assert(n.keyword);
 
+        //  The loop this jumps out of: the named one, else the innermost
+        auto iter_stmt = iteration_statements.end();
         if (n.label) {
-            auto iter_stmt =
+            iter_stmt =
                 std::find_if(
                     iteration_statements.begin(),
                     iteration_statements.end(),
@@ -2798,6 +3031,50 @@ public:
                 return;
             }
             iter_stmt->used = true;
+        }
+        else if (!iteration_statements.empty()) {
+            iter_stmt = iteration_statements.end() - 1;
+        }
+
+        //  A 'for constexpr' body is a function per value: a jump of that loop
+        //  returns from it (see emit_for_constexpr), and no jump can cross it
+        if (iter_stmt != iteration_statements.end())
+        {
+            if (
+                std::any_of(
+                    iter_stmt + 1,
+                    iteration_statements.end(),
+                    [](auto const& s) { return s.stmt->is_for_constexpr(); }
+                )
+                )
+            {
+                errors.emplace_back(
+                    n.position(),
+                    "a '" + n.keyword->to_string() + "' cannot jump out of a 'for constexpr' body, which is expanded as a function per value, to an enclosing loop"
+                );
+                return;
+            }
+            if (
+                iter_stmt->stmt->is_for_constexpr()
+                && iter_stmt->function != current_functions.back().decl
+                )
+            {
+                errors.emplace_back(
+                    n.position(),
+                    "a '" + n.keyword->to_string() + "' in a function expression cannot jump out of a 'for constexpr' loop outside that function"
+                );
+                return;
+            }
+            if (iter_stmt->stmt->is_for_constexpr()) {
+                printer.print_cpp2(
+                    *n.keyword == "break" ? "return false;" : "return true;",
+                    n.position()
+                );
+                return;
+            }
+        }
+
+        if (n.label) {
             assert((*iter_stmt).stmt->label);
             printer.print_cpp2(
                 "goto " + to_upper_and_underbar(*n.keyword) + "_" + (*iter_stmt).stmt->label->to_string() + ";",
