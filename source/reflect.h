@@ -210,7 +210,7 @@ class special_range_token;
 #line 8528 "reflect.h2"
 template<typename Error_out> class regex_generator;
 
-#line 8870 "reflect.h2"
+#line 8970 "reflect.h2"
 }
 
 }
@@ -3332,9 +3332,39 @@ auto regex_gen(meta::type_declaration& t) -> void;
 //  as<U>(), each member cast if it is a T, converted with .as<U>() if its type
 //  names T, copied otherwise.
 //
+//  @result<Feedback> also names the runtime the result deploys as, a type
+//  written with @law: damp::Law<kRes, float> is then Feedback on the stores
+//  of cpp2damp.h.
+//
 auto result(meta::type_declaration& t) -> void;
 
-#line 8701 "reflect.h2"
+#line 8720 "reflect.h2"
+//-----------------------------------------------------------------------
+//
+//  law
+//
+//  A Damp runtime written once that deploys from a constexpr design in
+//  Damp's three stores, damp::Law<kRes, T> (the gains on the design's
+//  nonzeros, as members), ::Constant (as constants of the type) and ::Dense
+//  (every entry, as members: this type itself). @law<K, L> names the gains:
+//
+//    - the type gets a last template parameter, the store of its gains,
+//      dense by default
+//    - each gain's type becomes its store's (cpp2damp.h), whose product is
+//      Damp's masked one, so a tick reads the same on every store: K * x;
+//      [[no_unique_address]], so a gain that holds nothing takes no RAM
+//    - set_gains(K_new, L_new) retunes them all, refused (false, nothing
+//      changed) for an entry that is not finite or a nonzero where the
+//      design has an exact 0; there is none on the constant store
+//    - the type is @copyable
+//
+//  The runtime's constructor from the design builds every store (a gain is
+//  initialized from the design, not assigned later), and the result names
+//  the runtime: @result<Feedback>.
+//
+auto law(meta::type_declaration& t) -> void;
+
+#line 8798 "reflect.h2"
 //-----------------------------------------------------------------------
 //
 //  option
@@ -3345,7 +3375,7 @@ auto result(meta::type_declaration& t) -> void;
 //
 auto option(meta::type_declaration& t) -> void;
 
-#line 8718 "reflect.h2"
+#line 8815 "reflect.h2"
 //-----------------------------------------------------------------------
 //
 //  apply_metafunctions
@@ -3356,7 +3386,7 @@ auto option(meta::type_declaration& t) -> void;
     auto const& error
     ) -> bool;
 
-#line 8870 "reflect.h2"
+#line 8970 "reflect.h2"
 }
 
 }
@@ -12742,9 +12772,20 @@ auto regex_gen(meta::type_declaration& t) -> void
     CPP2_UFCS(add_runtime_support_include)(t, "cpp2regex.h");
 }
 
-#line 8679 "reflect.h2"
+#line 8683 "reflect.h2"
 auto result(meta::type_declaration& t) -> void
 {
+    auto runtime {CPP2_UFCS(get_arguments)(t)}; 
+    CPP2_UFCS(require)(t, cpp2::impl::cmp_less_eq(CPP2_UFCS(ssize)(runtime),1), 
+               "@result takes at most the runtime it deploys as: @result<Feedback>");
+
+    //  Whether a type names T as a template argument: Matrix<2, 4, T>, Foo<T, 3>
+    auto names_t {[](std::string ty) -> bool{
+        static_cast<void>(std::erase(ty, ' '));
+        return CPP2_UFCS(find)(ty, "<T>") != ty.npos || CPP2_UFCS(find)(ty, "<T,") != ty.npos 
+            || CPP2_UFCS(find)(ty, ",T>") != ty.npos || CPP2_UFCS(find)(ty, ",T,") != ty.npos; 
+    }}; 
+
     CPP2_UFCS(aggregate)(t);
     std::string args {}; 
     for ( auto const& m : CPP2_UFCS(get_member_objects)(t) ) 
@@ -12754,7 +12795,7 @@ auto result(meta::type_declaration& t) -> void
         if (ty == "T") {
             args += "unchecked_narrow<U>(" + cpp2::to_string(CPP2_UFCS(name)(m)) + ")";
         }
-        else {if (CPP2_UFCS(find)(ty, "<T>") != ty.npos || CPP2_UFCS(find)(ty, ", T>") != ty.npos) {
+        else {if (names_t(cpp2::move(ty))) {
             args += "" + cpp2::to_string(CPP2_UFCS(name)(m)) + ".as<U>()";
         }
         else {
@@ -12762,9 +12803,72 @@ auto result(meta::type_declaration& t) -> void
         }}
     }
     CPP2_UFCS(add_member)(t, "as: <U: type> (this) -> " + cpp2::to_string(CPP2_UFCS(name)(t)) + "<U> == (" + cpp2::to_string(cpp2::move(args)) + ");");
+
+    if (!(CPP2_UFCS(empty)(runtime))) {
+        CPP2_UFCS(add_member)(t, "_law: <U: type, Store: type> type == " + cpp2::to_string(CPP2_UFCS(front)(cpp2::move(runtime))) + "<U, Store>;");
+    }
 }
 
-#line 8709 "reflect.h2"
+#line 8743 "reflect.h2"
+auto law(meta::type_declaration& t) -> void
+{
+    auto gains {CPP2_UFCS(get_arguments)(t)}; 
+    if (CPP2_UFCS(empty)(gains)) {
+        CPP2_UFCS(error)(t, "@law takes the names of the gains: @law<K>, @law<kp, ki>");
+        return ; 
+    }
+    for ( auto const& g : gains ) {
+        auto found {false}; 
+        for ( auto const& m : CPP2_UFCS(get_member_objects)(t) ) {
+            found = found || CPP2_UFCS(name)(m) == g;
+        }
+        if (!(cpp2::move(found))) {
+            CPP2_UFCS(error)(t, "@law<" + cpp2::to_string(g) + ">: " + cpp2::to_string(g) + " is not a member object of this type");
+            return ; 
+        }
+    }
+
+    CPP2_UFCS(add_template_parameter)(t, "_store: type = cpp2::damp_law::dense");
+
+    std::string getters {}; 
+    std::string params {}; 
+    std::string checks {}; 
+    std::string stores {}; 
+{
+auto i{0};
+
+#line 8769 "reflect.h2"
+    for ( auto const& g : cpp2::move(gains) )  { do 
+    {
+        for ( auto& m : CPP2_UFCS(get_member_objects)(t) ) 
+        {
+            if (CPP2_UFCS(name)(m) == g) {
+                auto dense {CPP2_UFCS(type)(m)}; 
+                CPP2_UFCS(set_type)(m, "cpp2::damp_law::gain<_store, " + cpp2::to_string(dense) + ", " + cpp2::to_string(i) + ">");
+                static_cast<void>(CPP2_UFCS(make_no_unique_address)(m));
+
+                if (cpp2::impl::cmp_greater(i,0)) {
+                    params += ", ";
+                    checks += " || ";
+                }
+                getters += "    if constexpr I == " + cpp2::to_string(i) + " { return " + cpp2::to_string(g) + "; }\n";
+                params  += "" + cpp2::to_string(g) + "_new: " + cpp2::to_string(cpp2::move(dense)) + "";
+                checks  += "!cpp2::damp_law::admits<decltype(" + cpp2::to_string(g) + ")>(" + cpp2::to_string(g) + "_new)";
+                stores  += "    " + cpp2::to_string(g) + " = cpp2::damp_law::stored<decltype(" + cpp2::to_string(g) + ")>(" + cpp2::to_string(g) + "_new);\n";
+            }
+        }
+    } while (false); ++i; }
+}
+
+    //  Gain I as stored: on the dense store, the design's, which the other stores take their structure from
+#line 8791 "reflect.h2"
+    CPP2_UFCS(add_member)(t, "_law_gain: <I: int> (this) -> _ == {\n" + cpp2::to_string(cpp2::move(getters)) + "}");
+    CPP2_UFCS(add_member)(t, "set_gains: (inout this, " + cpp2::to_string(cpp2::move(params)) + ") -> bool requires !_store::constant == {\n    if " + cpp2::to_string(cpp2::move(checks)) + " { return false; }\n" + cpp2::to_string(cpp2::move(stores)) + "    return true;\n}");
+    CPP2_UFCS(copyable)(t);
+    CPP2_UFCS(add_runtime_support_include)(t, "cpp2damp.h");
+}
+
+#line 8806 "reflect.h2"
 auto option(meta::type_declaration& t) -> void
 {
     CPP2_UFCS(require)(t, CPP2_UFCS(ssize)(CPP2_UFCS(get_arguments)(t)) == 1, 
@@ -12773,7 +12877,7 @@ auto option(meta::type_declaration& t) -> void
     CPP2_UFCS(aggregate)(t);
 }
 
-#line 8722 "reflect.h2"
+#line 8819 "reflect.h2"
 [[nodiscard]] auto apply_metafunctions(
     declaration_node& n, 
     type_declaration& rtype, 
@@ -12908,6 +13012,9 @@ auto option(meta::type_declaration& t) -> void
         else {if (name == "option") {
             option(rtype);
         }
+        else {if (name == "law") {
+            law(rtype);
+        }
         else {
             error("unrecognized metafunction name: " + cpp2::move(name));
             error(
@@ -12915,13 +13022,13 @@ auto option(meta::type_declaration& t) -> void
                 "https://hsutter.github.io/cppfront/cpp2/metafunctions/#built-in-metafunctions"
             );
             return false; 
-        }}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+        }}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
     }
 
     return true; 
 }
 
-#line 8870 "reflect.h2"
+#line 8970 "reflect.h2"
 }
 
 }

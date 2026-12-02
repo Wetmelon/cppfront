@@ -1,0 +1,10 @@
+// @law names the gains, each a member object of the type; @result names at most one runtime.
+no_gains: @law <T: type> type = {
+    K: T = 0;
+}
+not_a_member: @law<L> <T: type> type = {
+    K: T = 0;
+}
+two_runtimes: @result<no_gains, not_a_member> <T: type> type = {
+    k: T = 0;
+}

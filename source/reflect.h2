@@ -8676,8 +8676,23 @@ regex_gen: (inout t: meta::type_declaration) =
 //  as<U>(), each member cast if it is a T, converted with .as<U>() if its type
 //  names T, copied otherwise.
 //
+//  @result<Feedback> also names the runtime the result deploys as, a type
+//  written with @law: damp::Law<kRes, float> is then Feedback on the stores
+//  of cpp2damp.h.
+//
 result: (inout t: meta::type_declaration) =
 {
+    runtime := t.get_arguments();
+    t.require( runtime.ssize() <= 1,
+               "@result takes at most the runtime it deploys as: @result<Feedback>");
+
+    //  Whether a type names T as a template argument: Matrix<2, 4, T>, Foo<T, 3>
+    names_t := :(copy ty: std::string) -> bool = {
+        _ = std::erase(ty, ' ');
+        return ty.find("<T>") != ty.npos || ty.find("<T,") != ty.npos
+            || ty.find(",T>") != ty.npos || ty.find(",T,") != ty.npos;
+    };
+
     t.aggregate();
     args: std::string = ();
     for t.get_member_objects() do (m)
@@ -8687,7 +8702,7 @@ result: (inout t: meta::type_declaration) =
         if ty == "T" {
             args += "unchecked_narrow<U>((m.name())$)";
         }
-        else if ty.find("<T>") != ty.npos || ty.find(", T>") != ty.npos {
+        else if names_t(ty) {
             args += "(m.name())$.as<U>()";
         }
         else {
@@ -8695,6 +8710,88 @@ result: (inout t: meta::type_declaration) =
         }
     }
     t.add_member( "as: <U: type> (this) -> (t.name())$<U> == ((args)$);" );
+
+    if !runtime.empty() {
+        t.add_member( "_law: <U: type, Store: type> type == (runtime.front())$<U, Store>;" );
+    }
+}
+
+
+//-----------------------------------------------------------------------
+//
+//  law
+//
+//  A Damp runtime written once that deploys from a constexpr design in
+//  Damp's three stores, damp::Law<kRes, T> (the gains on the design's
+//  nonzeros, as members), ::Constant (as constants of the type) and ::Dense
+//  (every entry, as members: this type itself). @law<K, L> names the gains:
+//
+//    - the type gets a last template parameter, the store of its gains,
+//      dense by default
+//    - each gain's type becomes its store's (cpp2damp.h), whose product is
+//      Damp's masked one, so a tick reads the same on every store: K * x;
+//      [[no_unique_address]], so a gain that holds nothing takes no RAM
+//    - set_gains(K_new, L_new) retunes them all, refused (false, nothing
+//      changed) for an entry that is not finite or a nonzero where the
+//      design has an exact 0; there is none on the constant store
+//    - the type is @copyable
+//
+//  The runtime's constructor from the design builds every store (a gain is
+//  initialized from the design, not assigned later), and the result names
+//  the runtime: @result<Feedback>.
+//
+law: (inout t: meta::type_declaration) =
+{
+    gains := t.get_arguments();
+    if gains.empty() {
+        t.error( "@law takes the names of the gains: @law<K>, @law<kp, ki>" );
+        return;
+    }
+    for gains do (g) {
+        found := false;
+        for t.get_member_objects() do (m) {
+            found = found || m.name() == g;
+        }
+        if !found {
+            t.error( "@law<(g)$>: (g)$ is not a member object of this type" );
+            return;
+        }
+    }
+
+    t.add_template_parameter( "_store: type = cpp2::damp_law::dense" );
+
+    getters: std::string = ();
+    params : std::string = ();
+    checks : std::string = ();
+    stores : std::string = ();
+
+    (copy i := 0)
+    for gains next i++ do (g)
+    {
+        for t.get_member_objects() do (inout m)
+        {
+            if m.name() == g {
+                dense := m.type();
+                m.set_type( "cpp2::damp_law::gain<_store, (dense)$, (i)$>" );
+                _ = m.make_no_unique_address();
+
+                if i > 0 {
+                    params += ", ";
+                    checks += " || ";
+                }
+                getters += "    if constexpr I == (i)$ { return (g)$; }\n";
+                params  += "(g)$_new: (dense)$";
+                checks  += "!cpp2::damp_law::admits<decltype((g)$)>((g)$_new)";
+                stores  += "    (g)$ = cpp2::damp_law::stored<decltype((g)$)>((g)$_new);\n";
+            }
+        }
+    }
+
+    //  Gain I as stored: on the dense store, the design's, which the other stores take their structure from
+    t.add_member( "_law_gain: <I: int> (this) -> _ == {\n(getters)$}" );
+    t.add_member( "set_gains: (inout this, (params)$) -> bool requires !_store::constant == {\n    if (checks)$ { return false; }\n(stores)$    return true;\n}" );
+    t.copyable();
+    t.add_runtime_support_include( "cpp2damp.h" );
 }
 
 
@@ -8852,6 +8949,9 @@ apply_metafunctions: (
         }
         else if name == "option" {
             option( rtype );
+        }
+        else if name == "law" {
+            law( rtype );
         }
         else {
             error( "unrecognized metafunction name: " + name );
