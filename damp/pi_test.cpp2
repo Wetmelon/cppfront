@@ -16,10 +16,10 @@ main: () -> int = {
         return u == 1.0;                                            // clamped at the upper limit
     }());
 
-    // Its gains in members, as constants of the type, or dense: the same ticks.
+    // Its gains as constants of the type, in members, or dense: the same ticks.
     static_assert(:() -> bool == {
         a: damp::Law<kRes, float> = [];
-        b: damp::Law<kRes, float>::Constant = [];
+        b: damp::Law<kRes, float>::Tunable = [];
         d: damp::Law<kRes, float>::Dense = kRes.as<float>();
         same := true;
         y: float = 0;
@@ -40,7 +40,11 @@ main: () -> int = {
         u := law.step(1.0f, y);
         y += 0.01f * (2.0f * u - y);
     }
-    std::printf("y after 2 s: %.3f, limits refused: %d\n", y as double, !law.set_limits(:damp2::Interval<float> = [1.0f, -1.0f]));
+    // Limits move on ::Tunable, which refuses a box that isn't one
+    tuned: damp::Law<kRes, float>::Tunable = [];
+    refused := !tuned.set_limits(:damp2::Interval<float> = [1.0f, -1.0f]);
+    _ = tuned;
+    std::printf("y after 2 s: %.3f, limits refused: %d\n", y as double, refused);
     return 0;
 }
 
@@ -50,7 +54,7 @@ static_assert(UsesDesign<kRes>::kp > 1.66);
 inline constexpr auto kRes2 = damp2::pi(damp2::FOPDT<double>{.K = 2.0, .theta = 0.1}, 0.01, 0.2, damp2::Interval<double>{.upper = 1.0});
 static_assert(kRes2.gains.Kp == kRes.gains.Kp && kRes2.limits.lower < -1e300);
 
-// set_gains(kp, ki_ts) on the default Law and ::Dense, none on ::Constant, whose gains take no RAM
+// set_gains(kp, ki_ts) on ::Tunable and ::Dense, none on the Law, whose gains take no RAM
 template<typename L> concept retunable = requires(L l) { l.set_gains(1.0f, 0.1f); };
-static_assert(retunable<damp::Law<kRes, float>> && retunable<damp::Law<kRes, float>::Dense> && !retunable<damp::Law<kRes, float>::Constant>);
-static_assert(sizeof(damp::Law<kRes, float>::Constant) + 2 * sizeof(float) == sizeof(damp::Law<kRes, float>));
+static_assert(retunable<damp::Law<kRes, float>::Tunable> && retunable<damp::Law<kRes, float>::Dense> && !retunable<damp::Law<kRes, float>>);
+static_assert(sizeof(damp::Law<kRes, float>) + 2 * sizeof(float) == sizeof(damp::Law<kRes, float>::Tunable));

@@ -59,8 +59,8 @@ pi: <T: type> (model: FOPDT<T>, Ts: T, tau_c: T, limits: Interval<T>) -> PIResul
 // @result<PIController> names the runtime it deploys as: damp::Law<kRes, T>.
 
 // The runtime: u = Kp e + ξ, ξ integrated with conditional integration against the clamp.
-// @law<kp, ki_ts>: its gains, in Damp's three stores (members, constants of the type, dense), and
-// set_gains; @law makes it @copyable too.
+// @law<kp, ki_ts>: its gains, in Damp 0.4's three stores (constants of the type in the Law, members
+// in ::Tunable, dense in ::Dense), and set_gains on the last two; @law makes it @copyable too.
 PIController: @law<kp, ki_ts> <T: type> type = {
     kp: T = 0;
     ki_ts: T = 0;

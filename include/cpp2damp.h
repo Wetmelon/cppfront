@@ -14,13 +14,14 @@
 //  metafunctions. See the Damp section of source/reflect.h2.
 //
 //  A runtime written once with @law deploys from a constexpr design as
-//  damp::Law<kRes, T> in Damp's three stores. @law makes the runtime a
-//  template on a store, the store of its gains:
+//  damp::Law<kRes, T> in Damp's three stores (Damp 0.4: the Law is constant
+//  by default). @law makes the runtime a template on a store, the store of
+//  its gains:
 //
 //    Store         Gains                                Law
+//    constants<L>  the design's nonzeros, constants     Law<kRes, T>
+//    masked<L>     the design's nonzeros, members       Law<kRes, T>::Tunable
 //    dense         every entry, members                 Law<kRes, T>::Dense
-//    masked<L>     the design's nonzeros, members       Law<kRes, T>
-//    constants<L>  the design's nonzeros, constants     Law<kRes, T>::Constant
 //
 //  L is the runtime on the dense store built from the design: its gains
 //  give the structure (the entries that are exactly 0) and the constants.
@@ -199,46 +200,31 @@ inline constexpr runtime_t<Res, T, dense> design_law{design_as<Res, T>};
 
 //-----------------------------------------------------------------------
 //
-//  damp::Law of a Cpp2 design result that names its runtime
+//  damp::Law of a Cpp2 design result that names its runtime, as Damp 0.4
+//  writes its own (controllers/detail/law_detail.hpp)
 //
-//  Initialized at start-up: the runtime on the dense store, which a runtime of
-//  the same shape assigned replaces; its ::Constant does not compile.
+//  Initialized at start-up: there is no structure and no constants to fold,
+//  so the Law is refused where it is constructed, with a message naming
+//  ::Dense, the runtime such a design deploys as.
 //
 template<const auto& Res, typename T>
     requires cpp2::damp_law::names_runtime<Res, T>
-struct damp::Law<Res, T> : cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::dense>
-{
-    using Dense    = cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::dense>;
-    using Constant = ::damp::detail::StartUpConstant<Res>;
+struct damp::Law<Res, T> : ::damp::detail::StartUpLaw<Res, cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::dense>> { };
 
-    constexpr Law() : Dense{Res.template as<T>()} { }
-
-    using Dense::operator=;
-};
-
-//  constexpr: the runtime on the design's nonzeros, as members; ::Constant on
-//  them as constants of the type; ::Dense on every entry
+//  constexpr: the runtime on the design's nonzeros as constants of the type,
+//  with no set_gains and nothing assigned to it; ::Tunable on them as members,
+//  which set_gains retunes within the design's structure; ::Dense on every entry
 //
 template<const auto& Res, typename T>
     requires (cpp2::damp_law::names_runtime<Res, T> && ::damp::detail::constant_design<Res>)
-struct damp::Law<Res, T> : cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::masked<cpp2::damp_law::design_law<Res, T>>>
+struct damp::Law<Res, T> : ::damp::detail::ConstantLaw<cpp2::damp_law::design_as<Res, T>, cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::constants<cpp2::damp_law::design_law<Res, T>>>>
 {
-    using Base     = cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::masked<cpp2::damp_law::design_law<Res, T>>>;
-    using Constant = ::damp::detail::ConstantLaw<cpp2::damp_law::design_as<Res, T>, cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::constants<cpp2::damp_law::design_law<Res, T>>>>;
-    using Dense    = cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::dense>;
+    using Tunable = ::damp::detail::TunableLaw<cpp2::damp_law::design_as<Res, T>, cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::masked<cpp2::damp_law::design_law<Res, T>>>>;
+    using Dense   = cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::dense>;
 
     static_assert(::damp::detail::constant_design_checked<Res>());  // a failed design does not compile: the error names its status
 
-    constexpr Law() : Base{cpp2::damp_law::design_as<Res, T>} { }
-
-    //  Nothing replaces the design's structure: new gains are a set_gains
-    template<typename Other>
-        requires (!::damp::is_same_v<::damp::remove_cvref_t<Other>, Law>)
-    constexpr auto operator=(Other const& other) -> Law& {
-        static_assert(sizeof(Other) == 0, "This Law is a constexpr design's, on its nonzeros: retune it with set_gains, which keeps its zeros. A member a redesign assigns, or one that needs a new nonzero, is Law<kRes, T>::Dense law{kRes.as<T>()};");
-        static_cast<void>(other);
-        return *this;
-    }
+    using ::damp::detail::ConstantLaw<cpp2::damp_law::design_as<Res, T>, cpp2::damp_law::runtime_t<Res, T, cpp2::damp_law::constants<cpp2::damp_law::design_law<Res, T>>>>::operator=;
 };
 
 #endif

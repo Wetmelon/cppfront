@@ -3344,8 +3344,8 @@ auto result(meta::type_declaration& t) -> void;
 //  law
 //
 //  A Damp runtime written once that deploys from a constexpr design in
-//  Damp's three stores, damp::Law<kRes, T> (the gains on the design's
-//  nonzeros, as members), ::Constant (as constants of the type) and ::Dense
+//  Damp 0.4's three stores, damp::Law<kRes, T> (the gains on the design's
+//  nonzeros, as constants of the type), ::Tunable (as members) and ::Dense
 //  (every entry, as members: this type itself). @law<K, L> names the gains:
 //
 //    - the type gets a last template parameter, the store of its gains,

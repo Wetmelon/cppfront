@@ -1,6 +1,6 @@
-// One runtime written in Cpp2 with @law, deployed from a constexpr design in Damp's three stores:
-// damp::Law<kRes, float> (the gain on the design's nonzeros, as members), ::Constant (the same
-// nonzeros as constants of the type) and ::Dense (every entry, as members). The design is Damp's
+// One runtime written in Cpp2 with @law, deployed from a constexpr design in Damp 0.4's three
+// stores: damp::Law<kRes, float> (the gain on the design's nonzeros, as constants of the type),
+// ::Tunable (the same nonzeros as members) and ::Dense (every entry, as members). The design is Damp's
 // own LQR on two decoupled axes, so half of K is exactly 0 and the first two ticks have no code
 // for it.
 #include "damp/control.hpp"
@@ -71,14 +71,14 @@ kRes: FeedbackResult<double> == feedback(5.0);
 // The three stores agree on a tick
 agree: (x: damp::ColVec<4, float>) -> bool == {
     a: damp::Law<kRes, float> = [];
-    b: damp::Law<kRes, float>::Constant = [];
+    b: damp::Law<kRes, float>::Tunable = [];
     c: damp::Law<kRes, float>::Dense = kRes.as<float>();
     return a.step(x) == b.step(x) && b.step(x) == c.step(x);
 }
 
-// set_gains keeps the design's zeros on the default store; ::Dense takes any finite gain
+// set_gains keeps the design's zeros on ::Tunable; ::Dense takes any finite gain
 retunes: () -> bool == {
-    a: damp::Law<kRes, float> = [];
+    a: damp::Law<kRes, float>::Tunable = [];
     d: damp::Law<kRes, float>::Dense = kRes.as<float>();
     K0 := kRes.as<float>().K;
     K := K0;
@@ -99,12 +99,12 @@ retunes: () -> bool == {
 
 // The sketch: deployed in float, one law per store
 law: damp::Law<law_demo::kRes, float> = [];
-constant: damp::Law<law_demo::kRes, float>::Constant = [];
+tunable: damp::Law<law_demo::kRes, float>::Tunable = [];
 dense: damp::Law<law_demo::kRes, float>::Dense = law_demo::kRes.as<float>();
 
 // One tick each, out of line: the codegen check reads these
 tick_law: (x: damp::ColVec<4, float>) -> damp::ColVec<2, float> = law.step(x);
-tick_constant: (x: damp::ColVec<4, float>) -> damp::ColVec<2, float> = constant.step(x);
+tick_tunable: (x: damp::ColVec<4, float>) -> damp::ColVec<2, float> = tunable.step(x);
 tick_dense: (x: damp::ColVec<4, float>) -> damp::ColVec<2, float> = dense.step(x);
 
 main: (args) -> int = {
@@ -115,37 +115,38 @@ main: (args) -> int = {
     // At run time, on a state the compiler can't fold
     x: damp::ColVec<4, float> = [0.1f, -0.2f, 0.3f * unchecked_narrow<float>(args.argc), 0.05f];
     u := tick_law(x);
-    uc := tick_constant(x);
+    uc := tick_tunable(x);
     ud := tick_dense(x);
     close := :(a: float, b: float) -> bool = damp::abs(a - b) <= 1e-5f * (1.0f + damp::abs(a));
     if !close(u(0), uc(0)) || !close(u(1), uc(1)) || !close(u(0), ud(0)) || !close(u(1), ud(1)) {
         std::cout << "law: FAIL: the stores disagree on a tick\n";
         return 1;
     }
-    std::cout << "law: u = [(u(0))$, (u(1))$] on all three stores; RAM for the law: (sizeof(law))$ B default, (sizeof(constant))$ B ::Constant, (sizeof(dense))$ B ::Dense\n";
+    std::cout << "law: u = [(u(0))$, (u(1))$] on all three stores; RAM for the law: (sizeof(law))$ B Law, (sizeof(tunable))$ B ::Tunable, (sizeof(dense))$ B ::Dense\n";
     return 0;
 }
 
 // The stores' members, as a Cpp1 caller sees them (Cpp2 has no requires-expression)
 using Default = damp::Law<law_demo::kRes, float>;
 template<typename L> concept retunable = requires(L l, damp::Matrix<2, 4, float> K) { l.set_gains(K); };
-static_assert(retunable<Default> && retunable<Default::Dense> && !retunable<Default::Constant>);
+static_assert(retunable<Default::Tunable> && retunable<Default::Dense> && !retunable<Default>);
 static_assert(std::is_same_v<Default::Dense, law_demo::Feedback<float>>);
 template<typename L> concept assignable_from_design = requires(L l) { l = law_demo::kRes.as<float>(); };
 static_assert(assignable_from_design<Default::Dense>);
 
-// A design made at start-up has no structure to fold: its Law is ::Dense, and its ::Constant
-// does not compile (LAW_REFUSAL=4)
+// A design made at start-up has no structure or constants to fold: it deploys as its runtime,
+// Law<kRes, T>::Dense law{kRes.as<T>()}, and its Law is refused where it is constructed, with a
+// message naming ::Dense (LAW_REFUSAL=4)
 inline const law_demo::FeedbackResult<double> kStartUp = law_demo::feedback(5.0);
-static_assert(std::is_base_of_v<Default::Dense, damp::Law<kStartUp, float>> && retunable<damp::Law<kStartUp, float>>);
+static_assert(std::is_same_v<damp::Law<kStartUp, float>::Dense, law_demo::Feedback<float>>);
 
-// Assigning to the default Law or to its ::Constant does not compile, and says what to do instead,
+// Assigning to the Law or to its ::Tunable does not compile, and says what to do instead,
 // and neither does the Law of a failed design, which names its status: build with -DLAW_REFUSAL=1,
 // 2, 3 or 4 to see the message.
 #if defined(LAW_REFUSAL) && LAW_REFUSAL == 1
 static_assert([] { Default a{}; a = law_demo::kRes.as<float>(); return true; }());
 #elif defined(LAW_REFUSAL) && LAW_REFUSAL == 2
-static_assert([] { Default::Constant c{}; c = law_demo::kRes.as<float>(); return true; }());
+static_assert([] { Default::Tunable t{}; t = law_demo::kRes.as<float>(); return true; }());
 #elif defined(LAW_REFUSAL) && LAW_REFUSAL == 3
 inline constexpr auto kFailed = [] {
     auto r = law_demo::kRes;
@@ -155,5 +156,5 @@ inline constexpr auto kFailed = [] {
 }();
 damp::Law<kFailed, float> failed{};
 #elif defined(LAW_REFUSAL) && LAW_REFUSAL == 4
-damp::Law<kStartUp, float>::Constant start_up{};
+damp::Law<kStartUp, float> start_up{};
 #endif
